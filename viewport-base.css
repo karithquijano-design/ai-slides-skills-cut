@@ -1,0 +1,294 @@
+/* ===========================================
+   VIEWPORT FITTING: MANDATORY BASE STYLES
+   Include this ENTIRE file in every presentation.
+   These styles ensure slides fit exactly in the 16:9 viewport.
+   Overrides: STYLE_PRESETS.md Canvas CSS takes precedence where conflicts exist.
+   =========================================== */
+
+/* 1. Lock html/body to viewport */
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+/* 2. Each slide = exact viewport height (overridden by Canvas CSS for 16:9 lock) */
+.slide {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height for mobile browsers */
+    overflow: hidden; /* CRITICAL: Prevent ANY overflow */
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    row-gap: var(--header-body-gap);
+    padding: var(--slide-padding);
+    padding-bottom: var(--footer-height);
+    position: relative;
+    background: var(--bg-primary);
+    scroll-snap-align: start;
+}
+
+/* 3. Content container with flex for top-down flow */
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Top-down, never centered */
+    max-height: 100%;
+    overflow: hidden; /* Double-protection against overflow */
+    padding: var(--slide-padding);
+}
+
+/* Anchor钩子句与正文间距控制 */
+.slide-body {
+    gap: var(--element-gap);
+}
+.hook-sentence {
+    margin-bottom: calc(var(--element-gap) * 0.5);
+}
+.hook-sentence + * {
+    margin-top: 0;
+}
+
+/* 4. ALL typography uses clamp() for responsive scaling — NO fixed px/rem */
+:root {
+    /* === 内容密度变量（由风格预设覆盖） === */
+    --content-density: normal;        /* compact | normal | relaxed | flexible */
+
+    /* === 自适应字号体系（非标题再上移2号，写死） === */
+    /* 相邻层级cqw差≤1.0，确保字号平滑过渡，无断崖式跳跃 */
+    /* 字号仅使用cqw（16:9容器内cqw/cqh等比例，min()冗余已移除） */
+    /* 封面/单独页面标题(3.5cqw)固定，其他文字全部+2号 */
+    --title-size: clamp(2rem, 2.1cqw, 4rem);       /* ≈58px 封面/内容页大标题 固定 */
+    --h2-size:    clamp(1.55rem, 1.85cqw, 2.9rem);  /* ≈51px 二级标题 */
+    --h3-size:    clamp(1.45rem, 1.65cqw, 2.5rem);  /* ≈45px 三级标题 */
+    --subtitle-size: clamp(1.3rem, 1.35cqw, 2.1rem);/* ≈37px 副标题/强调 */
+    --body-size:  clamp(1.2rem, 1.15cqw, 1.8rem);   /* ≈31px 正文 */
+    --body-l1:    clamp(1.05rem, 0.95cqw, 1.4rem);  /* ≈26px 一级正文 */
+    --body-l2:    clamp(0.95rem, 0.85cqw, 1.2rem);  /* ≈23px 二级正文 */
+    --small-size: clamp(0.9rem, 0.8cqw, 1.1rem);    /* ≈22px 注释/标签 */
+    --stat-size:  clamp(2.25rem, 2.55cqw, 5rem);    /* ≈71px 大数字/KPI */
+
+    /* 行距 — 中文标准排版 */
+    --line-height-title: 1.5;
+    --line-height-body: 1.7;
+    --line-height-tight: 1.6;
+
+    /* 间距按视口缩放 */
+    --slide-padding: clamp(1.8rem, 5cqw, 5rem);
+    --content-gap: clamp(0.8rem, 2cqw, 1.75rem);
+    --element-gap: clamp(0.4rem, 1cqw, 1rem);
+    --section-gap: clamp(2rem, 4cqw, 4rem);
+
+    /* header-body间距：使用content-gap而非section-gap（避免标题与内容间距过大） */
+    --header-body-gap: var(--content-gap);
+
+    /* footer统一高度 */
+    --footer-height: clamp(48px, 7cqh, 64px);
+
+    /* === 四风格变量（由风格预设覆盖） === */
+    --corner-radius: 2px;
+    --corner-radius-sm: 1px;
+    --corner-radius-lg: 4px;
+    --accent-bar-height: 3px;
+    --card-border: 1px solid var(--divider);
+    --card-bg: var(--bg-secondary);
+
+    /* 动画 */
+    --anim-duration: 0.45s;
+    --anim-easing: cubic-bezier(0.16, 1, 0.3, 1);
+    --anim-translate: 14px;
+}
+
+/* 5. Cards/containers use viewport-relative max sizes */
+.card, .container, .content-box {
+    max-width: min(90cqw, 1000px);
+    max-height: min(80cqh, 700px);
+}
+
+/* 5.5 标题断行防护 — 防止浏览器在单词内随意换行 */
+.slide-header h1,
+.slide-header h2,
+.slide-header h3,
+.slide-header .page-title {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    hyphens: none;
+    max-width: 85cqw;
+}
+.title-slide h1,
+.title-slide h2 {
+    max-width: 70cqw;
+}
+
+/* 6. Lists auto-scale with viewport */
+.feature-list, .bullet-list {
+    gap: clamp(0.4rem, 1cqh, 1rem);
+}
+
+.feature-list li, .bullet-list li {
+    font-size: var(--body-size);
+    line-height: var(--line-height-body);
+}
+
+/* 7. Grids adapt to available space */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: clamp(0.5rem, 1.5cqw, 1rem);
+}
+
+/* 8. Images constrained to viewport */
+img, .image-container {
+    max-width: 100%;
+    max-height: min(50cqh, 400px);
+    object-fit: contain;
+}
+
+/* ===========================================
+   CONTENT-DENSITY-DRIVEN ADAPTIVE RULES
+   自动根据内容密度调节字号和间距
+   =========================================== */
+
+/* 紧凑密度 — 汇报/总结类（字号同步上移） */
+.slide[data-density="compact"] {
+    --slide-padding: clamp(1.5rem, 4cqw, 4rem);
+    --content-gap: clamp(0.6rem, 1.5cqw, 1.5rem);
+    --section-gap: clamp(1.5rem, 3cqw, 3rem);
+    --body-size: clamp(1.05rem, 0.95cqw, 1.5rem);
+    --small-size: clamp(0.85rem, 0.8cqw, 1.1rem);
+    --line-height-body: 1.55;
+}
+
+/* 宽松密度 — 培训/宣讲类（字号同步上移） */
+.slide[data-density="relaxed"] {
+    --slide-padding: clamp(2rem, 5cqw, 5rem);
+    --content-gap: clamp(1rem, 2.5cqw, 2rem);
+    --section-gap: clamp(2rem, 4cqw, 4rem);
+    --body-size: clamp(1.3rem, 1.35cqw, 2rem);
+    --small-size: clamp(1rem, 0.95cqw, 1.4rem);
+    --line-height-body: 1.8;
+}
+
+/* 弹性密度 — 活泼风 */
+.slide[data-density="flexible"] {
+    --content-gap: clamp(0.8rem, 2cqw, 1.75rem);
+    --line-height-body: 1.7;
+}
+
+/* ===========================================
+   CONTENT-AMOUNT-DRIVEN SIZE ADJUSTMENTS
+   根据页面内容量自动调节字号
+   =========================================== */
+
+/* 少量内容 — 数字放大对角呼应 */
+.slide[data-content-amount="sparse"] .kpi-number {
+    font-size: clamp(4rem, 8cqw, 8rem);
+}
+
+/* 大量内容 — 极简模式，删除装饰背景 */
+.slide[data-content-amount="dense"] .stat-card {
+    background: transparent;
+    border: none;
+    border-left: 3px solid var(--brand-green);
+    padding: clamp(0.5rem, 1cqw, 1rem);
+}
+
+.slide[data-content-amount="dense"] .callout-pill {
+    background: transparent;
+    padding: 0;
+}
+
+.slide[data-content-amount="dense"] .highlight-box {
+    background: transparent;
+    border-left: 3px solid var(--brand-green);
+}
+
+/* ===========================================
+   RESPONSIVE BREAKPOINTS
+   Aggressive scaling for smaller viewports
+   =========================================== */
+
+/* Short viewports (< 700px height) */
+@media (max-height: 700px) {
+    :root {
+        --slide-padding: clamp(0.75rem, 3cqw, 2rem);
+        --content-gap: clamp(0.4rem, 1.5cqw, 1rem);
+        --title-size: clamp(1.25rem, 4.5cqw, 2.5rem);
+        --h2-size: clamp(1rem, 3cqw, 1.75rem);
+    }
+}
+
+/* Very short viewports (< 600px height) */
+@media (max-height: 600px) {
+    :root {
+        --slide-padding: clamp(0.5rem, 2.5cqw, 1.5rem);
+        --content-gap: clamp(0.3rem, 1cqw, 0.75rem);
+        --title-size: clamp(1.1rem, 4cqw, 2rem);
+        --body-size: clamp(0.7rem, 1.2cqw, 0.95rem);
+    }
+
+    /* Hide non-essential elements */
+    .nav-dots, .keyboard-hint, .decorative {
+        display: none;
+    }
+}
+
+/* Extremely short (landscape phones, < 500px height) */
+@media (max-height: 500px) {
+    :root {
+        --slide-padding: clamp(0.4rem, 2cqw, 1rem);
+        --title-size: clamp(1rem, 3.5cqw, 1.5rem);
+        --h2-size: clamp(0.9rem, 2.5cqw, 1.25rem);
+        --body-size: clamp(0.65rem, 1cqw, 0.85rem);
+    }
+}
+
+/* Narrow viewports (< 600px width) */
+@media (max-width: 600px) {
+    :root {
+        --title-size: clamp(1.25rem, 7cqw, 2.5rem);
+    }
+
+    /* Stack grids vertically */
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===========================================
+   SLIDE FOOTER — LOGO + 页码样式
+   =========================================== */
+.slide-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-primary);
+  height: var(--footer-height);
+  padding: 0 var(--slide-padding);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ===========================================
+   REDUCED MOTION
+   Respect user preferences
+   =========================================== */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}

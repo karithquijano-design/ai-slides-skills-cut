@@ -1,0 +1,784 @@
+﻿---
+name: frontend-slides
+description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商业办公/温柔/活泼四种风格切换，智能自适应排版，适用于汇报、培训、宣讲、制度宣导等全办公场景。当用户需要制作演示文稿、转换PPT、或创建演讲幻灯片时使用。
+---
+
+# 企业级PPT生成技能
+
+生成零依赖、单文件HTML演示文稿，严格遵循企业品牌VI体系，支持四种风格切换与智能自适应排版。
+
+## 品牌硬约束（7条 NON-NEGOTIABLE）
+
+以下规则在任何风格、任何场景下均不可违反：
+
+1. **16:9纯白底板** — 页面固定16:9宽屏比例，整体采用纯白色底板（#ffffff），严禁深色背景、渐变底色
+2. **品牌绿主色调** — 全程以企业专属绿色（#00A758）作为品牌主色调，搭配浅绿（#e6f5ed）、浅灰（#f5f6f8）、深灰（#5a6b60）、黑色（#0f1a13）作为辅助色，严禁高饱和杂色、花哨渐变、撞色配色
+3. **固定LOGO位置** — 每一页必须在固定统一位置放置公司LOGO，LOGO尺寸、摆放位置全程保持不变，不得随意改动、偏移或省略
+4. **商务无衬线字体** — 全篇统一使用商务简约无衬线字体（Noto Sans SC + Manrope），禁止艺术字、手写体、卡通花体及各类特效装饰字体
+5. **字号行距布局自适应** — 标题字号、正文字号、行间距、段间距、页面边距与模块布局不设置固定数值，需根据每页文案内容多少智能自适应调节，做到层级分明、不拥挤、不空洞
+6. **四风格仅差异于细节** — 严肃/商业办公/温柔/活泼四种风格仅在圆角弧度、装饰元素、留白松紧、版式细节做差异化区分，不得更改底色、主色、LOGO规范
+7. **文字配色规范** — 大标题可用品牌绿，小标题、正文统一用深灰或黑色，禁止彩色文字杂乱堆砌
+
+---
+
+## 核心设计原则
+
+**反AI slop（必须严格遵守）**：
+   - 禁止紫色渐变、Inter/Roboto系统字体、居中堆砌
+   - **禁止千篇一律卡片网格**：连续2页以上出现相同结构的圆角卡片框框=违规
+   - **框框频率上限**：整个deck中，带边框/背景的卡片式布局页数不得超过总页数的40%；其余60%必须使用无框纯文字、绿线分割、左文右图等非卡片版式
+   - **必须穿插无框页**：每2-3页卡片式布局后，必须接1页无框纯文字/大引用/章节分隔等非卡片页
+   - **禁止AI典型装饰**：渐变背景块、半透明毛玻璃、圆角阴影卡片、彩色图标堆砌、emoji作图标
+   - **禁止过度对齐的均匀卡片**：所有卡片等高等宽等间距、像Excel表格一样排列=AI味；应使用大小对比、留白呼吸、层级差异打破均匀感
+5. **视口锁定** — 每张幻灯片必须精确适配16:9画布，不可滚动、不可溢出
+6. **版式多样** — 禁止连续3页使用同种版式，每3-4页插入呼吸页
+
+---
+
+## 四种风格定义
+
+所有风格共享品牌基础色（白底+品牌绿+LOGO），仅在以下维度做差异化：
+
+| 维度 | 严肃风 | 商业办公风 | 温柔风 | 活泼风 |
+|------|--------|-----------|--------|--------|
+| **圆角** | 0px（直角） | 2px（微圆角） | 8px（柔圆角） | 12px（弹圆角） |
+| **装饰** | 无装饰，1px细线分割 | 品牌绿accent bar（3px） | 浅绿背景块+绿色左边框 | 绿色圆点/条纹tag |
+| **留白** | 紧凑（内容密度高） | 标准（均衡） | 宽松（呼吸感强） | 弹性（按需伸缩） |
+| **accent bar** | 1px绿线 | 3px绿线+蓝尾 | 3px绿线+浅绿底 | 绿色渐变bar |
+| **卡片风格** | 无边框无背景 | 浅灰底微线边框 | 浅绿底绿色左边框 | 绿色tag标签+白底 |
+| **动画** | 0.3s极简淡入 | 0.45s fade-up | 0.6s柔和fade-up | 0.5s弹入scale |
+| **适合场景** | 制度宣导、合规报告 | 工作汇报、季度总结 | 培训课件、知识分享 | 团建活动、创新提案 |
+
+### 用途→风格自动匹配
+
+| 用途 | 推荐风格 | 内容密度 |
+|------|---------|---------|
+| 工作汇报 | 商业办公风 | 紧凑 |
+| 季度总结 | 严肃风 | 紧凑 |
+| 培训课件 | 温柔风 | 标准 |
+| 知识分享 | 温柔风 | 宽松 |
+| 制度宣导 | 严肃风 | 紧凑 |
+| 创新提案 | 活泼风 | 弹性 |
+| 团建活动 | 活泼风 | 宽松 |
+| 客户路演 | 商业办公风 | 标准 |
+
+---
+
+## 视口适配规则
+
+以下规则适用于每张幻灯片：
+
+- 画布锁定16:9，使用 `.deck-shell` + `.deck` 双层封装
+- `.deck-shell` 声明 `container-type: size; container-name: deck;`
+- 幻灯片内所有尺寸使用 `cqw`/`cqh`（容器查询单位），**严禁**使用 `vw`/`vh`
+- 所有字号和间距使用 `clamp()` 函数，**严禁裸固定** px/rem（允许作为 `clamp()` 边界值）
+- **字号 clamp() 禁止使用 `min(cqw, cqh)` 模式**（16:9 容器内 `cqh` 恒小于 `cqw`，`min()` 恒取 `cqh`，cqw 项成为死代码，字号无法随宽度自适应。应直接使用 `cqw`，如 `clamp(1.2rem, 1.15cqw, 1.8rem)`）
+- `.slide-body` 必须设置 `min-height: 0`（`.slide` 使用 `grid-template-rows: auto 1fr auto` 时，`1fr` 行子元素默认 `min-height: auto` 会导致内容撑开溢出）
+- 内容容器需 `max-height` 约束
+- 图片：`max-height: min(50cqh, 400px)`
+- 必须包含 `prefers-reduced-motion` 支持
+- 禁止直接否定CSS函数（如 `-clamp()`），需用 `calc(-1 * clamp(...))`
+
+**当生成或编辑时，审计所有 `clamp()`、`min()`、`max()` 和裸长度值，将 `vw`/`vh` 替换为 `cqw`/`cqh`。唯一例外是 `.deck-shell` 自身正确使用 `vw`/`vh`。**
+
+### 内容密度上限
+
+| 幻灯片类型 | 推荐内容量 | 最大内容量（不得超出） |
+|-----------|-----------|-------------------|
+| 封面页 | 1主标题 + 1副标题 + 标签语 | 1主标题 + 1副标题 + 标签语 + 1行日期/部门 |
+| 内容页 | 1标题 + 5-8要点 或 1标题 + 3-4段落 | 1标题 + 10要点（必须分2栏） 或 1标题 + 5段落 |
+| 数据页 | 1标题 + 4-6 KPI卡片 | 1标题 + 8 KPI卡片（必须2x4网格） |
+| 对比页 | 1标题 + 左右各4-6要点 | 1标题 + 左右各7要点 |
+| 流程页 | 1标题 + 4-6步骤 | 1标题 + 8步骤（必须2行排列） |
+| 引用页 | 1引用（≤4行）+ 出处 | 1引用（≤5行）+ 出处 + 1行解读 |
+| 表格页 | 1标题 + 6-10行表格 | 1标题 + ≤12行表格 |
+| 文字密集页 | 1标题 + 6-10条要点（分2栏） | 1标题 + ≤14条要点（必须2栏或3栏） |
+
+**原则：优先填满页面再拆分。视觉填充率55%-80%是目标区间，宁多勿少。内容略多可通过分栏、收紧行距、缩小字号适配，不必急于拆分。只有当内容确实无法通过排版适配且视觉填充率超85%时才拆分。**
+
+### 空白治理快速流程（优先执行）
+
+当页面看起来“空”时，必须按以下顺序处理（不可跳步）：
+
+1. **先判定是否不合格**：
+   - 下方空白 > 1/3 或右侧空白 > 1/3
+   - 任一方向空白 > 40%
+2. **先调排版参数，不先拆页**：
+   - 正文 `line-height` 每次 +0.1（上限 1.8）
+   - 非章节分隔页优先从 `relaxed` 调为 `normal`，必要时 `compact`
+3. **垂直拉伸填充（优先于加内容）**：
+   - 底部空白 > 1/4 时，检查是否可做垂直拉伸——
+   - **容器级拉伸**：给模块的外层容器加 `display:flex;flex-direction:column;flex:1;` 或 `justify-content:space-between`，让模块组撑满 `.slide-body` 的 `1fr` 高度
+   - **模块内拉伸**：每个模块内的描述段 `<p>` 加 `flex:1` + `display:flex;align-items:center`，让文字块占满模块垂直空间
+   - **2模块纵向变体**：Highlight Box 仅2框时，容器改用 `display:flex;flex-direction:column;flex:1;`，每框加 `flex:1;display:flex;flex-direction:column;justify-content:center;` 平分垂直空间
+   - **2模块横向变体**：并排2模块时，容器加 `display:flex;flex:1;`，每模块加 `flex:1;display:flex;flex-direction:column;justify-content:center;` 等分水平空间 + 垂直撑满
+   - **Feature Grid/卡片页**：卡片数<4时，每张卡片内的描述段必须加 `flex:1;display:flex;align-items:center;`，使单行文字在卡片内垂直居中填充
+4. **内容量不足直接重构（NON-NEGOTIABLE）**：
+   - 内容页模块数≤2 且 总字数 < 200字 → 跳过柔性修复，直接重构版式（拉伸/补内容对内容量太少无效）
+   - 重构方案优先级：
+     ① 合并到相邻页（两页同主题时合并为1页）
+     ② 加第3个完整模块（带 h3 标题 + p 描述段，必须与被补页面主题相关）
+     ③ 切换为竖线双栏+左绿侧边块布局（3fr:8fr）
+5. **再补"有文字"的填充内容**：
+   - 补**带标题+描述的完整模块**：Highlight Box ≤2框时，强制补1个配套模块凑成3框
+   - 填充物标准：必须满足以下之一——
+     - **数据型callout**：包含1-2个关键数字/指标
+     - **引用型总结**：从已有2框内容中提炼的共同结论
+     - **增值说明**：该主题下未被前2框覆盖的第三维度信息
+   - 格式：与标准 Highlight Box 框一致（h3 标题 + p 描述段），禁止纯色块或单句短文字
+6. **仍不达标再重构**：
+   - 改为双栏/竖排结构，或与相邻页合并
+
+> 只加色块不加文字 = 无效修复。
+
+---
+
+## Phase 0：检测模式
+
+确定用户需求：
+
+- **Mode A：新建演示** — 从零创建，进入Phase 1
+- **Mode B：PPT转换** — 转换.pptx文件，进入Phase 4
+- **Mode C：优化已有** — 读取并增强现有HTML演示
+
+### Mode C 修改规则
+
+增强现有演示时，视口适配是最大风险：
+
+1. 添加内容前：计算现有元素数量，对照密度上限
+2. 添加图片：必须有 `max-height: min(50cqh, 400px)`，超限则拆分
+3. 添加文字：单页最多8-10要点，超限则拆分为续页
+4. 先做空白治理（行距→密度→带文字填充），再考虑拆页
+5. 修改后验证：`.slide` 有 `overflow: hidden`，新元素使用 `clamp()`，内容适配1280x720
+6. 体量复检：删除重复样式与无效节点，避免优化后HTML膨胀
+
+---
+
+## Phase 1：需求澄清（新建演示）
+
+**一次 AskUserQuestion 提出全部问题：**
+
+- **用途**：工作汇报 / 培训课件 / 宣讲路演 / 制度宣导
+- **风格**：商业办公风（推荐）/ 严肃风 / 温柔风 / 活泼风
+- **页数**：短篇5-10 / 中篇10-20 / 长篇20+
+- **内容**：全部就绪 / 粗略大纲 / 仅有主题
+- **内联编辑**：是（推荐，支持浏览器内编辑+导出）/ 否
+
+根据用途自动匹配风格和密度（见"用途→风格自动匹配"表）。记住编辑选项——决定Phase 3是否包含编辑代码。有内容则请用户分享。
+
+收到内容后，额外提取以下两项信息（用户未主动提供则询问）：
+- **叙事锚点** — 本系统/模块与竞品或上一版本的核心差异是什么？（1句话，无则记"无"）
+- **验证证据** — 关键模块是否有落地验证或预期价值？（1句话，无则记"待补充"）
+
+这两项信息将填入版式规划表的 `Anchor` 列，驱动每页开头的"为什么"钩子。
+
+### 图片评估（如果提供了图片）
+
+逐张查看图片，评估可用性/概念/主色调，与用户共同设计大纲，通过 AskUserQuestion 确认后进入 Phase 2。无图片直接进 Phase 2。
+
+---
+
+## Phase 2：风格确认
+
+确认 Phase 1 选择的风格。如需更换，参考"四种风格定义"表格。所有风格共享：白底、品牌绿主色、固定LOGO、Noto Sans SC + Manrope字体。
+
+---
+
+## Phase 3：生成演示
+
+使用Phase 1的内容和Phase 2的风格生成完整演示。
+
+**生成前，必须读取以下支持文件：**
+
+- [STYLE_PRESETS.md](STYLE_PRESETS.md) — 四风格色值、Canvas CSS、自适应字号体系
+- [viewport-base.css](viewport-base.css) — 必须包含的响应式CSS
+- [html-template.md](html-template.md) — HTML架构和JS功能
+- [animation-patterns.md](animation-patterns.md) — 四风格动效参考
+- [references/layouts.md](references/layouts.md) — 版式骨架库（直接粘贴使用）
+
+**关键要求：**
+
+- 单一自包含HTML文件，所有CSS/JS内联
+- 包含viewport-base.css完整内容到 `<style>` 块
+- 包含STYLE_PRESETS.md中对应风格的Canvas CSS
+- 字体：Noto Sans SC + Manrope（Google Fonts），**严禁**系统字体
+- 所有尺寸使用cqw/cqh + clamp()，**严禁裸固定** px/rem（允许在 `clamp()`/`min()`/`max()` 中作为上下限边界值）
+- 每个section需要清晰的 `/* === 段落名称 === */` 注释
+
+### 自适应字号策略
+
+**字号体系（写死，所有风格共用，实际CSS值以 viewport-base.css 和 STYLE_PRESETS.md 为准）**：
+
+| 变量 | 值 | 等效视觉参考 |
+|------|-----|------------|
+| --title-size | clamp(2rem, 2.1cqw, 4rem) | ≈58px 封面/内容页大标题 |
+| --h2-size | clamp(1.55rem, 1.85cqw, 2.9rem) | ≈51px 二级标题 |
+| --h3-size | clamp(1.45rem, 1.65cqw, 2.5rem) | ≈45px 三级标题 |
+| --subtitle-size | clamp(1.3rem, 1.35cqw, 2.1rem) | ≈37px 副标题/强调 |
+| --body-size | clamp(1.2rem, 1.15cqw, 1.8rem) | ≈31px 正文 |
+| --body-l1 | clamp(1.05rem, 0.95cqw, 1.4rem) | ≈26px 一级正文 |
+| --body-l2 | clamp(0.95rem, 0.85cqw, 1.2rem) | ≈23px 二级正文 |
+| --small-size | clamp(0.9rem, 0.8cqw, 1.1rem) | ≈22px 注释/标签 |
+| --stat-size | clamp(2.25rem, 2.55cqw, 5rem) | ≈71px 大数字/KPI |
+
+**中文行距标准（NON-NEGOTIABLE）**：
+- --line-height-title: **1.5**（标题紧凑，中文方块字视觉面积大，不宜过松）
+- --line-height-body: **1.7**（正文标准，中文排版黄金区间1.6-1.8）
+- --line-height-tight: **1.6**（紧凑排版，列表/表格内使用）
+- 严肃风(紧凑): body=1.6, tight=1.5
+- 温柔风(宽松): body=1.85, tight=1.7
+- 严禁使用2.5以上的行距，中文2.5+会导致行间空白过大、页面溢出
+
+**字号比例硬约束**：
+- 相邻字号层级cqw差值不超过1.0，确保平滑过渡无断崖
+- 标题字号 / 正文字号比例必须在 **1.5~2.5倍** 之间，禁止出现3倍以上悬殊差距
+- 正文最小不得小于0.9rem（约14.4px），禁止出现难以阅读的细小文字
+- font-weight 禁止使用200/300（极细体），正文最低400，标题最低500
+- 任何字号不得在1280px视口下渲染为小于14px的物理像素
+- 字号必须使用预定义CSS变量（--title-size/--h2-size/--h3-size/--subtitle-size/--body-size/--body-l1/--body-l2/--small-size/--stat-size），禁止直接写clamp()或固定px值
+- **严禁在内容页使用.h-hero类（6.4cqw≈82px），.h-hero仅限封面页使用**
+- **内容页标题必须使用 `--title-size` 变量（见上表），严禁使用 `.h-hero` 类**
+
+**封面页标题字号规范**（最高优先级，NON-NEGOTIABLE）：
+
+| 页面类型 | 标题字号 | 说明 |
+|---------|---------|------|
+| **封面页标题** | `6.4cqw` | 最大字号，视觉焦点，使用 `.h-hero` 类 |
+
+**规则**：
+1. 封面页标题**必须**使用 `6.4cqw`，对应 CSS 类 `.h-hero`
+2. **严禁**在封面页使用 2.1cqw 或更小的内容页字号
+3. 如果封面页标题是中文短标题（≤8字），直接用 6.4cqw，不要套用内容页分档表
+
+**章节分隔页 vs 结尾页标题字号**：
+
+| 页面类型 | 标题字号 | 说明 |
+|---------|---------|------|
+| 章节分隔页标题 | `5.2cqw` | **比封面页小2号**，保持层级差异 |
+| 结尾页标题 | `5.2cqw` | 与章节分隔页同级 |
+
+**规则**：章节分隔页/结尾页必须降级至 5.2cqw，严禁使用 5.8cqw 或 6.4cqw。
+
+**内容页中文大标题分档**（仅适用于内容页，封面页/章节分隔页/结尾页不适用）：
+
+| 标题形态 | 推荐字号 | 适用场景 |
+|---------| ---------|---------|
+| 1行，≤8个中文字符 | `2.1cqw` | 内容页标题 |
+| 2行，每行≤8个中文字符 | `1.85cqw` | 内容页长标题 |
+| 2行，任一行9-12个中文字符 | `1.65cqw` | 内容页超长标题 |
+| 3行或更长 | 优先改写标题；不得已时用 `1.4cqw` | 内容页多行标题 |
+
+**规则**：此表**仅适用于内容页**，封面页必须用 6.4cqw，章节分隔页必须用 5.2cqw。
+
+**正文字号自适应规则**：
+
+- 内容少（≤4条要点）：正文偏大，留白充足，用浅绿底色块填充空间
+- 内容标准（5-8条要点）：正文标准，留白均衡
+- 内容多（9-10条要点）：正文偏小，分栏排列，行距收紧
+- 内容密集（11-14条要点）：正文最小，必须2-3栏排列，删除装饰仅保留绿左边框
+
+**图片与文字字号协调规则**：
+
+| 场景 | 规则 | 示例 |
+|------|------|------|
+| 图片 + 说明文字 | 说明文字字号 ≥ 图片标题字号 - 1级 | 图片标题用 --body-size，说明文字最小 --body-l1 |
+| 图片 + 段落文字 | 段落文字字号 ≥ 图片相关文字 - 1级 | 图片旁边正文用 --body-size，其他文字最小 --body-l1 |
+| 多图排版 | 所有文字字号不得小于最小图片说明 - 1级 | 最小图片说明用 --body-l1，全页文字最小 --body-l2 |
+
+**规则**：
+1. 图片相关文字（标题/说明/标注）是视觉锚点，其他文字不得与其产生过大字号落差
+2. 字号层级差值最大为 1 级（如 body-size → body-l1 可以，body-size → small-size 不行）
+3. 确保图文混排时的视觉平衡，避免文字“配不上”图片
+4. 如果页面无图片，此规则不适用
+
+**行间距**：标题 `line-height: 1.4-1.5`，正文 `line-height: 1.6-1.85`，根据内容密度微调。中文方块字视觉面积大于英文同字号，行距超过1.9会导致行间空白失控、内容溢出
+
+### 版式选择规则
+
+1. 从 [references/layouts.md](references/layouts.md) 选择版式骨架，直接粘贴替换文案
+2. **不要从零写幻灯片**——使用预定义骨架
+3. 遵守 [references/layout-lock.md](references/layout-lock.md) 的版式多样性约束：
+   - **禁止相邻2页使用同种版式**（相邻页强制不同版式，间隔≥1页才能复用同种版式）
+   - 禁止连续3页使用同种版式结构
+   - ≥8页需≥6种不同版式
+   - 每3-4页插入1个呼吸页（章节分隔/大引用/数据大字报）
+4. **版式规划表前置强制**（必须在生成任何HTML代码前执行）：
+   - 生成代码前，**必须先输出版式规划表并等待用户确认**
+   - 规划表至少包含：`页码 / 版式名称 / 结构特征 / 同结构计数 / 是否使用新版式 / 选用理由 / Anchor`
+   - `Anchor` 列填入 Phase 1 提取的叙事锚点：每页用 1 句话说明"为什么讲这个"（如"传统硬编码无法动态编排 → A2A 协议标准化"）。无锚点标记"无"，待补充标记"待补充"
+   - **自检清单**（输出规划表后必须执行，任一不通过不得进入代码生成）：
+     - [ ] 无相邻2页同版式
+     - [ ] 竖线2列模块计数 ≤ 3页
+     - [ ] KPI Hero ≤ 2页
+     - [ ] Pipeline ≤ 2页
+     - [ ] Table/Data ≤ 2页
+     - [ ] 新3种版式使用种类：≥2种（≥8页）或 3种全用（≥12页）
+     - [ ] 版式种类总数 ≥ 6种（8-12页）或 ≥ 8种（13-20页）
+     - [ ] 无连续3页同版式
+5. **结构去重**（核心规则，防止AI倾向性地反复使用同一结构）：
+   - **竖线2列模块结构**（Text-Heavy/Two Column 的竖线border-left版）在整份PPT中使用次数不得超过 **3页**，即使内容不同也不得超过——因为视觉结构完全相同（标题+2列竖线列表），3页以上必导致版式单调
+   - **同结构检测标准**：如果两页的主体区域布局结构相同（如都是"标题+2列等高竖线模块"、都是"标题+4格KPI卡片"），则视为同结构，受配额限制
+   - **同结构上限**：任何一种结构在整个PPT中使用不得超过3页
+6. **三种版式强制配额**（打破竖线模块依赖）：
+   - ≥8页PPT：Highlight Box / Metric Row / Feature Grid 三种新版式中至少使用 **2种**
+   - ≥12页PPT：三种新版式 **全部使用**，且每种至少1页
+   - 适用场景：Metric Row 替代 KPI Hero 展示数字、Feature Grid 替代竖线模块展示功能、Highlight Box 替代竖线模块展示要点
+7. **版式替换策略**（遇到竖线模块超额时的优先替换方案）：
+   - 竖线模块 → Feature Grid（同类内容用图标+文字卡片展示）
+   - 竖线模块 → Highlight Box（要点强调用高亮框展示）
+   - KPI Hero → Metric Row（数字展示改用无框色线版）
+8. **动态计数器机制**（生成时实时追踪）：
+   - 每页末用注释记录：`<!-- 当前版式: [版式名] / 竖线2列:N / KPI Hero:N / Pipeline:N / Table:N / 版式种类:N -->`
+   - 关键计数器：竖线2列、KPI Hero、Pipeline、Table/Data
+   - **任一计数器触顶时，必须在注释中给出警告，并在下一页强制切换版式**
+   - **前5页不可省略此注释，每页末尾必须有版式计数注释**
+
+9. **叙事锚点规则（Anchor钩子句）**（每页开头必须有"为什么"钩子，P0级强制规则）：
+   - **所有内容页**（不含封面/章节分隔/结尾页）的 `slide-body` 开头必须加入 1 行"为什么"钩子，再展示事实——这是每页的内容起点
+   - 钩子来自规划表的 `Anchor` 列，使用标准的 **"从/传统/过去 [痛点] → 系统/平台/方案 [解决方案]"** 对比句式
+   - 钩子句格式：`<p class="reveal" style="font-size:var(--body-l1);color:var(--text-secondary);line-height:var(--line-height-body);">从[痛点]到[解决方案]，...</p>`
+   - 示例：
+     ```
+     // 好——有钩子
+     "传统 Agent 间通过 REST 硬编码调用，无法动态编排 → A2A 协议实现标准化 Agent 发现与任务路由"
+     // 好——有钩子
+     "从手工Excel权限表到系统化集中管控，平台规模增长300%..."
+     // 好——有钩子
+     "从Java单体到Python全栈，我们采用前后端分离架构..."
+     // 差——纯事实罗列
+     "70+ API 端点、16 个模型、3 种协议"
+     ```
+   - 如果 Anchor 为"无"，则描述"本页模块要解决什么问题"
+   - 如果 Anchor 为"待补充"，则描述"预期价值或设计目标"
+   - **固化规则**：每页内容区第1行必须为Anchor钩子句，连续2+页以纯名词短语开头（无"为什么"钩子）→ 不合格，必须修复
+
+### ≤3模块竖向排版+侧面绿色块规则（写死）
+
+**当一页只有3个及以下内容模块（卡片/bordered-block/green-card/step-card等）时，必须遵守以下规则：**
+
+1. **禁止横向排列**：3个及以下模块不得使用 grid-3 或横向flex排列
+2. **必须竖向排版**：所有模块纵向堆叠，从上到下依次排列
+3. **必须加侧面绿色块**：页面采用左右两栏布局（比例 3fr 8fr 或 4fr 7fr），左栏为浅绿底色侧边块，右栏为内容模块竖向堆叠
+4. **侧面绿色块必须有文字**：绿色侧边块内必须包含可阅读文字（关键要点/核心数据/总结引用），不得为空色块（空色块=空白）
+5. **侧面绿色块样式**：`background: var(--brand-green-soft); padding: clamp(1rem, 2cqw, 2rem); display: flex; flex-direction: column; justify-content: center;`
+6. **右栏模块交替背景色**：3个竖向堆叠的模块必须交替使用背景色填充，形成视觉节奏——
+   - 第1个模块：透明背景（默认）
+   - 第2个模块：`background: var(--brand-green-ultra)`（极浅绿底，rgba(0,167,88,0.06)）
+   - 第3个模块：透明背景（默认）
+   - 交替规则：奇数位透明，偶数位极浅绿底；如果模块数>3，继续交替（4=浅绿底，5=透明……）
+   - 实施方式：在偶数位模块的 `style` 中添加 `background: var(--brand-green-ultra); border-radius: var(--corner-radius);`
+7. **封面页/结尾页豁免**：仅封面页和结尾页可豁免此规则
+
+**章节分隔页右侧绿色色块填充规则**：
+
+章节分隔页（Section Divider）虽不适用"≤3模块竖向排版"规则，但**必须遵守绿色色块填充规则**：
+
+**色块位置自适应判断**（关键规则）：
+
+1. **判断左侧文字区域宽度**：
+   - 左侧文字版（标题+描述）宽度 < PPT宽度的50% → **色块放下方**（上下布局）
+   - 左侧文字版宽度 ≥ PPT宽度的50% → **色块放右侧**（左右布局）
+
+2. **左右布局（色块在右侧）**：
+   - 采用左右两栏布局（比例 7fr 4fr 或 8fr 3fr）
+   - **内部容器必须跨满 slide 全高**：`.slide` 的 CSS grid 为 `auto 1fr auto`（三行），章节分隔页的唯一子容器默认只占第一行——必须加 `grid-row:1/-1; height:100%` 强制跨满三行，否则负边距无法接底
+   - **右侧色块必须从页面顶部边缘延伸到底部边缘**：由于 `.slide` 自带 `padding`，仅靠 `height: 100%` 无法填满色块上下空白——必须使用**负边距突破 slide padding**。`margin-bottom` 必须与 `.slide` 的 `padding-bottom` 一致，统一使用 `--footer-height` 变量：
+     ```
+     margin-top: calc(-1 * var(--slide-padding));
+     margin-right: calc(-1 * var(--slide-padding));
+     margin-bottom: calc(-1 * (var(--slide-padding) + var(--footer-height)));
+     ```
+   - 禁止右侧色块只占一小块高度（如只占50%高度=违规）
+   - 右侧色块样式：`background: var(--brand-green); margin-top: calc(-1 * var(--slide-padding)); margin-right: calc(-1 * var(--slide-padding)); margin-bottom: calc(-1 * (var(--slide-padding) + var(--footer-height))); padding: clamp(1.5rem, 3cqw, 3rem); display: flex; flex-direction: column; justify-content: center;`
+   - **必须使用品牌绿色（#00A758）**，不得使用浅绿（var(--brand-green-soft)）
+   - **色块内文字行距**：遵循下文“统一规则（避免重复）”，固定为 `line-height: 1.5`
+   - **左栏文字必须垂直+水平居中**：左栏 `justify-content:center; align-items:center`，使文字视觉重心与右侧色块的垂直中轴对齐，brand-rule水平居中。严禁使用 `justify-content:flex-start` 或 `align-items:flex-start`
+
+3. **上下布局（色块在下方）**：
+   - 采用上下两栏布局（上方标题区 + 下方色块区）
+   - 下方色块全宽填充：`grid-template-rows: auto 1fr` 或 `flex: 1`
+   - 下方色块样式：`background: var(--brand-green); padding: clamp(1.5rem, 3cqw, 3rem); width: 100%;`
+   - **必须使用品牌绿色（#00A758）**
+
+4. **色块内容**：可包含章节要点预览（3-4条）、核心数据、引用金句、或章节关键词标签云
+5. **色块内必须有文字**：不得为空色块（空色块=空白）
+
+**章节分隔页 HTML骨架**详见 [references/layouts.md](references/layouts.md) Layout 2。关键要点：
+- 左右布局：内部 grid 容器必须加 `grid-row:1/-1; height:100%`（跨满 slide 三行），否则负边距无法接底
+- 左栏 `justify-content:center` 垂直居中，右栏绿色块负边距接顶接底
+- 上下布局：内部 flex 容器加 `grid-row:1/-1`，下方色块 `flex:1` 全宽填充
+
+### 绿蓝双色系统（NON-NEGOTIABLE）
+
+**品牌绿（#00A758）为主色，辅助蓝（#024097）为强调色**。奇数位绿、偶数位蓝，逐位置指定，打破均匀感。
+
+辅助蓝色系变量（已在 STYLE_PRESETS.md 定义）：`--accent-navy: #024097` / `--accent-navy-dark: #02306f` / `--accent-navy-soft: #e8edf6` / `--accent-navy-ultra: rgba(2,64,151,0.06)`
+
+**绿蓝交替速查表**（每页独立计数，奇绿偶蓝）：
+
+| 应用场景 | 奇数位 | 偶数位 | 禁止 |
+|---------|-------|-------|------|
+| KPI / Metric 数字 | `color: var(--brand-green)` | `color: var(--accent-navy)` | text-primary / text-secondary |
+| Pipeline Tag 背景 | `background: var(--brand-green)` | `background: var(--accent-navy)` | 全绿 |
+| 竖线 border-left（行间） | `3px solid var(--brand-green)` | `3px solid var(--accent-navy)` | 同行混色 |
+| ≤3模块竖排竖线 | `3px solid var(--brand-green)` | `3px solid var(--accent-navy)` + `background: var(--brand-green-ultra)` | 横排 |
+| Feature Grid 图标圆背景 | `var(--brand-green-soft)` / `var(--brand-green-dark)` 字 | `var(--accent-navy-soft)` / `var(--accent-navy-dark)` 字 | 全绿 |
+| Highlight Box 版本 | 绿版：客户/产品类信息 | 蓝版：数据/合规/监管类信息 | 全绿 |
+| Metric Row 顶线+数字 | `border-top: 2px solid var(--brand-green)` | `border-top: 2px solid var(--accent-navy)` | 全绿 |
+| Pill Tag | `--brand-green-soft` 底 + `--brand-green-dark` 字 | `--accent-navy-soft` 底 + `--accent-navy-dark` 字 | 彩色 |
+
+**生成后自检**：搜索所有 KPI/数字/Tag 中的 `color: var(--text-primary)` 或 `text-secondary`，如有则替换为 `accent-navy`。
+
+**严禁渐变色（NON-NEGOTIABLE）**：禁止 `linear-gradient`/`radial-gradient`/`conic-gradient`，禁止渐变字体（`background-clip:text + gradient`），禁止毛玻璃/阴影卡片/彩色渐变背景，所有颜色均为纯色。
+
+### 三种新模块样式
+
+除原有12种版式外，还有3种新模块样式（Layout 13-15）和3种变体版式（Layout 1B封面/Layout 11B结尾/Layout 16混合页），共计18种，用于增加页面多样性：
+
+1. **Highlight Box（高亮框）**：`border-left:3px` + 极浅底色的信息强调框，绿蓝双版——
+   - 绿色版：`border-left: 3px solid var(--brand-green); background: var(--brand-green-ultra);` → 用于客户/产品类信息
+   - 蓝色版：`border-left: 3px solid var(--accent-navy); background: var(--accent-navy-ultra);` → 用于数据/合规/监管类信息
+   - 内部文字：绿色版 `color: var(--brand-green-dark); font-weight: 500`，蓝色版 `color: var(--accent-navy-dark); font-weight: 500`
+   - 圆角：右侧两角 `border-radius: 0 var(--corner-radius) var(--corner-radius) 0`
+
+2. **Metric Row（无框大数字横排）**：比 KPI Hero 更轻量的数字展示——
+   - 无卡片边框，仅顶部2px色线 + 大数字 + 标签 + 副标签
+   - 色线绿蓝交替：奇数位 `border-top: 2px solid var(--brand-green)`，偶数位 `border-top: 2px solid var(--accent-navy)`
+   - 数字颜色跟随色线：奇数 `color: var(--brand-green)`，偶数 `color: var(--accent-navy)`
+   - 数字字号：`font-size: clamp(1.4rem, 2.6cqw, 3rem); font-weight: 800`
+   - 布局：`display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(0.5rem,1cqw,1.5rem);`
+
+3. **Feature Grid（图标+文字卡片）**：左图标+右文字的功能展示卡片——
+   - 图标圆：`width/height: clamp(36px,3.6cqw,52px); border-radius:10px; display:flex; align-items:center; justify-content:center;`
+   - 图标圆颜色交替：奇数 `background:var(--brand-green-soft); color:var(--brand-green-dark)`，偶数 `background:var(--accent-navy-soft); color:var(--accent-navy-dark)`
+   - 卡片：`background:var(--bg-secondary); border:1px solid var(--divider); border-radius:var(--corner-radius); padding:clamp(0.9rem,1.6cqw,1.8rem); display:flex; gap:clamp(0.6rem,1cqw,1.2rem); align-items:flex-start;`
+   - 布局变体（按卡片数量选择）：
+
+| 卡片数量 | grid布局 | 图标尺寸 | 内距调整 | 描述字号 |
+|--------|---------|---------|---------|---------|
+| 3个 | `repeat(3,1fr)` 横排 | `clamp(36px,3.6cqw,52px)` | 标准 | `var(--small-size)` |
+| 4个 | `1fr 1fr`（2x2） | `clamp(36px,3.6cqw,52px)` | 标准 | `var(--small-size)` |
+| 6个 | `1fr 1fr`（2x3，`data-density="compact"`）| `clamp(32px,3.2cqw,46px)` | `clamp(0.7rem,1.2cqw,1.4rem)` | `var(--body-l2)` |
+| 8个 | `1fr 1fr`（2x4，`data-density="compact" data-content-amount="dense"`）| `clamp(28px,2.8cqw,40px)` | `clamp(0.6rem,1cqw,1.2rem)` | `var(--body-l2)` |
+
+### 新版式使用场景触发器（遇到以下内容类型时必须使用）
+
+当页面内容匹配以下触发条件时，**优先使用新版式**，除非已有同结构超标：
+
+| 内容类型 | 必须使用的版式 | 替代的旧版式 | 触发条件 |
+|---------|--------------|------------|----------|
+| 4+个数字指标展示 | **Metric Row** | KPI Hero | 页面无图片、纯数字+标签 |
+| 3-4个功能特性介绍 | **Feature Grid** | 竖线2列模块 | 内容有图标/编号+短描述 |
+| 2-4条要点强调 | **Highlight Box** | 竖线2列模块 | 内容有客户/产品/数据/合规类要点 |
+| 对比分析（2项） | Highlight Box（绿蓝双版） | Comparison | 对比项≤2个 |
+| 核心数据（2-4个） | Metric Row | KPI Hero | 需要强调趋势（同比/环比） |
+
+**规则说明**：
+- 当竖线2列模块计数已达3页上限时，**必须**使用触发器映射的替代版式
+- 当 KPI Hero 计数已达2页上限时，**必须**使用 Metric Row 替代
+- ≥8页PPT必须使用≥2种新版式，≥12页PPT必须全部3种新版式都使用
+
+> 统一规则（避免重复）：深色块内文字行距固定 1.5；brand-rule 在深色背景必须加 `.on-dark`；同行同色、行间按绿蓝交替。
+
+### 通用版式微调规则
+
+以下规则适用于所有内容页，确保视觉层级分明、节奏舒适：
+
+0. **header-body间距控制**（新增，P1级）：
+   - `.slide` 使用 `grid-template-rows: auto 1fr auto` 时，`row-gap` 必须设为 `var(--content-gap)`（约 2cqw），**禁止使用 `var(--section-gap)`（约 4cqw）**，否则标题与正文之间出现大段空白
+   - 具体实施：`.slide` CSS 的 `row-gap` 引用 `var(--header-body-gap)`（= `var(--content-gap)`），不要直接写 `var(--section-gap)`
+   - 示例：`.slide { display: grid; grid-template-rows: auto 1fr auto; row-gap: var(--header-body-gap); ... }`
+   - 四风格密度异常规则：若非 content-gap 不足以区分层级，最多用到 `clamp(0.5rem, 1.5cqw, 1.5rem)`
+
+0.5 **钩子句与正文内容间距控制**（修正，P1级）：
+   - `.slide-body` 的 `gap` 必须设为 `var(--element-gap)`（约1cqw），**禁止使用 `var(--content-gap)`（约2cqw）**，否则钩子句与后续内容块之间间距过大
+   - 钩子句 `<p>` 必须添加 `.hook-sentence` CSS 类，该类设置 `margin-bottom: calc(var(--element-gap) * 0.5)`（约0.5cqw）
+   - 效果：钩子句→正文的最终间距 = `max(slide-body gap, hook-sentence margin-bottom)` ≈1cqw，比原先减半
+   - CSS实现：
+     ```css
+     .slide-body { gap: var(--element-gap); }
+     .hook-sentence { margin-bottom: calc(var(--element-gap) * 0.5); }
+     .hook-sentence + * { margin-top: 0; }
+     ```
+   - 所有包含 `从...到...` 钩子句的 slide-body 内的 `<p>` 标签，必须添加 `class="reveal hook-sentence"`
+   - **严禁**在 `.slide-body` 上使用内联 `style="gap: var(--content-gap)"` 覆盖上述规则
+
+1. **色块对侧文字垂直居中**：当页面一侧有色块（浅绿侧边块/深绿分隔块），另一侧的文字内容必须 `justify-content:center` 垂直居中，使文字的垂直中轴与色块的垂直中轴对齐。严禁文字顶部对齐后留出大片底部空白
+2. **brand-rule水平居中强制**：任何包含 `.brand-rule` 的 `flex-direction:column` 容器，必须同时声明 `align-items:center`。brand-rule为 `inline-flex`，仅靠 `justify-content:center` 只能垂直居中，无法水平居中——遗漏 `align-items:center` 会导致绿条+灰尾装饰线整体偏左，视觉失衡
+3. **双栏内容密度均衡**：左右双栏布局时，两栏内容量（要点数/段落数）差异不得超过20%。若一侧内容明显偏少（导致悬空留白），应①补充callout块 ②调整段落长度 ③改用竖向堆叠版式（Highlight Box/Pipeline）。差异超20%的页面必须重构
+4. **多排模块行间距增大+末行贴近底部**：同一页面出现≥2排模块时，必须遵守——
+   - **排间距 > 同行内模块间距**：`row-gap: var(--section-gap); column-gap: var(--content-gap);`，禁止行列间距相同
+   - **末行贴近页面底部**：多排模块的容器使用 `display:flex; flex-direction:column; justify-content:space-between`，使最后一行内容自动贴近页面底部。禁止末行与页面底边之间留出大面积空白
+5. **竖线对齐+等长+行间颜色交替**：模块使用 `border-left` 竖线时，必须遵守以下子规则——
+   - **对齐与等长**：同一行内所有模块的竖线必须严格左对齐（相同 `border-left-width` + 相同 `padding-left`），使用 `align-items:stretch` 让同行模块等高，竖线从模块顶部延伸至底部
+   - **行内统一色**：同一行所有模块竖线使用同一颜色，禁止同行混色
+   - **行间颜色交替**：奇数行绿、偶数行蓝，详见"绿蓝交替速查表"
+6. **混合展示方式间距增大**：当同一页使用≥2种模块展示方式（如无框文字+竖线框、卡片+绿线分割等），**不同样式区域之间的间距必须使用 `var(--section-gap)`**（而非 `var(--content-gap)`），确保视觉层级分明
+7. **Timeline横线动态定位**：时间线节点横线必须 `top:50%; transform:translateY(-50%)` 穿过圆点中心；圆点尺寸用 `clamp(8px,1cqw,14px)`；slide-body 用 `justify-content:center` 保持垂直居中
+
+8. **竖线模块数量下限（新增，P1级）**：同一页内使用 `border-left` 竖线装饰的模块（Highlight Box 框、Two Column 竖线栏、Comparison 竖线对比栏等），单个页面的竖线模块数量**不得少于4个**：
+   - 竖线模块 < 4个 → 必然导致底部大面积空白或填充困难，必须改用无框装饰方案
+   - 替代方案：使用纯背景色块（`background: var(--brand-green-ultra)`）替代竖线，或改用 Feature Grid 卡片式布局
+   - 竖线模块内部必须有 h3 标题 + ≥3 行/≥50 字正文描述（见"模块质量要求"），禁止空竖线框
+   - 竖线模块自身使用 `flex:1;display:flex;flex-direction:column;justify-content:center;` 使内容垂直居中，避免顶部对齐底部空白
+
+### 模块质量要求（每个模块必须 ≥2行信息，P1级强制规则）
+
+**每个内容模块的文本信息量不得少于2行可阅读内容。**
+
+| 模块类型 | 必须包含 | 最少信息量 |
+|---------|---------|-----------|
+| Feature Grid卡片 | 图标(奇绿偶蓝) + 标题(h3) + 描述(≥20字) | 2行（标题+≥1句说明） |
+| Highlight Box | 左侧色线(绿蓝交替) + 标题 + 正文描述(≥30字) | 2行（主题+细节） |
+| Metric Row | 顶线(奇绿偶蓝) + 大数字 + 指标名称 + 副说明 | 3行（数字+名+副） |
+| Pipeline步骤 | 编号圆圈 + 步骤名 + 步骤说明(≥15字) | 2行（步骤名+说明） |
+| Comparison对比 | 方案标签 + 方案标题 + ≥3个要点 | 4行（标签+标题+3条） |
+| **竖线模块（提升，P1级）** | 左侧竖线 + h3标题(≥4字) + ≥3行正文(≥50字) | **≥4行（标题+≥3行正文）** |
+| 表格每行 | 指标名 + ≥2个数据列 | 1行表头+≥2行数据 |
+
+**固化规则**：
+- 仅标题+1行描述的卡片不合格，必须展开描述至≥2行
+- Feature Grid单个卡片内部使用 `flex;flex-direction:column;gap:clamp(0.1rem,0.3cqw,0.3rem)` 布局，确保标题与描述纵向排列
+- Pipeline步骤卡片的说明文字必须≥15字，不能只有步骤名
+
+### 卡片式占比强制约束（P0级硬约束）
+
+**卡片式布局（带边框/背景的卡片页）不得超过总页数的40%，无框版式必须≥60%。**
+
+卡片式版式列表：KPI Hero、Image Grid、Pipeline/Process、Comparison、Table/Data、Feature Grid
+无框版式列表：Hero Cover、Section Divider、Big Quote、Text-Heavy、Closing、Highlight Box、Metric Row
+
+**强制规则**：
+1. 生成前规划表必须计算卡片页比例，超过40%时必须替换部分卡片页为无框版式
+2. **连续2页以上出现相同结构的圆角卡片框框=违规**
+3. 每2-3页卡片页后，必须接1页无框纯文字/大引用/章节分隔页
+4. Phase 5.5 门禁3：卡片式布局 ≤ 40%，否则禁止交付
+
+### 内容密度自适应
+
+- **内容少时**：核心数字放大至80pt（`font-size: clamp(4rem, 8cqw, 8rem)`）放在右下角，与左上标题形成对角呼应
+- **内容多时**：删除所有非必要标签背景和边框，仅保留品牌绿左边框作为最小视觉锚点，保持极简
+
+**KPI Hero 双行规范**（6-8个指标时）：
+
+- 排列为 2行×3列 或 2行×4列，每行作为独立视觉单元
+- 行间必须添加视觉分隔：`border-top: 1px solid var(--divider)` 分割线 **或** 第二行整体加 `background: var(--bg-secondary)`
+- 可在每行左侧添加行标签（如"基础指标"/"协议支持"），字号 `var(--small-size)`，颜色 `var(--brand-green)`，左对齐
+- 双行KPI仍遵循绿蓝交替速查表（全局顺序：第1个绿→第2个蓝→第3个绿……，不按行重置）
+- 超过8个KPI改用 Metric Row（无框色线版），避免卡片密度过高
+
+### 空间与字数门禁（精简整合，强制执行）
+
+**空间锚点**：
+- 纯白页面禁止：任何内容页必须有至少1个品牌绿色元素（绿线/绿底块/绿标题/绿数字）
+- 严肃风禁止“大面积纯白 + 细线 + 小字号”的稀疏极简画面
+
+**字数门禁（除封面/章节分隔/结尾）**：
+- 内容页/对比页：100-600字
+- 数据页（单行4个）：**120-600字**（仅4列数字约80字，必须加底部填充物使之≥120字）
+- 数据页（双行6-8个）：120-600字
+- 流程页：80-600字
+
+**空白判定门禁**：
+- 空白定义：无文字区域即空白（色块无文字、装饰线都算空白）
+- 任一方向空白 > 40%：该页不合格
+
+**模块数量与版式匹配规则（NON-NEGOTIABLE）**：
+- Highlight Box **仅2个独立要点**时：禁止使用标准并排2模块；必须选其一——
+  - 改用 **Two Column（竖线双栏）+ 左绿侧边块（3fr:8fr）** 布局
+  - 或**补第3个完整模块凑成3框** → 使用标准 Highlight Box 纵向3框模板。补的模块必须满足（三选一）：①数据型callout（含关键数字/指标）②引用型总结（共性提炼）③增值说明（主题下第三维信息）。格式：h3标题 + p描述段，禁止纯色块或单句短文字
+  - 或使用纵向2框变体：容器 `display:flex;flex-direction:column;flex:1;`，每框 `flex:1;justify-content:center;` 平分垂直空间（仅当总字数≥200字时可用，字数不足时纵向拉伸无效，必须改用前两种方案）
+- Feature Grid **仅2个卡片**时：禁止使用卡片页（2个卡片必导致底部大面积空白）；必须改用竖线双栏模块（Two Column 双文字栏变体）
+- Two Column 双文字栏 **左右各仅2个模块**时：每个模块内的 `<p>` 描述段必须加 `flex:1;display:flex;align-items:center;`，使文字块纵向拉伸填充，禁止顶部对齐后留出底部空白
+- **Metric Row 页（仅4列无框数字）**：若仅有 1 行 anchor 句 + 4 列数字指标且无底部填充区块，判定为底部空白超标。必须在指标行下方补充 callout/数据表/趋势块，使其内容总字数≥120字
+- **装饰方向一致性（新增，P1级）**：同一页内禁止横线装饰和竖线装饰混用。
+  - Metric Row 使用 `border-top` 横线 → 底部填充只能使用横线装饰（`border-top` 色块、纯背景色块、无框数据表），**禁止 `border-left` 竖线**
+  - 竖线类版式（Highlight Box / Two Column / Comparison 使用 `border-left`）→ 底部填充只能使用竖线装饰，禁止 `border-top` 横线
+  - 具体方案：Metric Row 底部填充改为 `border-top: 2px solid var(--brand-green)` + `background: var(--brand-green-ultra)` 的横线色块，或纯 `background` 色块，禁止使用 `border-left`
+- **所有内容页**（封面/结尾除外）：任意模块数≤3且非竖向堆叠的页，必须检查底部空白；超标则执行垂直拉伸填充；模块数≤2且字数<200字时按"内容量不足直接重构"处理
+
+**修复顺序（必须按序）**：
+1. 调排版：`line-height` +0.1（最高1.8），必要时提高内容密度（relaxed→normal→compact）
+2. 垂直拉伸：按上述拉伸规则处理
+3. 加内容：补充说明句、要点解释、或带文字callout（只加色块无效）
+4. 重构版式：双栏/竖排/通栏总结；仍不达标则与相邻页合并
+
+### 页面节奏模板（推荐）
+
+以下模板展示合适的页面版式编排节奏，供生成时参考：
+
+**10页模板**：
+
+| 页 | 版式 | 用途 | Anchor |
+|---|------|------|--------|
+| 1 | Side Accent Cover | 封面 | — |
+| 2 | Metric Row（3列） | 核心数据抛出 | 从A到B |
+| 3 | Feature Grid（2x2） | 功能全景 | 从A到B |
+| 4 | Section Divider | 章节过渡 | — |
+| 5 | Two Column / Highlight Box | 详细内容 | 从A到B |
+| 6 | Pipeline（单组） | 流程讲解 | 从A到B |
+| 7 | Section Divider | 章节过渡 | — |
+| 8 | Metric Row / Highlight Box | 数据/要点 | 从A到B |
+| 9 | Summary Closing | 结尾总结 | — |
+| 10 | Closing（Q&A） | 收尾 | — |
+
+**14页模板**：
+
+| 页 | 版式 | 用途 | Anchor |
+|---|------|------|--------|
+| 1 | Side Accent Cover | 封面 | — |
+| 2 | Section Divider（上下） | 章节过渡 | — |
+| 3 | Metric Row（2x3） | 核心数据 | 从手工Excel到系统化 |
+| 4 | Feature Grid（2x3） | 技术栈选型 | 从单体到全栈 |
+| 5 | Timeline | 演进历程 | 从v1.0到v2.0 |
+| 6 | Section Divider（左右） | 章节过渡 | — |
+| 7 | Two Column（竖线双栏） | 申请审批流程 | 从纸质到在线 |
+| 8 | Highlight Box（3竖排+侧边） | 三级审批链 | 从单点到分权制衡 |
+| 9 | Feature Grid（2x2） | 自动开通回收 | 从人工到自动化 |
+| 10 | Section Divider（左右） | 章节过渡 | — |
+| 11 | Comparison | 双轨认证 | 从静态密码到多因素 |
+| 12 | Highlight Box（2x2） | 审计合规 | 从手工日志到智能分析 |
+| 13 | Pipeline（双组） | 部署架构 | 从开发到生产 |
+| 14 | Summary Closing | 结尾 | — |
+
+### LOGO水印（每页必须，NON-NEGOTIABLE）
+
+**LOGO是品牌VI的硬性要求，缺失LOGO的页面等同于品牌违规。** 以下三种方式必须全部执行：
+
+1. **JS自动添加**：`SlidePresentation.addSlideFooters()` 方法会在每页底部自动添加LOGO(base64)+公司名+页码
+2. **生成后强制验证**：生成完成后，必须逐页目视确认LOGO存在且位置一致；缺失则必须在交付前修复
+3. **备选手动嵌入**：如果JS方案失效，必须在每个 `<section class="slide">` 内手动嵌入完整LOGO HTML，完整代码见 [references/layouts.md](references/layouts.md) "页脚与LOGO"节。
+
+### 页码（每页底部右侧）
+
+右下角显示 `01 / 12` 格式页码，使用Manrope等宽数字，1px品牌绿分割线。
+
+---
+
+---
+
+## Phase 4：PPT转换
+
+转换PowerPoint文件时：
+
+1. **提取内容** — 运行 `python scripts/extract-pptx.py <input.pptx> <output_dir>`（需要 `pip install python-pptx`）
+2. **确认** — 展示提取的幻灯片标题、内容摘要和图片数量
+3. **风格选择** — 进入Phase 2确认风格
+4. **生成HTML** — 转换为选定风格，保留所有文字、图片、幻灯片顺序和演讲者备注（作为HTML注释）
+
+---
+
+## Phase 5：交付
+
+1. **清理** — 删除 `.claude-design/slide-previews/`（如果存在）
+2. **打开** — 在浏览器中打开HTML文件
+3. **总结** — 告知用户：
+   - 文件位置、风格名称、幻灯片数量
+   - 导航方式：方向键、空格、滚轮/滑动、点击导航点
+   - 自定义方式：`:root` CSS变量改颜色、字体链接换排版、`.reveal` 类控制动画
+   - 内联编辑：鼠标悬停左上角或按E键进入编辑模式，点击文字编辑，Ctrl+S保存
+
+---
+
+## Phase 5.5：质量自检（交付前强制执行，不可跳过）
+
+交付前，按 [references/checklist.md](references/checklist.md) 逐项自检（P0-P3全部条目）。以下四项为**强制通过门禁**，任何一项不通过则禁止交付：
+
+| 门禁 | 验证内容 | 失败处理 |
+|------|---------|---------|
+| **门禁1 LOGO** | 每页底部左下角均有LOGO（base64 PNG + "中宏保险" + "MANULIFE-SINOCHEM"），位置统一无偏移 | JS失效时手动嵌入，详见 layouts.md 页脚节 |
+| **门禁2 色值** | 底板 `#ffffff`，主色 `#00A758`，无非品牌色板色值 | 搜索所有硬编码色值逐个替换 |
+| **门禁3 反AI** | 卡片式布局 ≤ 总页数40%，无连续3页同结构，穿插无框页 | 调整版式分配后重新生成 |
+| **门禁4 无重叠** | 1280x720视口下无文字/图片/LOGO重叠，无元素溢出边界 | 拆分内容到新页，禁止靠缩小字号硬塞 |
+
+**版式多样性自检（同时执行）**：列出所有幻灯片版式类型，确认满足 [references/layout-lock.md](references/layout-lock.md) 硬约束（无连续3页同版式 / ≥8页有≥6种版式 / 每3-4页有呼吸页）。不满足则调整后重新生成。
+
+**门禁5 — 叙事连贯性**：
+- 检查每个内容页的开始句是否是"为什么"钩子（对比/问题→方案/定位陈述）
+- 连续 2+ 页以纯名词短语开头（无"为什么"钩子）→ **FAILED**
+- 通过条件：至少 70% 的内容页开头有"为什么"钩子
+- 失败处理：为不通过页面重写开头，在事实前加上 1 行"为什么"钩子，使用规划表 Anchor 列的值
+
+**门禁6 — 版式计数注释**：
+- 每页末尾必须包含版式计数注释（格式：`<!-- 当前版式: XXX / 竖线2列:N / KPI Hero:N / Pipeline:N / Table:N / 版式种类:N -->`）
+- 缺失注释的页面 → 重新生成添加
+- 通过条件：100% 页面（含封面/过渡/结尾）都有注释
+
+**门禁7 — 标题断行美观**：
+- **单行优先原则（新增，最高优先级）**：
+  - ≤10个中文字符的内容页标题，**禁止**手动加 `<br>` 强制分两行。如"平台核心功能模块"（7字）、"平台建设里程碑"（7字）、"平台运营关键指标"（8字）、"新旧平台能力对比"（8字）等，保持单行
+  - 封面页标题（6.4cqw）仅当 ≥12字时才分两行
+  - 中英混排标题如 "三级审批与SLA保障"（9字）、"部署架构与DevOps"（8字）——一行排得下，禁止 `<br>`
+  - 仅当标题 ≥11字且行宽确实不够时，才在语义边界插入 `<br>`
+  - 中文标题字数包括标点（如"三级审批与SLA保障"=9字）
+- 检查每页 `h1`/`h2`/`h3` 标题的换行情况
+- 禁止任何标题出现单字行（如"审计与合规体"+"系"→单字"系"行为不合格）
+- 两行标题字数差必须≤3字（禁止一行满一行空的不均匀断行）
+- 断点必须在语义边界（中文短语边界 / 中英混排边界 / 标点后），禁止在词中断裂
+- 标题超过两行必须精简（≤2行）
+- 通过条件：100% 标题满足上述规则
+- 失败处理：如果标题≤10字但被强制分两行，移除 `<br>` 恢复单行；如果≥11字确实需要分两行，在语义边界插入 `<br>` 手动断行
+
+### 常见质量缺陷与修复（Troubleshooting）
+
+| # | 缺陷 | 来源 | 修复方案 |
+|---|------|------|---------|
+| 1 | **缺少Anchor钩子句** | 内容页开头的"为什么"钩子缺失 | 每页第1行必须加"从...到..."锚点句 |
+| 2 | **缺少版式注释** | 页面末尾计数注释缺失，常见于前5页 | 每页末尾加 `<!-- 当前版式: ... -->` |
+| 3 | **相邻页版式重复** | 相邻2页使用了相同版式 | 检查规划表，强制不同版式交替 |
+| 4 | **模块描述少于2行** | 部分卡片仅标题+1行描述 | 展开描述至≥20字，≥2行信息 |
+| 5 | **≤3模块横向排列** | 3个及以下模块未用竖向+左绿侧边 | 改为竖向 + 左侧绿边块(3fr:8fr) |
+| 6 | **竖线2列超过3页** | 累计超标，常见于长篇PPT | 用 Highlight Box 或 Feature Grid 替换超出的页 |
+| 7 | **颜色非绿蓝交替** | 偶见全绿或随机切换颜色 | 强制奇绿偶蓝规则，逐项检查 |
+| 8 | **字体未用cqw** | 偶见px/rem固定值 | 替换为 cqw + clamp() |
+| 9 | **卡片式占比>40%** | 容易超标，特别是Feature Grid+Table组合 | 用无框版式替换部分卡片页 |
+| 10 | **页脚缺失/LOGO错位** | JS未加载或slide-footer冲突 | 检查 `addSlideFooters()` 调用 |
+
+---
+
+## Phase 5.6：体量优化（交付前执行）
+
+在不破坏视觉与交互的前提下，必须进行体量压缩：
+
+1. **样式去重**：合并重复内联样式，优先抽为共享 class；删除未使用CSS
+2. **脚本去重**：删除无调用函数、重复监听器、冗余状态变量
+3. **资源控制**：
+   - 优先复用单一LOGO资源（避免多处重复base64）
+   - 图片先压缩再嵌入，避免无损大图直接内联
+4. **结构瘦身**：删除无语义空容器、重复注释、无效占位节点
+5. **交付指标**（建议）：
+   - 无图片场景：HTML优先控制在 600KB 内
+   - 有图片场景：优先控制在 2.5MB 内（单图尽量 < 300KB）
+
+> 体量优化后必须回跑 Phase 5.5 四项门禁，确保“轻量化”不引入回归。
+
+---
+
+## Phase 6：分享与导出（可选）
+
+交付后询问用户是否需要分享演示文稿。选项：
+
+- **部署到URL** — `bash scripts/deploy.sh <path>`（Vercel 免费托管，任何设备可访问）
+- **导出PPTX** — `bash scripts/export-pptx.sh <path> [output.pptx]`（可选 `--compact` 加速）
+- **导出PDF** — `bash scripts/export-pdf.sh <path> [output.pdf]`（静态快照，不含动画）
+- **不需要** — 直接交付 HTML 文件
+
+> 首次运行 PPTX/PDF 需下载 Chromium（~150MB）。各脚本的详细说明、限制与注意事项见各脚本文件注释头。
+
+---
+
+## 支持文件
+
+| 文件 | 用途 | 何时读取 |
+|------|------|---------|
+| [STYLE_PRESETS.md](STYLE_PRESETS.md) | 四风格色值、Canvas CSS、自适应字号体系 | Phase 2-3（风格确认与生成） |
+| [viewport-base.css](viewport-base.css) | 必须包含的响应式CSS | Phase 3（生成） |
+| [html-template.md](html-template.md) | HTML架构、JS功能、代码质量标准 | Phase 3（生成） |
+| [animation-patterns.md](animation-patterns.md) | 四风格动效参考 | Phase 3（生成） |
+| [references/layouts.md](references/layouts.md) | 18种版式骨架库（含封面变体/结尾变体/混合页/LOGO备用代码，直接粘贴） | Phase 3（版式选择） |
+| [references/layout-lock.md](references/layout-lock.md) | 版式多样性硬约束 | Phase 5.5（校验） |
+| [references/checklist.md](references/checklist.md) | P0-P3质量自检清单 | Phase 5.5（自检） |
+| [scripts/extract-pptx.py](scripts/extract-pptx.py) | PPT内容提取脚本 | Phase 4（转换） |
+| [scripts/deploy.sh](scripts/deploy.sh) | 部署到Vercel | Phase 6A（部署） |
+| [scripts/export-pptx.sh](scripts/export-pptx.sh) | 导出为可编辑PPTX | Phase 6B（PPTX导出） |
+| [scripts/export-pdf.sh](scripts/export-pdf.sh) | 导出为PDF | Phase 6C（PDF导出） |

@@ -1,0 +1,715 @@
+# HTML Presentation Template
+
+企业级PPT生成模板架构。所有演示遵循此结构，支持四种品牌风格与智能自适应排版。
+
+## Base HTML Structure
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>演示文稿标题</title>
+
+    <!-- 字体：Noto Sans SC + Manrope — 严禁系统字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+      /* ===========================================
+           CSS CUSTOM PROPERTIES (THEME)
+           根据选择的风格覆盖这些变量
+           =========================================== */
+      :root {
+        /* 品牌基础色 — 所有风格共享 */
+        --bg-primary: #ffffff;
+        --bg-secondary: #f7faf8;
+        --brand-green: #00A758;
+        --brand-green-dark: #007a3e;
+        --brand-green-soft: #e6f5ed;
+        --text-primary: #0f1a13;
+        --text-secondary: #5a6b60;
+        --text-tertiary: #8a9b90;
+        --divider: #e5ebe7;
+
+        /* 字体 */
+        --font-display: "Noto Sans SC", "Manrope", sans-serif;
+        --font-body: "Noto Sans SC", "Manrope", sans-serif;
+
+        /* 自适应字号（全局上移2级，写死） — 使用clamp() + cqw */
+        --title-size: clamp(2rem, 2.1cqw, 4rem);
+        --subtitle-size: clamp(1.3rem, 1.35cqw, 2.1rem);
+        --body-size: clamp(1.2rem, 1.15cqw, 1.8rem);
+        --small-size: clamp(0.9rem, 0.8cqw, 1.1rem);
+        --stat-size: clamp(2.25rem, 2.55cqw, 5rem);
+
+        /* 自适应间距 */
+        --slide-padding: clamp(1.8rem, 5cqw, 5rem);
+        --content-gap: clamp(0.8rem, 2cqw, 1.75rem);
+
+        /* 四风格变量 — 根据选择覆盖 */
+        --corner-radius: 2px;
+        --corner-radius-sm: 1px;
+        --corner-radius-lg: 4px;
+        --accent-bar-height: 3px;
+        --card-border: 1px solid var(--divider);
+        --card-bg: var(--bg-secondary);
+        --callout-bg: var(--bg-secondary);
+
+        /* 动画 */
+        --anim-duration: 0.45s;
+        --anim-easing: cubic-bezier(0.16, 1, 0.3, 1);
+        --anim-translate: 14px;
+      }
+
+      /* ===========================================
+           BASE STYLES
+           =========================================== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* --- PASTE viewport-base.css CONTENTS HERE --- */
+
+      /* --- PASTE STYLE_PRESETS.md Canvas CSS CONTENTS HERE --- */
+
+      /* ===========================================
+           BRAND COMPONENTS
+           品牌通用组件样式
+           =========================================== */
+
+      /* Accent Bar — 标题下装饰线 */
+      .brand-rule {
+        display: inline-flex;
+        align-items: center;
+        gap: clamp(3px, 0.4cqw, 6px);
+      }
+      .brand-rule::before {
+        content: '';
+        display: block;
+        width: clamp(36px, 4cqw, 60px);
+        height: var(--accent-bar-height);
+        background: var(--brand-green);
+        border-radius: var(--corner-radius-sm);
+      }
+      .brand-rule::after {
+        content: '';
+        display: block;
+        width: clamp(14px, 1.6cqw, 24px);
+        height: var(--accent-bar-height);
+        background: var(--text-secondary);
+        border-radius: var(--corner-radius-sm);
+        opacity: 0.4;
+      }
+
+      /* brand-rule 深色背景变体：当brand-rule位于深绿/深蓝底色块上时使用 */
+      .brand-rule.on-dark::after {
+        background: #ffffff;
+        opacity: 0.5;
+      }
+
+      /* KPI Card */
+      .kpi-card {
+        background: var(--card-bg);
+        border: var(--card-border);
+        border-radius: var(--corner-radius);
+        padding: clamp(1rem, 2cqw, 2rem);
+      }
+      .kpi-number {
+        font-family: "Manrope", sans-serif;
+        font-weight: 800;
+        font-size: clamp(2rem, 4cqw, 3.5rem);
+        color: var(--brand-green);
+        line-height: 1.1;
+      }
+      .kpi-label {
+        font-size: var(--small-size);
+        color: var(--text-secondary);
+        margin-top: clamp(0.3rem, 0.5cqw, 0.5rem);
+      }
+      .kpi-note {
+        font-size: var(--small-size);
+        color: var(--text-tertiary);
+        margin-top: clamp(0.2rem, 0.3cqw, 0.3rem);
+      }
+
+      /* Callout */
+      .callout {
+        border-left: 3px solid var(--brand-green);
+        background: var(--callout-bg);
+        border-radius: 0 var(--corner-radius) var(--corner-radius) 0;
+        padding: clamp(0.8rem, 1.5cqw, 1.5rem);
+      }
+      .callout-text {
+        font-size: var(--body-size);
+        line-height: var(--line-height-body, 1.6);
+        color: var(--text-primary);
+      }
+      .callout-src {
+        font-size: var(--small-size);
+        color: var(--text-tertiary);
+        margin-top: clamp(0.3rem, 0.5cqw, 0.5rem);
+      }
+
+      /* Tag — 活泼风专用 */
+      .tag {
+        display: inline-block;
+        padding: 0.2em 0.8em;
+        background: var(--brand-green);
+        color: #ffffff;
+        border-radius: var(--corner-radius);
+        font-size: var(--small-size);
+        font-weight: 600;
+      }
+
+      /* Stat Grid */
+      .stat-grid {
+        display: grid;
+        gap: clamp(0.8rem, 1.5cqw, 1.5rem);
+      }
+      .stat-grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .stat-grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .stat-grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .stat-grid-6 { grid-template-columns: repeat(3, 1fr); }
+
+      /* Table */
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--body-size);
+      }
+      .data-table th {
+        background: var(--brand-green);
+        color: #ffffff;
+        font-weight: 600;
+        text-align: left;
+        padding: clamp(0.5rem, 1cqw, 0.8rem);
+      }
+      .data-table td {
+        border-bottom: 1px solid var(--divider);
+        padding: clamp(0.4rem, 0.8cqw, 0.7rem);
+      }
+      .data-table tr:last-child td {
+        border-bottom: none;
+      }
+      .val-positive { color: var(--brand-green); font-weight: 600; }
+      .val-negative { color: #d32f2f; font-weight: 600; }
+
+      /* ===========================================
+           ANIMATIONS
+           根据风格选择动画配置
+           =========================================== */
+      .reveal {
+        opacity: 0;
+        transform: translateY(var(--anim-translate));
+        transition:
+          opacity var(--anim-duration) var(--anim-easing),
+          transform var(--anim-duration) var(--anim-easing);
+      }
+
+      .slide.visible .reveal {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* 严肃风：仅淡入，无位移 */
+      [data-style="formal"] .reveal {
+        transform: none;
+      }
+      [data-style="formal"] .slide.visible .reveal {
+        opacity: 1;
+      }
+
+      /* 活泼风：弹入scale */
+      [data-style="lively"] .reveal {
+        transform: scale(0.95);
+      }
+      [data-style="lively"] .slide.visible .reveal {
+        transform: scale(1);
+      }
+
+      /* Stagger children for sequential reveal */
+      .reveal:nth-child(1) { transition-delay: 0.1s; }
+      .reveal:nth-child(2) { transition-delay: 0.2s; }
+      .reveal:nth-child(3) { transition-delay: 0.3s; }
+      .reveal:nth-child(4) { transition-delay: 0.4s; }
+      .reveal:nth-child(5) { transition-delay: 0.5s; }
+      .reveal:nth-child(6) { transition-delay: 0.6s; }
+
+      /* ... style-specific overrides from STYLE_PRESETS.md ... */
+    </style>
+  </head>
+  <body>
+    <div class="deck-shell">
+      <div class="deck" id="deck">
+        <!-- 封面页 -->
+        <section class="slide title-slide" data-density="normal">
+          <div class="slide-header">
+            <h1 class="reveal" style="font-size: var(--title-size); color: var(--brand-green);">演示文稿标题</h1>
+            <div class="brand-rule reveal" aria-hidden="true"></div>
+            <p class="reveal" style="font-size: var(--subtitle-size); color: var(--text-secondary);">副标题或作者</p>
+          </div>
+          <div class="slide-body"></div>
+          <!-- LOGO + 页码由slide-footer自动生成 -->
+        </section>
+
+        <!-- 内容页 -->
+        <section class="slide" data-density="normal">
+          <div class="slide-header">
+            <p class="reveal" style="font-size: var(--small-size); color: var(--brand-green); text-transform: uppercase; letter-spacing: 0.1em;">章节标签</p>
+            <h2 class="reveal" style="font-size: var(--h2-size, var(--title-size));">页面标题</h2>
+            <div class="brand-rule reveal" aria-hidden="true"></div>
+          </div>
+          <div class="slide-body">
+            <p class="reveal">正文内容...</p>
+          </div>
+        </section>
+
+        <!-- 更多页面... -->
+      </div>
+      <nav class="nav-dots" id="navDots" aria-label="幻灯片导航"></nav>
+    </div>
+
+    <script>
+      /* ===========================================
+           SLIDE PRESENTATION CONTROLLER
+           =========================================== */
+      class SlidePresentation {
+        constructor() {
+          this.slides = document.querySelectorAll(".slide");
+          this.currentSlide = 0;
+          this.totalSlides = this.slides.length;
+          this.setupIntersectionObserver();   // 触发动画
+          this.setupKeyboardNav();            // 键盘翻页
+          this.setupTouchNav();               // 触摸翻页
+          this.setupProgressBar();
+          this.setupNavDots();                // 导航点
+          this.addSlideFooters();             // LOGO+页码
+          this.updateNavDots();               // 激活状态
+          this.setupPipelineNav();            // Pipeline逐步点亮
+        }
+
+        /* 为每张幻灯片添加LOGO水印和页码 — 每页必须有LOGO，这是品牌硬约束 */
+        addSlideFooters() {
+          this.slides.forEach((slide, i) => {
+            // 检查是否已有footer
+            if (slide.querySelector('.slide-footer')) return;
+
+            const footer = document.createElement('div');
+            footer.className = 'slide-footer';
+            footer.style.cssText = `
+              position: absolute;
+              left: 0; right: 0; bottom: 0;
+              padding: clamp(0.5rem, 1cqw, 1rem) var(--slide-padding);
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              pointer-events: none;
+              z-index: 10;
+            `;
+
+            // LOGO水印
+            footer.innerHTML = `
+              <div style="display:flex;align-items:center;gap:8px;">
+                <img src="data:image/png;base64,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" alt="中宏保险" style="max-height:clamp(28px,4cqh,44px);width:auto;" />
+                <b style="display:inline-block;vertical-align:middle;">
+                  <span style="display:block;font-size:clamp(12px,1.6cqw,18px);color:#00A758;font-weight:bold;letter-spacing:2px;">中宏保险</span>
+                  <span style="display:block;font-size:clamp(6px,0.7cqw,8px);color:#00A758;font-weight:normal;">MANULIFE-SINOCHEM</span>
+                </b>
+              </div>
+              <div style="font-family:'Manrope',monospace;font-size:var(--small-size);color:var(--text-tertiary);">
+                ${String(i + 1).padStart(2, '0')} / ${String(this.totalSlides).padStart(2, '0')}
+              </div>
+            `;
+
+            slide.appendChild(footer);
+          });
+        }
+
+        setupIntersectionObserver() {
+          // Add .visible class when slides enter viewport
+          // Triggers CSS animations efficiently
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+              }
+            });
+          }, { threshold: 0.5 });
+          this.slides.forEach(slide => observer.observe(slide));
+        }
+
+        setupKeyboardNav() {
+          // Arrow keys, Space, Page Up/Down, Home, End
+          document.addEventListener('keydown', (e) => {
+            const deck = document.getElementById('deck');
+            switch(e.key) {
+              case 'ArrowDown': case 'ArrowRight': case ' ': case 'PageDown':
+                e.preventDefault(); this.nextSlide(); break;
+              case 'ArrowUp': case 'ArrowLeft': case 'PageUp':
+                e.preventDefault(); this.prevSlide(); break;
+              case 'Home':
+                e.preventDefault(); this.goToSlide(0); break;
+              case 'End':
+                e.preventDefault(); this.goToSlide(this.totalSlides - 1); break;
+            }
+          });
+        }
+
+        setupTouchNav() {
+          // Touch/swipe support for mobile
+        }
+
+        setupProgressBar() {
+          // Update progress bar on scroll
+        }
+
+        setupNavDots() {
+          // IMPORTANT: Always clear before building
+          const container = document.getElementById('navDots');
+          if (!container) return;
+          container.innerHTML = '';
+          this.slides.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.className = 'nav-dot';
+            dot.setAttribute('aria-label', `幻灯片 ${i + 1}`);
+            dot.addEventListener('click', () => this.goToSlide(i));
+            container.appendChild(dot);
+          });
+          this.updateNavDots();
+        }
+
+        updateNavDots() {
+          // Update navigation dot active state on scroll
+          const dots = document.querySelectorAll('.nav-dot');
+          dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === this.currentSlide);
+          });
+        }
+
+        // Pipeline逐步点亮：点击当前页的step逐个点亮
+        setupPipelineNav() {
+          const deck = document.getElementById('deck');
+          deck.addEventListener('click', (e) => {
+            const slides = this.slides;
+            const currentSlide = this.currentSlide;
+            const slide = slides[currentSlide];
+            if (slide.dataset.animate === 'pipeline') {
+              const steps = slide.querySelectorAll('[data-anim="step"]:not(.active)');
+              if (steps.length > 0) {
+                steps[0].classList.add('active');
+                e.stopPropagation();
+              }
+            }
+          });
+        }
+
+        nextSlide() {
+          if (this.currentSlide < this.totalSlides - 1) {
+            this.goToSlide(this.currentSlide + 1);
+          }
+        }
+
+        prevSlide() {
+          if (this.currentSlide > 0) {
+            this.goToSlide(this.currentSlide - 1);
+          }
+        }
+
+        goToSlide(index) {
+          this.currentSlide = index;
+          this.slides[index].scrollIntoView({ behavior: 'smooth' });
+          this.updateNavDots();
+        }
+      }
+
+      new SlidePresentation();
+    </script>
+  </body>
+</html>
+```
+
+---
+
+## 四风格HTML差异点
+
+四种风格在HTML结构上差异极小，主要靠CSS变量控制：
+
+### 严肃风差异
+- `<html>` 或 `.deck-shell` 加 `data-style="formal"`
+- 无 `brand-rule::after`（删除灰尾，仅保留1px绿线）
+- 卡片不加 `kpi-card` 类，直接用裸文字
+- callout仅用 `border-left`，不加背景
+
+### 商业办公风差异（默认）
+- `<html>` 或 `.deck-shell` 加 `data-style="business"`
+- 完整 `brand-rule`（绿条+灰尾）
+- 卡片使用 `kpi-card`（浅灰底+微线边框）
+- callout使用 `.callout`（浅灰底+绿左边框）
+
+### 温柔风差异
+- `<html>` 或 `.deck-shell` 加 `data-style="gentle"`
+- 卡片背景色为 `var(--brand-green-soft)`
+- 步骤编号使用绿色圆角tag
+- 图片带8px圆角
+
+### 活泼风差异
+- `<html>` 或 `.deck-shell` 加 `data-style="lively"`
+- KPI数字旁加 `.tag` 标签
+- 步骤编号使用绿色圆形/方块
+- 图片带12px圆角
+- accent bar可渐变绿色
+
+---
+
+## Required JavaScript Features
+
+Every presentation must include:
+
+1. **SlidePresentation Class** — Main controller with:
+   - Keyboard navigation (arrows, space, page up/down)
+   - Touch/swipe support
+   - Mouse wheel navigation
+   - Progress bar updates
+   - Navigation dots
+   - **Auto slide footer** (LOGO + page number)
+
+2. **Intersection Observer** — For scroll-triggered animations:
+   - Add `.visible` class when slides enter viewport
+   - Trigger CSS transitions efficiently
+
+3. **Inline Editing** (only if user opted in during Phase 1 — skip entirely if they said No):
+   - Edit toggle button (hidden by default, revealed via hover hotzone or `E` key)
+   - Auto-save to localStorage
+   - Export/save file functionality
+
+## Inline Editing Implementation (Opt-In Only)
+
+**If the user chose "No" for inline editing in Phase 1, do NOT generate any edit-related HTML, CSS, or JS.**
+
+**Required approach: JS-based hover with 400ms delay timeout.**
+
+HTML:
+```html
+<div class="edit-hotzone"></div>
+<button class="edit-toggle" id="editToggle" title="编辑模式 (E)">&#9998;</button>
+```
+
+CSS (visibility controlled by JS classes only):
+```css
+.edit-hotzone {
+  position: fixed;
+  top: 0; left: 0;
+  width: 80px; height: 80px;
+  z-index: 10000;
+  cursor: pointer;
+}
+.edit-toggle {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 10001;
+}
+.edit-toggle.show, .edit-toggle.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+```
+
+JS:
+```javascript
+const hotzone = document.querySelector(".edit-hotzone");
+const editToggle = document.getElementById("editToggle");
+let hideTimeout = null;
+
+hotzone.addEventListener("mouseenter", () => {
+  clearTimeout(hideTimeout);
+  editToggle.classList.add("show");
+});
+hotzone.addEventListener("mouseleave", () => {
+  hideTimeout = setTimeout(() => {
+    if (!editor.isActive) editToggle.classList.remove("show");
+  }, 400);
+});
+editToggle.addEventListener("mouseenter", () => clearTimeout(hideTimeout));
+editToggle.addEventListener("mouseleave", () => {
+  hideTimeout = setTimeout(() => {
+    if (!editor.isActive) editToggle.classList.remove("show");
+  }, 400);
+});
+```
+
+**CRITICAL: `exportFile()` must strip edit state before capturing outerHTML.**
+
+```javascript
+exportFile() {
+    const editableEls = Array.from(document.querySelectorAll('[contenteditable]'));
+    editableEls.forEach(el => el.removeAttribute('contenteditable'));
+    document.body.classList.remove('edit-active');
+
+    const editToggle = document.getElementById('editToggle');
+    const editBanner = document.querySelector('.edit-banner');
+    editToggle?.classList.remove('active', 'show');
+    editBanner?.classList.remove('active', 'show');
+
+    const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+    document.body.classList.add('edit-active');
+    editableEls.forEach(el => el.setAttribute('contenteditable', 'true'));
+    editToggle?.classList.add('active');
+    editBanner?.classList.add('active');
+
+    const blob = new Blob([html], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'presentation.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+}
+```
+
+## Image Pipeline (Skip If No Images)
+
+If user chose "No images" in Phase 1, skip entirely. If images were provided:
+
+### Image Processing
+- Circular crop for logos (Pillow)
+- Resize oversized images (>1MB)
+- Use direct file paths (not base64) for local viewing
+
+### Image Placement
+```css
+.slide-image {
+  max-width: 100%;
+  max-height: min(50cqh, 400px);
+  object-fit: contain;
+  border-radius: var(--corner-radius);
+}
+.slide-image.screenshot {
+  border: 1px solid var(--divider);
+  border-radius: var(--corner-radius);
+}
+.slide-image.logo {
+  max-height: min(30cqh, 200px);
+}
+```
+
+**Image ratio standards:**
+
+| Scene | Ratio | CSS class |
+|-------|-------|-----------|
+| Left text + right image | 16:10 or 4:3 | `.r-16x10` / `.r-4x3` |
+| Image grid (multi) | Fixed height | `height: clamp(18cqh, 22cqh, 26cqh)` |
+| Full-bleed hero | 16:9 | `.r-16x9` |
+| Small panel | 1:1 or 3:2 | `.r-1x1` / `.r-3x2` |
+
+**Grid images must use fixed `height` — NOT `aspect-ratio` (it breaks grids).**
+
+**Never repeat the same image on multiple slides (except logos on title + closing).**
+
+## Code Quality
+
+**Comments:** Every section needs clear comments explaining what it does and how to modify it.
+
+**Accessibility:**
+- Semantic HTML (`<section>`, `<nav>`, `<main>`)
+- Keyboard navigation works fully
+- ARIA labels where needed
+- `prefers-reduced-motion` support
+
+**Anti-AI Visual Rules（反AI视觉条例，必须遵守）：**
+- 卡片式布局页数 ≤ 总页数40%，其余60%必须是无框纯文字/绿线分割/大引用等非卡片版式
+- 连续2页以上出现相同结构的圆角卡片框框=违规
+- 每2-3页卡片页后，必须接1页无框纯文字/大引用/章节分隔页
+- 所有卡片等高等宽等间距、像Excel表格一样排列=AI味，必须用大小对比/留白呼吸/层级差异打破均匀感
+- 禁止毛玻璃效果（backdrop-filter:blur）、彩色渐变卡片背景、阴影卡片（box-shadow）
+- LOGO必须在每页底部左下角存在（JS自动添加+手动确认）
+- 底板必须是纯白#ffffff，主色必须是品牌绿#00A758，严禁非品牌绿色值
+- 内容重叠/溢出必须拆分到新页，绝不硬塞
+
+**Font Size Ratio Rules（字号比例规则，写死，必须遵守）：**
+- 全局字号使用 clamp() + cqw 体系，以 viewport-base.css 定义的CSS变量为准
+- 中文行距标准：title=1.5, body=1.7, tight=1.6。严禁使用2.5以上行距
+- 相邻字号层级cqw差值不超过1.0，确保平滑过渡无断崖
+- 标题/正文字号比例必须在1.5~2.5倍之间，禁止3倍以上悬殊差距
+- 正文最小不得小于0.9rem（~14.4px），禁止难以阅读的细小文字
+- font-weight禁止200/300（极细体），正文最低400，标题最低500
+- 1280px视口下任何字号不得渲染为小于14px
+- 字号必须使用预定义CSS变量，禁止直接写clamp()或固定px值
+- 严禁在内容页使用.h-hero（6.4cqw≈82px），仅限封面页
+- 内容页标题必须使用 --title-size 变量，严禁使用 .h-hero 类
+- 字号变量体系：--stat-size > --title-size > --h2-size > --h3-size > --subtitle-size > --body-size > --body-l1 > --body-l2 > --small-size
+
+**≤3 Modules Layout Rule（≤3模块竖向排版规则，写死）：**
+- 当一页只有3个及以下内容模块时，禁止grid-3或横向flex排列
+- 必须竖向排版：模块从上到下堆叠
+- 必须加侧面绿色块：左右两栏（3fr 8fr），左栏浅绿底色侧边块（必须有文字），右栏内容竖堆
+- HTML骨架：`<div style="display:grid;grid-template-columns:3fr 8fr;gap:var(--section-gap);">` 左侧green-side + 右侧flex-column
+- **右栏模块交替背景色**：第1个透明、第2个 `background: var(--brand-green-ultra)`、第3个透明；奇数透明偶数浅绿，>3个继续交替
+- 封面/章节分隔/结尾页豁免
+
+**Universal Layout Micro-Rules（通用版式微调规则，必须遵守）：**
+- **绿蓝双色交替**：品牌绿(#00A758)为主色，辅助蓝(#024097)为强调色，同行统一一种色系，行间/卡片间绿蓝交替
+- **严禁渐变色**：禁止 linear-gradient/radial-gradient/conic-gradient，禁止渐变字体，所有颜色均为纯色
+- **严禁AI风格**：禁止均匀等距卡片网格、毛玻璃效果、阴影卡片、彩色渐变背景
+- **色块对侧文字垂直居中**：页面一侧有色块时，另一侧文字 `justify-content:center` 垂直居中
+- **多排模块行间距增大+末行贴近底部**：≥2排模块时 `row-gap:var(--section-gap); column-gap:var(--content-gap);`，容器用 `flex;column;justify-content:space-between` 使末行贴近底部
+- **竖线对齐+等长+行间颜色交替**：同行竖线 `align-items:stretch` 等高对齐+行内统一色，行间交替奇数行 `var(--brand-green)` 偶数行 `var(--accent-navy)`
+- **混合展示方式间距增大**：同一页≥2种展示方式时，不同样式区域间距用 `var(--section-gap)`
+- **色块内文字行距 1.5**：深绿底色块内文字 `line-height:1.5`，非全局 --line-height-body
+- **章节分隔页 grid-row:1/-1**：内部容器必须加 `grid-row:1/-1; height:100%` 跨满 slide 三行，否则色块负边距无法接底
+
+**Three New Module Styles（三种新模块样式，必须遵守）：**
+- **Highlight Box（高亮框）**：`border-left:3px` + 极浅底色，绿版(`--brand-green`+`--brand-green-ultra`)用于客户/产品，蓝版(`--accent-navy`+`--accent-navy-ultra`)用于数据/合规，禁止全绿
+- **Metric Row（无框大数字横排）**：无卡片边框，仅顶部2px色线+大数字，色线绿蓝交替(奇绿偶蓝)，数字颜色跟随色线
+- **Feature Grid（图标+文字卡片）**：左图标圆+右文字，图标圆绿蓝交替(奇`--brand-green-soft`偶`--accent-navy-soft`)，禁止全绿
+
+**Layout Diversity Rules（版式多样性约束，NON-NEGOTIABLE）：**
+- **相邻版式不可重复**：相邻2页不得使用同种版式名称或同种视觉结构，间隔≥1页才能复用
+- **结构去重**：同一种结构整份PPT≤3页。主体区域布局相同=同结构，不受版式名称限制
+- **竖线2列模块配额**：Text-Heavy/Two Column 的 border-left 版整份PPT≤3页（最常见的AI重复模式）
+- **KPI Hero配额**：整份PPT≤2页，超出用 Metric Row 替代
+- **Pipeline配额**：整份PPT≤2页
+- **Table/Data配额**：整份PPT≤2页
+- **新3种版式强制配额**：≥8页PPT至少使用 Highlight Box/Metric Row/Feature Grid 中的2种；≥12页PPT全部3种必须使用
+- **替换策略**：竖线模块→Feature Grid，竖线模块→Highlight Box，KPI Hero→Metric Row
+- **版式最低多样性**：8-12页≥6种，13-20页≥8种
+
+**Anchor Hook Sentence Rule（锚点钩子句规则，P0级强制）：**
+- 每个内容页（不含封面/章节分隔/结尾页）的 `slide-body` 内第1行必须是Anchor钩子句
+- 钩子句格式：`<p class="reveal" style="font-size:var(--body-l1);color:var(--text-secondary);line-height:var(--line-height-body);">从[痛点]到[解决方案]，具体内容...</p>`
+- 钩子使用"从/传统/过去 [痛点] → 系统/平台/方案 [解决方案]"对比句式
+- 钩子句排在最前，后续紧跟模块内容
+- 每页末尾必须包含版式计数注释：`<!-- 当前版式: [版式名] / 竖线2列:N / KPI Hero:N / Pipeline:N / Table:N / 版式种类:N -->`
+
+**Module Quality Rule（模块质量规则，P1级强制）：**
+- 每个内容模块的文本信息量不得少于2行可阅读内容（≥20字描述）
+- 仅标题+1行描述的卡片不合格
+- Feature Grid卡片内部：`flex;flex-direction:column;gap:clamp(0.1rem,0.3cqw,0.3rem)`，标题+描述纵向排列
+
+**Space Utilization Rules（空间利用率规则，必须遵守）：**
+- 纯白页面禁止：任何内容页必须有至少1个品牌绿色元素作为视觉锚点
+- 严肃风严禁大面积纯白+1px细线+小字体组合
+
+**Per-Page Word Count Rules（每页字数规则，必须遵守）：**
+- 除封面/章节分隔/结尾页外，每页正文字数100-600字（中文字符含标点）
+- 字数不足100字 → 增加说明文字/补充要点/加浅绿callout/合并页
+- 字数超600字 → 分栏或拆分到下一页
+
+**Whitespace Fix Rules（空白修复规则，强制执行）：**
+- 空白定义：没有文字的区域就是空白。色块无文字=空白，装饰线=空白，只有可阅读文字不算空白
+- 只加色块不加文字=无效修复，空白仍然存在
+- 下方空白超页面1/3 → 第1步:line-height+0.1 → 第2步:再+0.1(上限1.8) → 第3步:加**带文字的**浅绿底色块 → 第4步:合并页
+- 右边空白超页面1/3 → 第1步:gap+2 → 第2步:加**带文字的**绿色填充块 → 第3步:改左文右文(两侧都有文字) → 第4步:通栏布局+带文字总结
+- 任何方向空白超40% = 该页不合格，必须修复后才能继续生成
+
+## File Structure
+
+```
+presentation.html    # Self-contained, all CSS/JS inline
+assets/              # Images only, if any
+```
