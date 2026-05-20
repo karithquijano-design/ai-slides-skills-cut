@@ -38,8 +38,8 @@
 
 | 卡片数量 | grid布局 | 图标尺寸 | 内距调整 | 描述字号 |
 |--------|---------|---------|---------|---------|
-| 3个 | `repeat(3,1fr)` 横排 | `clamp(36px,3.6cqw,52px)` | 标准 | `var(--small-size)` |
-| 4个 | `1fr 1fr`（2x2） | `clamp(36px,3.6cqw,52px)` | 标准 | `var(--small-size)` |
+| 3个 | `repeat(3,1fr)` 横排 | `clamp(36px,3.6cqw,52px)` | 标准 | `var(--body-l1)` |
+| 4个 | `1fr 1fr`（2x2） | `clamp(36px,3.6cqw,52px)` | 标准 | `var(--body-l1)` |
 | **5个** | **`repeat(5,1fr)` 横排（`data-density="compact"`）** | **`clamp(28px,2.8cqw,40px)`** | **`clamp(0.6rem,1cqw,1.2rem)`** | **`var(--body-l2)`** |
 | 6个 | `1fr 1fr`（2x3，`data-density="compact"`）**禁止6横排** | `clamp(32px,3.2cqw,46px)` | `clamp(0.7rem,1.2cqw,1.4rem)` | `var(--body-l2)` |
 | 8个 | `1fr 1fr`（2x4，`data-density="compact" data-content-amount="dense"`）| `clamp(28px,2.8cqw,40px)` | `clamp(0.6rem,1cqw,1.2rem)` | `var(--body-l2)` |

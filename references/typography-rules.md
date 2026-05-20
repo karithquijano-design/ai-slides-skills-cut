@@ -67,14 +67,16 @@
 |------|---------|------|------|
 | 页面标题 | `--content-title-size` | 2.6cqw | 冻结不变 |
 | 模块标题(h3) | `--h2-size` | 2.35cqw | 比原h3大1级 |
-| 模块描述/解释 | `--subtitle-size` | 2.0cqw | 注释同字号 |
-| 模块注释 | `--subtitle-size` | 2.0cqw | 与解释同字号，颜色不变 |
+| 模块描述/解释 | `--body-l1` | 1.40cqw | 注释同字号，标准描述字号 |
+| 模块注释 | `--body-l1` | 1.40cqw | 与描述同字号，颜色不变 |
 | 钩子句 | `--body-l1` | 1.40cqw | 不变 |
 | 模块图标 | 适量变大 | — | 比默认大1-2cqw |
 
-- **模块注释字号 = 解释字号**（`--subtitle-size`），颜色不变（注释保持 `var(--text-secondary)` 或 `var(--brand-green-dark)` 等原色）
+- **模块注释字号 = 描述字号**（`--body-l1`），颜色不变（注释保持 `var(--text-secondary)` 或 `var(--brand-green-dark)` 等原色）
 - **≤3模块页面**和**4+模块页面**统一使用上述字号，不再区分模块数量的字号策略
 - **例外**：hook句子保持 `--body-l1` 不变，标签栏文字保持 `--small-size` 不变
+- **Pipeline步卡例外**：步卡标题 ≥ `--subtitle-size`（2.0cqw），描述 ≥ `--body-size`（1.75cqw / compact下1.25cqw）
+- **无左侧栏2模块页面例外**（Text-Heavy、Highlight Box、Comparison Dual等）：描述/列表字号 ≥ `--body-l1`（1.40cqw），行距 ≥ 2.0
 - h3标题本身升级为 `--h2-size`（2.35cqw），与原h3拉开层级
 - 仅模块内的 `p`/`span`/`li` 等描述性文字受此规则影响
 

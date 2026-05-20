@@ -715,11 +715,13 @@ If user chose "No images" in Phase 1, skip entirely. If images were provided:
 
 **Module Content Font Rule（模块内容字号规则，NON-NEGOTIABLE）：**
 - 模块标题(h3)：`--h2-size`（2.35cqw）
-- 模块描述/解释：`--subtitle-size`（2.0cqw）
-- 模块注释：`--subtitle-size`（2.0cqw），与解释同字号，颜色不变
+- 模块描述/解释：`--body-l1`（1.40cqw），**严禁使用 `--subtitle-size` 作为描述字号**（`--subtitle-size` 仅用于模块标题/大号强调）
+- 模块注释：`--body-l1`（1.40cqw），与描述同字号，颜色不变
 - 钩子句：`--body-l1`（1.40cqw）不变，标签栏：`--small-size` 不变
 - 图标适量变大
 - **≤3模块和4+模块统一使用上述字号**
+- Pipeline步卡例外：标题 ≥ `--subtitle-size`（2.0cqw），描述 ≥ `--body-size`（1.75cqw / compact下1.25cqw），行距 ≥ 1.6
+- 无左侧栏2模块页面例外（Text-Heavy、Highlight Box、Comparison Dual等）：描述/列表字号 ≥ `--body-l1`（1.40cqw），行距 ≥ 2.0
 - 解释文字每行≤30字，段落不超过一行，拆分为短句
 - ≤3模块解释≤5句，4+模块解释≤3句
 

@@ -220,12 +220,14 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 | --stat-size | 2.85 | 大数字/KPI |
 | --content-title-size | 2.6 | 内容页标题（冻结） |
 | --h2-size | 2.35 | 模块标题(h3升级) |
-| --subtitle-size | 2.0 | 模块描述/解释/注释 |
-| --body-l1 | 1.40 | 钩子句 |
+| --subtitle-size | 2.0 | 模块标题/大号强调 |
+| --body-l1 | 1.40 | 描述/解释/注释（标准描述字号） |
 | --small-size | 0.90 | 注释/标签 |
 
 **核心规则**：
-- 模块注释字号 = 解释字号（`--subtitle-size`），颜色不变
+- 模块/卡片描述字号标准为 `--body-l1`（1.40cqw），注释同字号。**严禁将 `--subtitle-size` 作为描述字号使用**（`--subtitle-size` 仅用于模块标题/大号强调）
+- Pipeline步卡标题 ≥ `--subtitle-size`，描述 ≥ `--body-size`，行距 ≥ 1.6
+- 无左侧栏2模块页面（Text-Heavy、Highlight Box、Comparison Dual等）的描述/列表字号 ≥ `--body-l1`，行距 ≥ 2.0
 - 封面页标题 `var(--hero-size)` 6.4cqw（`.h-hero`），章节分隔/结尾页标题 `var(--section-title-size)` 5.2cqw
 - 目录页非标题 `--subtitle-size`，封面/结尾非标题 `--h2-size`
 - `.h-hero` 仅限封面页，内容页严禁使用
@@ -433,7 +435,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 | 3（+左侧栏） | ≥5 | ≤5 | ≥80 | 1.7 |
 | 4+ | 3-5 | ≤3 | ≥50 | 1.6 |
 
-固化：短标签（4字短语）不作为描述；首句必完整句；描述用 `--subtitle-size`。
+固化：短标签（4字短语）不作为描述；首句必完整句；描述用 `--body-l1`（严禁用 `--subtitle-size` 作为描述字号）。
 
 ### 线条布局浅色填充规则（速查，P1级）
 
@@ -512,7 +514,15 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 **固化规则**：
 - 仅标题+1行描述的卡片不合格，必须展开描述至≥2行
 - Feature Grid单个卡片内部使用 `flex;flex-direction:column;gap:clamp(0.1rem,0.3cqw,0.3rem)` 布局，确保标题与描述纵向排列
-- Pipeline步骤卡片的说明文字必须≥15字，不能只有步骤名
+- Pipeline步骤卡片说明文字必须≥15字，不能只有步骤名
+- Pipeline步卡标题字号 ≥ `--subtitle-size`（2.0cqw），描述字号 ≥ `--body-size`（compact下1.25cqw），行距 ≥ 1.6
+
+**模块容器弹性填充规则（通用）**：
+所有内容模块容器（不限竖线/非竖线）必须遵守以下弹性规则：
+- 在 flex 行/列中的模块：加 `flex:1;display:flex;flex-direction:column;justify-content:center;`
+- 在 grid 单元格中的模块：grid子项加 `flex:1;display:flex;flex-direction:column;justify-content:center;` 使其内容可垂直居中
+- 无左侧栏2模块页面（Text-Heavy、Highlight Box、Comparison Dual等）：每个模块容器严格执行上述弹性填充，且描述/列表字号 ≥ `--body-l1`（1.40cqw），行距 ≥ 2.0
+- 例外：纯文字/引用/图表类模块不强制弹性填充
 
 ### 卡片式占比强制约束（P0级硬约束）
 

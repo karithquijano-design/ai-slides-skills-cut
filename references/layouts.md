@@ -190,7 +190,7 @@
 
 ### M. 多模块页面缩减规则（P1级强制规则）
 
-**≤3模块**：每模块行数按模块数确定（1模块≥8行，2模块3-5行，3模块≥5行），描述/注释字号统一 `--subtitle-size`（与解释同级）
+**≤3模块**：每模块行数按模块数确定（1模块≥8行，2模块3-5行，3模块≥5行），描述/注释字号统一 `--body-l1`（1.40cqw，严禁使用 `--subtitle-size` 作为描述字号）
 
 当单个页面内独立模块数量超过4个时：
 - 4-6个模块：每模块≥5行≥80字，可用 `--body-l1` 或 `--body-size`，无需升级
@@ -469,18 +469,18 @@
       <div style="display:flex;gap:clamp(0.8rem,1.5cqw,1.5rem);">
         <div class="reveal" data-anim="step" style="flex:1;display:flex;flex-direction:column;gap:clamp(0.3rem,0.5cqw,0.5rem);padding:clamp(0.8rem,1.5cqw,1.5rem);background:var(--card-bg);border:var(--card-border);border-radius:var(--corner-radius);">
           <span class="tag" style="align-self:flex-start;">01</span>
-          <p style="font-size:var(--body-size);font-weight:600;color:var(--text-primary);">步骤名称</p>
-          <p style="font-size:var(--small-size);color:var(--text-secondary);">步骤说明</p>
+          <p style="font-size:var(--subtitle-size);font-weight:600;color:var(--text-primary);">步骤名称</p>
+          <p style="font-size:var(--body-size);color:var(--text-secondary);">步骤说明</p>
         </div>
         <div class="reveal" data-anim="step" style="flex:1;display:flex;flex-direction:column;gap:clamp(0.3rem,0.5cqw,0.5rem);padding:clamp(0.8rem,1.5cqw,1.5rem);background:var(--card-bg);border:var(--card-border);border-radius:var(--corner-radius);">
           <span class="tag" style="align-self:flex-start;">02</span>
-          <p style="font-size:var(--body-size);font-weight:600;color:var(--text-primary);">步骤名称</p>
-          <p style="font-size:var(--small-size);color:var(--text-secondary);">步骤说明</p>
+          <p style="font-size:var(--subtitle-size);font-weight:600;color:var(--text-primary);">步骤名称</p>
+          <p style="font-size:var(--body-size);color:var(--text-secondary);">步骤说明</p>
         </div>
         <div class="reveal" data-anim="step" style="flex:1;display:flex;flex-direction:column;gap:clamp(0.3rem,0.5cqw,0.5rem);padding:clamp(0.8rem,1.5cqw,1.5rem);background:var(--card-bg);border:var(--card-border);border-radius:var(--corner-radius);">
           <span class="tag" style="align-self:flex-start;">03</span>
-          <p style="font-size:var(--body-size);font-weight:600;color:var(--text-primary);">步骤名称</p>
-          <p style="font-size:var(--small-size);color:var(--text-secondary);">步骤说明</p>
+          <p style="font-size:var(--subtitle-size);font-weight:600;color:var(--text-primary);">步骤名称</p>
+          <p style="font-size:var(--body-size);color:var(--text-secondary);">步骤说明</p>
         </div>
       </div>
     </div>
@@ -910,7 +910,7 @@
         <div style="flex-shrink:0;width:clamp(36px,3.6cqw,52px);height:clamp(36px,3.6cqw,52px);border-radius:10px;background:var(--brand-green-soft);color:var(--brand-green-dark);display:flex;align-items:center;justify-content:center;font-size:var(--h3-size);font-weight:700;">01</div>
         <div style="display:flex;flex-direction:column;gap:clamp(0.2rem,0.4cqw,0.4rem);">
           <h3 style="font-size:var(--h3-size);margin-bottom:0.2em;">功能名称</h3>
-          <p style="font-size:var(--small-size);line-height:1.55;color:var(--text-secondary);">功能说明文字</p>
+          <p style="font-size:var(--body-l1);line-height:1.55;color:var(--text-secondary);">功能说明文字</p>
         </div>
       </div>
       <!-- 卡片2：蓝色图标 -->
@@ -918,7 +918,7 @@
         <div style="flex-shrink:0;width:clamp(36px,3.6cqw,52px);height:clamp(36px,3.6cqw,52px);border-radius:10px;background:var(--accent-navy-soft);color:var(--accent-navy-dark);display:flex;align-items:center;justify-content:center;font-size:var(--h3-size);font-weight:700;">02</div>
         <div style="display:flex;flex-direction:column;gap:clamp(0.2rem,0.4cqw,0.4rem);">
           <h3 style="font-size:var(--h3-size);margin-bottom:0.2em;">功能名称</h3>
-          <p style="font-size:var(--small-size);line-height:1.55;color:var(--text-secondary);">功能说明文字</p>
+          <p style="font-size:var(--body-l1);line-height:1.55;color:var(--text-secondary);">功能说明文字</p>
         </div>
       </div>
       <!-- 卡片3：绿色图标 -->
@@ -926,7 +926,7 @@
         <div style="flex-shrink:0;width:clamp(36px,3.6cqw,52px);height:clamp(36px,3.6cqw,52px);border-radius:10px;background:var(--brand-green-soft);color:var(--brand-green-dark);display:flex;align-items:center;justify-content:center;font-size:var(--h3-size);font-weight:700;">03</div>
         <div style="display:flex;flex-direction:column;gap:clamp(0.2rem,0.4cqw,0.4rem);">
           <h3 style="font-size:var(--h3-size);margin-bottom:0.2em;">功能名称</h3>
-          <p style="font-size:var(--small-size);line-height:1.55;color:var(--text-secondary);">功能说明文字</p>
+          <p style="font-size:var(--body-l1);line-height:1.55;color:var(--text-secondary);">功能说明文字</p>
         </div>
       </div>
       <!-- 卡片4：蓝色图标 -->
@@ -934,7 +934,7 @@
         <div style="flex-shrink:0;width:clamp(36px,3.6cqw,52px);height:clamp(36px,3.6cqw,52px);border-radius:10px;background:var(--accent-navy-soft);color:var(--accent-navy-dark);display:flex;align-items:center;justify-content:center;font-size:var(--h3-size);font-weight:700;">04</div>
         <div style="display:flex;flex-direction:column;gap:clamp(0.2rem,0.4cqw,0.4rem);">
           <h3 style="font-size:var(--h3-size);margin-bottom:0.2em;">功能名称</h3>
-          <p style="font-size:var(--small-size);line-height:1.55;color:var(--text-secondary);">功能说明文字</p>
+          <p style="font-size:var(--body-l1);line-height:1.55;color:var(--text-secondary);">功能说明文字</p>
         </div>
       </div>
     </div>
