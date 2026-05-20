@@ -320,13 +320,19 @@
             <h2 class="reveal" style="font-size: var(--content-title-size); color: var(--text-primary);">内容导航</h2>
           </div>
           <div class="slide-body" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--content-gap);">
-            <div class="reveal line-fill-green">
-              <h3 style="font-size: var(--h3-size); color: var(--brand-green);">01 章节标题</h3>
-              <p style="font-size: var(--body-size); color: var(--text-secondary); margin-top: clamp(0.2rem, 0.4cqw, 0.4rem);">章节简短描述</p>
+            <div class="reveal" style="display:flex;gap:clamp(0.5rem,1cqw,1rem);padding:clamp(0.8rem,1.5cqw,1.5rem);background:var(--brand-green-ultra);border-radius:var(--corner-radius);">
+              <div style="flex-shrink:0;width:clamp(28px,3cqw,42px);height:clamp(28px,3cqw,42px);border-radius:50%;background:var(--brand-green-soft);color:var(--brand-green-dark);display:flex;align-items:center;justify-content:center;font-size:var(--h3-size);font-weight:700;">01</div>
+              <div style="display:flex;flex-direction:column;gap:clamp(0.2rem,0.3cqw,0.3rem);">
+                <h3 style="font-size: var(--h3-size); color: var(--brand-green);">章节标题</h3>
+                <p style="font-size: var(--body-size); color: var(--text-secondary);">章节简短描述</p>
+              </div>
             </div>
-            <div class="reveal line-fill-navy">
-              <h3 style="font-size: var(--h3-size); color: var(--accent-navy);">02 章节标题</h3>
-              <p style="font-size: var(--body-size); color: var(--text-secondary); margin-top: clamp(0.2rem, 0.4cqw, 0.4rem);">章节简短描述</p>
+            <div class="reveal" style="display:flex;gap:clamp(0.5rem,1cqw,1rem);padding:clamp(0.8rem,1.5cqw,1.5rem);background:var(--accent-navy-ultra);border-radius:var(--corner-radius);">
+              <div style="flex-shrink:0;width:clamp(28px,3cqw,42px);height:clamp(28px,3cqw,42px);border-radius:50%;background:var(--accent-navy-soft);color:var(--accent-navy-dark);display:flex;align-items:center;justify-content:center;font-size:var(--h3-size);font-weight:700;">02</div>
+              <div style="display:flex;flex-direction:column;gap:clamp(0.2rem,0.3cqw,0.3rem);">
+                <h3 style="font-size: var(--h3-size); color: var(--accent-navy);">章节标题</h3>
+                <p style="font-size: var(--body-size); color: var(--text-secondary);">章节简短描述</p>
+              </div>
             </div>
           </div>
         </section>
@@ -775,6 +781,24 @@ If user chose "No images" in Phase 1, skip entirely. If images were provided:
 **Multi-Row Topline Alignment Rule（横线布局多行对齐，P0级）：**
 - 使用 `border-top` 顶线的多行布局，**禁止两行均用横线但不对齐**
 - 正确做法（二选一）：上行横线+下行卡片，或上行卡片+下行横线
+
+**No Border-Top/Left Mixing Rule（禁止横线竖线同页混用，P1级）：**
+- 同一页面内**禁止**同时出现 `border-top` 顶线模块和 `border-left` 竖线模块装饰
+- 将其中一种改为纯背景卡片（仅有 `background` + `border-radius`，无边框线装饰），确保全页仅使用一种线装饰
+- 替代方案色值：绿色系 `background: var(--brand-green-ultra)`，蓝色系 `background: var(--accent-navy-ultra)`
+
+**Bottom Plate Style Rule（底板样式规范，P0级强制）：**
+- 封面页/结尾页：左白右绿布局 `grid-template-columns:7fr 4fr;grid-row:1/-1;height:100%`，右侧品牌绿(#00A758)色块
+- 章节分隔页：纯白底板，标题居中，品牌绿色标题 + brand-rule
+- 内容页：纯白底板，标准 slide-body 布局
+- 右侧绿色色块负边距：`margin-top:calc(-1 * var(--slide-padding));margin-right:calc(-1 * var(--slide-padding));margin-bottom:calc(-1 * var(--footer-height))`
+- 绿色色块内文字白色(#ffffff)，行距 1.5，色块内必须包含可阅读文字
+
+**Mixed Module Spacing Rule（上下混合模块间距规则，P1级强制）：**
+- 同一页面内两种不同模块样式上下分布时，不同种类模块之间的间距必须设为 `var(--content-gap)`（≈2cqw）
+- 在下方模块的容器上添加 `style="margin-top: var(--content-gap)"`
+- 不同种类判断标准：一种用 border-top 另一种无边框；一种表格/图表另一种文字卡片；一种带边框另一种纯背景
+- 例外：Feature Grid 卡片网格之间、同排 Metric Row 卡片之间属于同种模块
 
 **Universal Layout Micro-Rules（通用版式微调规则，必须遵守）：**
 - **绿蓝双色交替**：品牌绿(#00A758)为主色，辅助蓝(#024097)为强调色，同行统一一种色系，行间/卡片间绿蓝交替

@@ -159,7 +159,7 @@
 - **禁止纯文字列表**目录页（缺乏视觉结构）
 - **❌ 禁止竖线样式**：目录页不得使用 `border-left` 竖线双栏布局。竖线样式与目录页的导航定位功能冲突，视觉噪音过大，降低扫读效率。统一使用 Feature Grid 卡片式布局
 
-目录页骨架（Feature Grid版）：
+目录页骨架（Feature Grid版）——圆形编号图标+无竖线装饰：
 ```html
 <section class="slide" data-density="normal">
   <div class="slide-header">
@@ -167,13 +167,19 @@
     <h2 class="reveal" style="font-size:var(--content-title-size);color:var(--text-primary);">内容导航</h2>
   </div>
   <div class="slide-body" style="display:grid;grid-template-columns:repeat(2,1fr);gap:var(--content-gap);">
-    <div class="reveal" style="border-left:2px solid var(--brand-green);background:var(--brand-green-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.5rem,1cqw,1rem);">
-      <h3 style="font-size:var(--h3-size);color:var(--brand-green);">01 章节标题</h3>
-      <p style="font-size:var(--body-size);color:var(--text-secondary);margin-top:clamp(0.2rem,0.4cqw,0.4rem);">章节简短描述</p>
+    <div class="reveal" style="display:flex;gap:clamp(0.5rem,1cqw,1rem);padding:clamp(0.8rem,1.5cqw,1.5rem);background:var(--brand-green-ultra);border-radius:var(--corner-radius);">
+      <div style="flex-shrink:0;width:clamp(28px,3cqw,42px);height:clamp(28px,3cqw,42px);border-radius:50%;background:var(--brand-green-soft);color:var(--brand-green-dark);display:flex;align-items:center;justify-content:center;font-size:var(--h3-size);font-weight:700;">01</div>
+      <div style="display:flex;flex-direction:column;gap:clamp(0.2rem,0.3cqw,0.3rem);">
+        <h3 style="font-size:var(--h3-size);color:var(--brand-green);">章节标题</h3>
+        <p style="font-size:var(--body-size);color:var(--text-secondary);">章节简短描述</p>
+      </div>
     </div>
-    <div class="reveal" style="border-left:2px solid var(--accent-navy);background:var(--accent-navy-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.5rem,1cqw,1rem);">
-      <h3 style="font-size:var(--h3-size);color:var(--accent-navy);">02 章节标题</h3>
-      <p style="font-size:var(--body-size);color:var(--text-secondary);margin-top:clamp(0.2rem,0.4cqw,0.4rem);">章节简短描述</p>
+    <div class="reveal" style="display:flex;gap:clamp(0.5rem,1cqw,1rem);padding:clamp(0.8rem,1.5cqw,1.5rem);background:var(--accent-navy-ultra);border-radius:var(--corner-radius);">
+      <div style="flex-shrink:0;width:clamp(28px,3cqw,42px);height:clamp(28px,3cqw,42px);border-radius:50%;background:var(--accent-navy-soft);color:var(--accent-navy-dark);display:flex;align-items:center;justify-content:center;font-size:var(--h3-size);font-weight:700;">02</div>
+      <div style="display:flex;flex-direction:column;gap:clamp(0.2rem,0.3cqw,0.3rem);">
+        <h3 style="font-size:var(--h3-size);color:var(--accent-navy);">章节标题</h3>
+        <p style="font-size:var(--body-size);color:var(--text-secondary);">章节简短描述</p>
+      </div>
     </div>
     <!-- 更多章节... -->
   </div>
@@ -227,7 +233,21 @@
 
 ## Layout 2：Section Divider（章节分隔页）
 
-**左右布局（左侧文字宽度≥50%PPT宽度）**：
+> **底板样式规范（P0级）**：章节分隔页使用**纯白底板**，标题居中，品牌绿色标题 + brand-rule + 副标题。以下左右布局和上下布局为旧版样式，仅在需要视觉变化时使用，但需遵守底板样式规范。
+
+**纯白底板变体（推荐，符合P0底板规范）**：
+```html
+<section class="slide" data-animate="hero" data-density="relaxed">
+  <div style="grid-row:1/-1;height:100%;padding:0;margin:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(1rem,2cqw,2rem);text-align:center;">
+    <p class="reveal" style="font-size:var(--small-size);color:var(--brand-green);letter-spacing:0.15em;">第一部分 · Part I</p>
+    <h2 class="reveal" style="font-size:var(--section-title-size);color:var(--brand-green);line-height:1.2;font-weight:700;">章节标题</h2>
+    <div class="brand-rule reveal" aria-hidden="true"></div>
+    <p class="reveal" style="font-size:var(--body-size);color:var(--text-secondary);">章节简短描述</p>
+  </div>
+</section>
+```
+
+**左右布局（旧版，左白右绿）**：
 ```html
 <section class="slide" data-animate="hero" data-density="relaxed">
   <div style="display:grid; grid-template-columns:7fr 4fr; gap:0; grid-row:1/-1; height:100%;">
@@ -251,7 +271,7 @@
 </section>
 ```
 
-**上下布局（左侧文字宽度<50%PPT宽度）**：
+**上下布局（旧版，左侧文字宽度<50%PPT宽度）**：
 ```html
 <section class="slide" data-animate="hero" data-density="relaxed">
   <div style="display:flex; flex-direction:column; grid-row:1/-1; height:100%;">

@@ -1,6 +1,25 @@
 # 版式细节规则
 
-> 本文档为 SKILL.md Phase 3 的扩展参考。包含通用微调、模块行数格式、线条填充、竖线对齐、多模块缩减等 P0-P1 级强制规则。
+> 本文档为 SKILL.md Phase 3 的扩展参考。包含底板样式、通用微调、模块行数格式、线条填充、竖线对齐、多模块缩减等 P0-P1 级强制规则。
+
+---
+
+## 底板样式规范（P0级强制规则）
+
+不同页面类型使用固定的底板样式，确保整体视觉节奏清晰：
+
+| 页面类型 | 底板样式 | 布局 | 说明 |
+|---------|---------|------|------|
+| 封面页 | 左白右绿 | `grid-template-columns:7fr 4fr;grid-row:1/-1;height:100%` | 左侧白色区放标题，右侧品牌绿(#00A758)放关键词/要点 |
+| 章节分隔页 | 纯白底板 | `slide-header` 居中，`grid-row:1/-1;height:100%;padding:0;margin:auto` | 品牌绿色标题 + brand-rule + 副标题，纯白底无装饰 |
+| 结尾页 | 左白右绿 | `grid-template-columns:7fr 4fr;grid-row:1/-1;height:100%` | 左侧白色区放感谢语，右侧品牌绿放核心价值总结 |
+| 内容页 | 纯白底板 | 标准 slide-body 布局 | — |
+
+### 绿色色块实现规范
+
+- 右侧绿色色块使用负边距突破 slide padding：`margin-top:calc(-1 * var(--slide-padding));margin-right:calc(-1 * var(--slide-padding));margin-bottom:calc(-1 * var(--footer-height))`
+- 绿色色块内文字白色（`#ffffff`），行距 1.5，字体大小根据层级使用 `--small-size` / `--h3-size` / `--body-l1`
+- 绿色色块内必须包含可阅读文字（关键词列表/核心价值），不得为空色块
 
 ---
 
@@ -11,6 +30,14 @@
 ### 0. 目录页禁止竖线样式（P0级强制）
 
 目录页**禁止**使用 `border-left` 竖线双栏布局。原因：竖线样式与目录页的导航定位功能冲突，视觉噪音过大，降低扫读效率。目录页统一使用 Feature Grid 卡片式布局。
+
+**Feature Grid 目录卡片实现细节**：
+- 每项为圆角浅底卡片（`border-radius: var(--corner-radius)`），无任何 `border-left` 装饰
+- 卡片左侧放置圆形编号图标（直径约 3cqw），绿蓝交替：
+  - 奇数位（1,3）：`background: var(--brand-green-soft)` + `color: var(--brand-green-dark)`
+  - 偶数位（2,4）：`background: var(--accent-navy-soft)` + `color: var(--accent-navy-dark)`
+- 卡片背景奇偶交替：绿底（`var(--brand-green-ultra)`）和蓝底（`var(--accent-navy-ultra)`）
+- 卡片内容：图标 + 标题（`--h3-size`）+ 描述（`--body-size`）
 
 ### 0.5 六模块禁止一排布局（P0级强制）
 
@@ -25,6 +52,20 @@
 - **上行卡片 + 下行横线**：上行使用卡片式模块，下行使用 `border-top` 顶线模块
 
 **禁止**：两行均为 `border-top` 顶线模块但列数不同或宽窄不一致的情况。
+
+### 0.7 禁止横线竖线同页混用（P1级强制）
+
+同一页面内**禁止**同时出现 `border-top` 顶线模块和 `border-left` 竖线模块装饰。两种线装饰在视觉上冲突，导致页面杂乱。
+
+**正确做法**：将其中一种模块样式改为纯背景卡片（仅有 `background` + `border-radius`，无边框线装饰），确保全页仅使用一种线装饰。
+
+**示例**：
+- 上行 Metric Row（border-top）+ 下行原竖线模块 → 下行改为纯背景卡片（去掉 border-left）
+- 上行原竖线模块 + 下行 border-top 卡片 → 上行改为纯背景卡片
+
+**替代方案色值**：
+- 绿色系：`background: var(--brand-green-ultra); border-radius: var(--corner-radius)`
+- 蓝色系：`background: var(--accent-navy-ultra); border-radius: var(--corner-radius)`
 
 ### 0. header-body间距控制（P1级）
 
@@ -240,3 +281,30 @@ Pipeline 步卡因天然结构（编号tag + 步名 + 1行描述）无法达到�
 - Big Quote 呼吸页、Section Divider 章节页、Closing 结尾页不适用此规则（这些页面的"模块"定义不同）
 - 表格行不计入模块数量
 - 底部补充块不计入
+
+---
+
+## 上下混合模块间距规则（P1级强制规则）
+
+**同一页面内两种不同模块样式上下分布时，不同种类模块之间的间距必须设为 `var(--content-gap)`（≈2cqw），替代默认的 `var(--element-gap)`（≈1cqw）。**
+
+### 实施方式
+
+在下方模块的容器上添加 `style="margin-top: var(--content-gap)"`，覆盖 `.slide-body` 默认的 `gap: var(--element-gap)`。
+
+### 适用场景
+
+| 上方模块 | 下方模块 | 间距值 |
+|---------|---------|-------|
+| Metric Row（border-top 指标卡） | 纯背景卡片 | `margin-top: var(--content-gap)` |
+| 数据表格（data-table） | Pipeline 步卡 | `margin-top: var(--content-gap)` |
+| Metric 指标行（border-top） | Highlight 卡片 | `margin-top: var(--content-gap)` |
+
+### 判断标准
+
+两种模块满足以下任一条件即为"不同种类"：
+- 一种使用 `border-top` 装饰，另一种无边框（仅 `background`）
+- 一种是表格/图表，另一种是文字卡片/步卡
+- 一种带边框，另一种纯背景
+
+> **例外**：Feature Grid 卡片网格之间、同排 Metric Row 卡片之间属于同种模块，不适用此规则。
