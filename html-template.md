@@ -29,6 +29,10 @@
         --brand-green: #00A758;
         --brand-green-dark: #007a3e;
         --brand-green-soft: #e6f5ed;
+        --brand-green-ultra: rgba(0,167,88,0.06);
+        --accent-navy: #024097;
+        --accent-navy-soft: #e8edf6;
+        --accent-navy-ultra: rgba(2,64,151,0.06);
         --text-primary: #0f1a13;
         --text-secondary: #5a6b60;
         --text-tertiary: #8a9b90;
@@ -38,12 +42,13 @@
         --font-display: "Noto Sans SC", "Manrope", sans-serif;
         --font-body: "Noto Sans SC", "Manrope", sans-serif;
 
-        /* 自适应字号（全局上移2级，写死） — 使用clamp() + cqw */
-        --title-size: clamp(2rem, 2.1cqw, 4rem);
-        --subtitle-size: clamp(1.3rem, 1.35cqw, 2.1rem);
-        --body-size: clamp(1.2rem, 1.15cqw, 1.8rem);
-        --small-size: clamp(0.9rem, 0.8cqw, 1.1rem);
-        --stat-size: clamp(2.25rem, 2.55cqw, 5rem);
+        /* 自适应字号（页面标题冻结，非标题+2.5级） — 使用clamp() + cqw */
+        --title-size: clamp(2.1rem, 2.5cqw, 4.2rem);
+        --content-title-size: clamp(2.2rem, 2.6cqw, 4.5rem);  /* 内容页标题 冻结 */
+        --subtitle-size: clamp(1.6rem, 2.0cqw, 3.2rem);
+        --body-size: clamp(1.4rem, 1.75cqw, 2.8rem);
+        --small-size: clamp(0.85rem, 0.90cqw, 1.35rem);
+        --stat-size: clamp(2.5rem, 2.85cqw, 5.5rem);
 
         /* 自适应间距 */
         --slide-padding: clamp(1.8rem, 5cqw, 5rem);
@@ -110,6 +115,43 @@
       .brand-rule.on-dark::after {
         background: #ffffff;
         opacity: 0.5;
+      }
+
+      /* brand-dot — 横线装饰替代品（小方块标记） */
+      .brand-dot {
+        display: inline-block;
+        width: clamp(6px, 0.6cqw, 10px);
+        height: clamp(6px, 0.6cqw, 10px);
+        background: var(--brand-green);
+        border-radius: 1px;
+        vertical-align: middle;
+        margin-right: clamp(4px, 0.4cqw, 8px);
+      }
+
+      /* 线条布局浅色填充组件 */
+      .line-fill-green {
+        border-left: 2px solid var(--brand-green);
+        background: var(--brand-green-ultra);
+        border-radius: 0 var(--corner-radius) var(--corner-radius) 0;
+        padding: clamp(0.5rem, 1cqw, 1rem);
+      }
+      .line-fill-navy {
+        border-left: 2px solid var(--accent-navy);
+        background: var(--accent-navy-ultra);
+        border-radius: 0 var(--corner-radius) var(--corner-radius) 0;
+        padding: clamp(0.5rem, 1cqw, 1rem);
+      }
+      .topline-fill-green {
+        border-top: 2px solid var(--brand-green);
+        background: var(--brand-green-ultra);
+        border-radius: var(--corner-radius);
+        padding: clamp(0.5rem, 1cqw, 1rem);
+      }
+      .topline-fill-navy {
+        border-top: 2px solid var(--accent-navy);
+        background: var(--accent-navy-ultra);
+        border-radius: var(--corner-radius);
+        padding: clamp(0.5rem, 1cqw, 1rem);
       }
 
       /* KPI Card */
@@ -261,11 +303,30 @@
         <section class="slide" data-density="normal">
           <div class="slide-header">
             <p class="reveal" style="font-size: var(--small-size); color: var(--brand-green); text-transform: uppercase; letter-spacing: 0.1em;">章节标签</p>
-            <h2 class="reveal" style="font-size: var(--h2-size, var(--title-size));">页面标题</h2>
-            <div class="brand-rule reveal" aria-hidden="true"></div>
+            <h2 class="reveal" style="font-size: var(--content-title-size);">页面标题</h2>
+            <!-- 内容页不使用 .brand-rule 横线，改用 brand-dot 替代 -->
           </div>
           <div class="slide-body">
+            <p class="reveal" style="font-size:var(--body-l1);color:var(--text-secondary);">从[痛点]到[方案]，具体内容...</p>
             <p class="reveal">正文内容...</p>
+          </div>
+        </section>
+
+        <!-- 目录页（≥8页时封面后第2页必须有） -->
+        <section class="slide" data-density="normal">
+          <div class="slide-header">
+            <p class="reveal" style="font-size: var(--small-size); color: var(--brand-green); letter-spacing: 0.15em;">目录 · TABLE OF CONTENTS</p>
+            <h2 class="reveal" style="font-size: var(--content-title-size); color: var(--text-primary);">内容导航</h2>
+          </div>
+          <div class="slide-body" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--content-gap);">
+            <div class="reveal line-fill-green">
+              <h3 style="font-size: var(--h3-size); color: var(--brand-green);">01 章节标题</h3>
+              <p style="font-size: var(--body-size); color: var(--text-secondary); margin-top: clamp(0.2rem, 0.4cqw, 0.4rem);">章节简短描述</p>
+            </div>
+            <div class="reveal line-fill-navy">
+              <h3 style="font-size: var(--h3-size); color: var(--accent-navy);">02 章节标题</h3>
+              <p style="font-size: var(--body-size); color: var(--text-secondary); margin-top: clamp(0.2rem, 0.4cqw, 0.4rem);">章节简短描述</p>
+            </div>
           </div>
         </section>
 
@@ -641,8 +702,43 @@ If user chose "No images" in Phase 1, skip entirely. If images were provided:
 - 1280px视口下任何字号不得渲染为小于14px
 - 字号必须使用预定义CSS变量，禁止直接写clamp()或固定px值
 - 严禁在内容页使用.h-hero（6.4cqw≈82px），仅限封面页
-- 内容页标题必须使用 --title-size 变量，严禁使用 .h-hero 类
-- 字号变量体系：--stat-size > --title-size > --h2-size > --h3-size > --subtitle-size > --body-size > --body-l1 > --body-l2 > --small-size
+- 内容页标题必须使用 --content-title-size 变量（2.6cqw），严禁使用 .h-hero 类
+- 字号变量体系：--stat-size > --content-title-size(冻结) > --title-size > --h2-size > --h3-size > --subtitle-size > --body-size > --body-l1 > --body-l2 > --small-size
+
+**Content Page Title Upgrade（内容页标题升级，NON-NEGOTIABLE）：**
+- 所有非封面页标题（内容页/章节分隔页/结尾页）使用 `--content-title-size`（2.6cqw）替代 `--title-size`（2.1cqw）
+- 章节分隔页标题保持 5.2cqw，结尾页标题保持 5.2cqw，封面页标题保持 6.4cqw
+- h3标题不升级，保持 `--h3-size`
+
+**Module Content Font Rule（模块内容字号规则，NON-NEGOTIABLE）：**
+- **≤3模块页面**：模块内描述性文字**必须使用 `--small-size`（0.90cqw）**，与注释/标签字号同级，不得升级
+  - 理由：≤3模块每模块≥6行内容，小字号确保6行文字充分填充模块空间
+- **4+模块页面**：描述性文字在当前层级基础上+2级：
+  - `--body-l2(1.05cqw)` → `--body-size(1.75cqw)`
+  - `--body-l1(1.40cqw)` → `--subtitle-size(2.0cqw)`
+  - `--small-size(0.90cqw)` → `--body-l1(1.40cqw)`
+- 例外：hook句、标签栏文字保持原字号不升级
+
+**Line Fill Rule（线条布局浅色填充，P1级强制）：**
+- border-left/border-top装饰的容器必须加对应颜色的浅色背景
+- 绿线用 `.line-fill-green`（竖线）或 `.topline-fill-green`（顶线）
+- 蓝线用 `.line-fill-navy`（竖线）或 `.topline-fill-navy`（顶线）
+- Feature Grid卡片豁免（已有 `--bg-secondary`）
+
+**Horizontal Line Constraint（横线装饰约束，P0级强制）：**
+- 整份deck横线装饰页≤2页，仅允许封面+结尾总结页
+- 内容页禁止使用 `.brand-rule` 横线，改用 `.brand-dot` 小方块标记替代
+- Metric Row禁用 `border-top`，改用 `.line-fill-green/navy` 替代
+
+**Table of Contents（目录页，≥8页强制）：**
+- ≥8页时封面后第2页必须为目录页
+- 使用 Feature Grid 或竖线双栏排布章节标题
+- 禁止纯文字列表目录页
+
+**No Short-Sentence Pages（禁止小短句独占页面，NON-NEGOTIABLE）：**
+- 内容页不得仅由1-2行短语组成
+- 唯一允许短文字：章节分隔/大引用/结尾页
+- 其他页面必须满足≥100字+模块最低行数要求（≤3模块≥6行，4-6模块≥5行，7+模块≥3行）
 
 **≤3 Modules Layout Rule（≤3模块竖向排版规则，写死）：**
 - 当一页只有3个及以下内容模块时，禁止grid-3或横向flex排列

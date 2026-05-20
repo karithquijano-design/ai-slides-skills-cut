@@ -72,16 +72,17 @@
     --content-gap:         clamp(0.6rem, 1.5cqw, 1.5rem);
     --section-gap:         clamp(1.5rem, 3cqw, 3rem);
 
-    /* 自适应字号（全局上移2级，写死） */
-    --title-size:          clamp(2rem, 2.1cqw, 4rem);
-    --h2-size:             clamp(1.55rem, 1.85cqw, 2.9rem);
-    --h3-size:             clamp(1.45rem, 1.65cqw, 2.5rem);
-    --subtitle-size:       clamp(1.1rem, 1.15cqw, 1.75rem);
-    --body-size:           clamp(1.05rem, 0.95cqw, 1.5rem);
-    --body-l1:             clamp(0.95rem, 0.85cqw, 1.2rem);
-    --body-l2:             clamp(0.85rem, 0.75cqw, 1.05rem);
-    --small-size:          clamp(0.85rem, 0.8cqw, 1.1rem);
-    --stat-size:           clamp(2.25rem, 2.55cqw, 5rem);
+    /* 自适应字号（页面标题冻结，非标题+2.5级） */
+    --title-size:          clamp(2.1rem, 2.5cqw, 4.2rem);
+    --content-title-size:  clamp(2.2rem, 2.6cqw, 4.5rem);  /* 内容页标题 冻结 */
+    --h2-size:             clamp(1.9rem, 2.25cqw, 3.5rem);
+    --h3-size:             clamp(1.7rem, 2.05cqw, 3.2rem);
+    --subtitle-size:       clamp(1.4rem, 1.7cqw, 2.7rem);
+    --body-size:           clamp(1.2rem, 1.45cqw, 2.3rem);
+    --body-l1:             clamp(1.05rem, 1.15cqw, 1.8rem);
+    --body-l2:             clamp(0.95rem, 1.0cqw, 1.55rem);
+    --small-size:          clamp(0.85rem, 0.85cqw, 1.3rem);
+    --stat-size:           clamp(2.5rem, 2.75cqw, 5.3rem);
 
     /* 行距 — 中文紧凑排版 */
     --line-height-title:   1.5;
@@ -133,16 +134,17 @@
     --content-gap:         clamp(0.8rem, 2cqw, 1.75rem);
     --section-gap:         clamp(2rem, 4cqw, 4rem);
 
-    /* 自适应字号（全局上移2级，写死） */
+    /* 自适应字号（标题固定，非标题减一级） */
     --title-size:          clamp(2rem, 2.1cqw, 4rem);
+    --content-title-size:  clamp(2.2rem, 2.6cqw, 4.5rem);  /* 内容页标题升级字号 */
     --h2-size:             clamp(1.55rem, 1.85cqw, 2.9rem);
     --h3-size:             clamp(1.45rem, 1.65cqw, 2.5rem);
-    --subtitle-size:       clamp(1.25rem, 1.4cqw, 2.2rem);
-    --body-size:           clamp(1.2rem, 1.15cqw, 1.8rem);
-    --body-l1:             clamp(1.05rem, 0.95cqw, 1.4rem);
-    --body-l2:             clamp(0.95rem, 0.85cqw, 1.2rem);
-    --small-size:          clamp(0.9rem, 0.8cqw, 1.1rem);
-    --stat-size:           clamp(2.25rem, 2.55cqw, 5rem);
+    --subtitle-size:       clamp(1.2rem, 1.15cqw, 1.8rem);
+    --body-size:           clamp(1.05rem, 0.95cqw, 1.4rem);
+    --body-l1:             clamp(0.95rem, 0.85cqw, 1.2rem);
+    --body-l2:             clamp(0.9rem, 0.8cqw, 1.1rem);
+    --small-size:          clamp(0.85rem, 0.75cqw, 1.0rem);
+    --stat-size:           clamp(2rem, 2.25cqw, 4.5rem);
 
     /* 行距 — 中文标准排版 */
     --line-height-title:   1.5;
@@ -157,7 +159,7 @@
 ```
 
 **签名元素**：
-- Twin-bar accent rule：短粗绿条（4cqw）+ 细蓝尾续接（1.6cqw）
+- 纯绿单线accent rule：短粗绿条（4cqw），无灰尾
   ```html
   <div class="brand-rule" aria-hidden="true"></div>
   ```
@@ -215,16 +217,17 @@
     --content-gap:         clamp(1rem, 2.5cqw, 2rem);
     --section-gap:         clamp(2rem, 4cqw, 4rem);
 
-    /* 自适应字号（全局上移2级，写死） */
-    --title-size:          clamp(2rem, 2.1cqw, 4rem);
-    --h2-size:             clamp(1.55rem, 1.85cqw, 2.9rem);
-    --h3-size:             clamp(1.45rem, 1.65cqw, 2.5rem);
-    --subtitle-size:       clamp(1.25rem, 1.4cqw, 2.2rem);
-    --body-size:           clamp(1.3rem, 1.35cqw, 2rem);
-    --body-l1:             clamp(1.1rem, 1.1cqw, 1.6rem);
-    --body-l2:             clamp(1rem, 0.95cqw, 1.4rem);
-    --small-size:          clamp(1rem, 0.95cqw, 1.4rem);
-    --stat-size:           clamp(2.25rem, 2.55cqw, 5rem);
+    /* 自适应字号（页面标题冻结，非标题+2.5级） */
+    --title-size:          clamp(2.1rem, 2.5cqw, 4.2rem);
+    --content-title-size:  clamp(2.2rem, 2.6cqw, 4.5rem);  /* 内容页标题 冻结 */
+    --h2-size:             clamp(1.9rem, 2.35cqw, 3.7rem);
+    --h3-size:             clamp(1.75rem, 2.15cqw, 3.4rem);
+    --subtitle-size:       clamp(1.6rem, 2.0cqw, 3.0rem);
+    --body-size:           clamp(1.5rem, 1.85cqw, 3.0rem);
+    --body-l1:             clamp(1.2rem, 1.50cqw, 2.4rem);
+    --body-l2:             clamp(1.05rem, 1.25cqw, 1.9rem);
+    --small-size:          clamp(0.95rem, 1.0cqw, 1.5rem);
+    --stat-size:           clamp(2.5rem, 2.85cqw, 5.5rem);
 
     /* 行距 — 中文宽松排版 */
     --line-height-title:   1.6;
@@ -276,16 +279,17 @@
     --content-gap:         clamp(0.8rem, 2cqw, 1.75rem);
     --section-gap:         clamp(2rem, 4cqw, 4rem);
 
-    /* 自适应字号（全局上移2级，写死） */
-    --title-size:          clamp(2rem, 2.1cqw, 4rem);
-    --h2-size:             clamp(1.55rem, 1.85cqw, 2.9rem);
-    --h3-size:             clamp(1.45rem, 1.65cqw, 2.5rem);
-    --subtitle-size:       clamp(1.25rem, 1.4cqw, 2.2rem);
-    --body-size:           clamp(1.2rem, 1.15cqw, 1.8rem);
-    --body-l1:             clamp(1.05rem, 0.95cqw, 1.4rem);
-    --body-l2:             clamp(0.95rem, 0.85cqw, 1.2rem);
-    --small-size:          clamp(0.9rem, 0.8cqw, 1.1rem);
-    --stat-size:           clamp(2.25rem, 2.55cqw, 5rem);
+    /* 自适应字号（页面标题冻结，非标题+2.5级） */
+    --title-size:          clamp(2.1rem, 2.5cqw, 4.2rem);
+    --content-title-size:  clamp(2.2rem, 2.6cqw, 4.5rem);  /* 内容页标题 冻结 */
+    --h2-size:             clamp(1.9rem, 2.35cqw, 3.7rem);
+    --h3-size:             clamp(1.75rem, 2.15cqw, 3.4rem);
+    --subtitle-size:       clamp(1.6rem, 2.0cqw, 3.2rem);
+    --body-size:           clamp(1.4rem, 1.75cqw, 2.8rem);
+    --body-l1:             clamp(1.1rem, 1.40cqw, 2.2rem);
+    --body-l2:             clamp(0.95rem, 1.05cqw, 1.6rem);
+    --small-size:          clamp(0.85rem, 0.90cqw, 1.35rem);
+    --stat-size:           clamp(2.5rem, 2.85cqw, 5.5rem);
 
     /* 行距 — 中文标准排版 */
     --line-height-title:   1.5;
@@ -334,12 +338,14 @@
 
 **内容页中文大标题分档**（仅适用于内容页）：
 
+**注意**：所有内容页标题使用 `--content-title-size`（2.6cqw，冻结不变），以下分档仅在特殊情况下参考：
+
 | 标题形态 | 推荐字号 | 说明 |
 |---------|---------|------|
-| 1行，≤8个中文字符 | `2.1cqw` | 内容页大标题 |
-| 2行，每行≤8个中文字符 | `1.85cqw` | 内容页长标题 |
-| 2行，任一行9-12个中文字符 | `1.65cqw` | 内容页超长标题 |
-| 3行或更长 | 优先改写标题；不得已用 `1.4cqw` | 内容页多行标题 |
+| 1行，≤8个中文字符 | `2.6cqw`（--content-title-size） | 内容页大标题（默认，冻结） |
+| 2行，每行≤8个中文字符 | `2.3cqw` | 内容页长标题 |
+| 2行，任一行9-12个中文字符 | `2.0cqw` | 内容页超长标题 |
+| 3行或更长 | 优先改写标题；不得已用 `1.7cqw` | 内容页多行标题 |
 
 **规则**：
 1. 封面页使用 `.h-hero` (6.4cqw)，严禁在内容页/章节分隔页使用
@@ -498,7 +504,7 @@ img, .image-container {
 | 元素 | 严肃风 | 商业办公风 | 温柔风 | 活泼风 |
 |------|--------|-----------|--------|--------|
 | 圆角 | 0px | 2px | 8px | 12px |
-| accent bar | 1px绿线 | 3px绿条+灰尾 | 3px绿条 | 4px渐变绿条 |
+| accent bar | 1px绿线 | 3px纯绿单线 | 3px绿条 | 4px渐变绿条 |
 | 卡片 | 浅绿底无边框 | 浅灰底+微线边框 | 浅绿底+无框 | 白底+绿色tag |
 | callout | 浅绿底+绿左边框 | 浅灰底+绿左边框 | 浅绿底+绿左边框 | 绿色tag标签式 |
 | 留白 | 紧凑 | 标准 | 宽松 | 弹性 |

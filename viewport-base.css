@@ -59,19 +59,22 @@ html {
     /* === 内容密度变量（由风格预设覆盖） === */
     --content-density: normal;        /* compact | normal | relaxed | flexible */
 
-    /* === 自适应字号体系（非标题再上移2号，写死） === */
-    /* 相邻层级cqw差≤1.0，确保字号平滑过渡，无断崖式跳跃 */
-    /* 字号仅使用cqw（16:9容器内cqw/cqh等比例，min()冗余已移除） */
-    /* 封面/单独页面标题(3.5cqw)固定，其他文字全部+2号 */
-    --title-size: clamp(2rem, 2.1cqw, 4rem);       /* ≈58px 封面/内容页大标题 固定 */
-    --h2-size:    clamp(1.55rem, 1.85cqw, 2.9rem);  /* ≈51px 二级标题 */
-    --h3-size:    clamp(1.45rem, 1.65cqw, 2.5rem);  /* ≈45px 三级标题 */
-    --subtitle-size: clamp(1.3rem, 1.35cqw, 2.1rem);/* ≈37px 副标题/强调 */
-    --body-size:  clamp(1.2rem, 1.15cqw, 1.8rem);   /* ≈31px 正文 */
-    --body-l1:    clamp(1.05rem, 0.95cqw, 1.4rem);  /* ≈26px 一级正文 */
-    --body-l2:    clamp(0.95rem, 0.85cqw, 1.2rem);  /* ≈23px 二级正文 */
-    --small-size: clamp(0.9rem, 0.8cqw, 1.1rem);    /* ≈22px 注释/标签 */
-    --stat-size:  clamp(2.25rem, 2.55cqw, 5rem);    /* ≈71px 大数字/KPI */
+    /* === 自适应字号体系（页面标题冻结，非标题+2.5级） === */
+    /* 相邻层级cqw差≤0.5，确保字号平滑过渡，无断崖式跳跃 */
+    /* 字号仅使用cqw（16:9容器内cqw/cqh等比例） */
+    /* 冻结项：--content-title-size(2.6cqw)=内容页标题，6.4cqw=封面，5.2cqw=章节/结尾 */
+    --title-size: clamp(2.1rem, 2.5cqw, 4.2rem);       /* ≈69px 基础标题参考值（+2.5级） */
+    --h2-size:    clamp(1.9rem, 2.35cqw, 3.7rem);       /* ≈65px 二级标题（+2.5级） */
+    --h3-size:    clamp(1.75rem, 2.15cqw, 3.4rem);      /* ≈59px 三级标题/卡片标题（+2.5级） */
+    --subtitle-size: clamp(1.6rem, 2.0cqw, 3.2rem);    /* ≈55px 副标题/强调（+2.5级） */
+    --body-size:  clamp(1.4rem, 1.75cqw, 2.8rem);       /* ≈48px 正文（+2.5级） */
+    --body-l1:    clamp(1.1rem, 1.40cqw, 2.2rem);       /* ≈39px 一级正文（+2.5级） */
+    --body-l2:    clamp(0.95rem, 1.05cqw, 1.6rem);      /* ≈29px 二级正文（+2.5级） */
+    --small-size: clamp(0.85rem, 0.90cqw, 1.35rem);     /* ≈25px 注释/标签（+2.5级） */
+    --stat-size:  clamp(2.5rem, 2.85cqw, 5.5rem);       /* ≈79px 大数字/KPI（+2.5级） */
+
+    /* === 冻结项（页面标题，不随+2.5级调整） === */
+    --content-title-size: clamp(2.2rem, 2.6cqw, 4.5rem); /* 内容页标题 冻结 */
 
     /* 行距 — 中文标准排版 */
     --line-height-title: 1.5;
@@ -97,6 +100,14 @@ html {
     --accent-bar-height: 3px;
     --card-border: 1px solid var(--divider);
     --card-bg: var(--bg-secondary);
+
+    /* === 浅色填充色（线条布局配套） === */
+    --brand-green-ultra: rgba(0,167,88,0.06);    /* 极浅绿底，border-left绿线配套 */
+    --accent-navy-ultra: rgba(2,64,151,0.06);    /* 极浅蓝底，border-left蓝线配套 */
+
+    /* === 内容页标题升级字号（冻结，不随+2.5级调整） === */
+    /* 非封面页标题使用此变量，保持页面标题大小不变 */
+    --content-title-size: clamp(2.2rem, 2.6cqw, 4.5rem);
 
     /* 动画 */
     --anim-duration: 0.45s;
@@ -154,23 +165,23 @@ img, .image-container {
    自动根据内容密度调节字号和间距
    =========================================== */
 
-/* 紧凑密度 — 汇报/总结类（字号同步上移） */
+/* 紧凑密度 — 汇报/总结类（字号+2.5级后的紧凑覆盖） */
 .slide[data-density="compact"] {
     --slide-padding: clamp(1.5rem, 4cqw, 4rem);
     --content-gap: clamp(0.6rem, 1.5cqw, 1.5rem);
     --section-gap: clamp(1.5rem, 3cqw, 3rem);
-    --body-size: clamp(1.05rem, 0.95cqw, 1.5rem);
-    --small-size: clamp(0.85rem, 0.8cqw, 1.1rem);
+    --body-size: clamp(1.1rem, 1.25cqw, 1.95rem);
+    --small-size: clamp(0.85rem, 0.85cqw, 1.25rem);
     --line-height-body: 1.55;
 }
 
-/* 宽松密度 — 培训/宣讲类（字号同步上移） */
+/* 宽松密度 — 培训/宣讲类（字号+2.5级后的宽松覆盖） */
 .slide[data-density="relaxed"] {
     --slide-padding: clamp(2rem, 5cqw, 5rem);
     --content-gap: clamp(1rem, 2.5cqw, 2rem);
     --section-gap: clamp(2rem, 4cqw, 4rem);
-    --body-size: clamp(1.3rem, 1.35cqw, 2rem);
-    --small-size: clamp(1rem, 0.95cqw, 1.4rem);
+    --body-size: clamp(1.35rem, 1.65cqw, 2.6rem);
+    --small-size: clamp(1.0rem, 1.05cqw, 1.6rem);
     --line-height-body: 1.8;
 }
 
@@ -229,7 +240,7 @@ img, .image-container {
         --slide-padding: clamp(0.5rem, 2.5cqw, 1.5rem);
         --content-gap: clamp(0.3rem, 1cqw, 0.75rem);
         --title-size: clamp(1.1rem, 4cqw, 2rem);
-        --body-size: clamp(0.7rem, 1.2cqw, 0.95rem);
+        --body-size: clamp(0.6rem, 1cqw, 0.85rem);
     }
 
     /* Hide non-essential elements */
@@ -244,7 +255,7 @@ img, .image-container {
         --slide-padding: clamp(0.4rem, 2cqw, 1rem);
         --title-size: clamp(1rem, 3.5cqw, 1.5rem);
         --h2-size: clamp(0.9rem, 2.5cqw, 1.25rem);
-        --body-size: clamp(0.65rem, 1cqw, 0.85rem);
+        --body-size: clamp(0.55rem, 0.85cqw, 0.75rem);
     }
 }
 
@@ -291,4 +302,184 @@ img, .image-container {
     html {
         scroll-behavior: auto;
     }
+}
+
+/* ===========================================
+   CHART COMPONENT BASE STYLES
+   纯CSS图表组件基础样式（Layout 17-19）
+   =========================================== */
+
+/* 柱状图柱体基类 */
+.chart-bar {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(1rem, 2cqw, 2rem);
+    flex: 1;
+    padding: clamp(0.5rem, 1cqw, 1rem) 0;
+    min-height: clamp(150px, 28cqh, 260px);
+}
+
+.chart-bar-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.3rem, 0.6cqw, 0.6rem);
+}
+
+.chart-bar-body {
+    width: 100%;
+    max-width: clamp(40px, 6cqw, 80px);
+    border-radius: var(--corner-radius) var(--corner-radius) 0 0;
+    transition: height 0.3s ease;
+}
+
+/* 水平条形图基类 */
+.chart-hbar {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.6rem, 1.2cqw, 1.2rem);
+    flex: 1;
+    justify-content: space-evenly;
+}
+
+.chart-hbar-row {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.5rem, 1cqw, 1rem);
+}
+
+.chart-hbar-track {
+    flex: 1;
+    background: var(--bg-secondary);
+    border-radius: 0 var(--corner-radius) var(--corner-radius) 0;
+    height: clamp(20px, 3cqh, 36px);
+    overflow: hidden;
+}
+
+.chart-hbar-fill {
+    height: 100%;
+    border-radius: 0 var(--corner-radius) var(--corner-radius) 0;
+}
+
+/* 环形图基类 */
+.chart-donut-wrap {
+    flex: 0 0 clamp(140px, 25cqw, 240px);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chart-donut-ring {
+    width: clamp(140px, 25cqw, 240px);
+    height: clamp(140px, 25cqw, 240px);
+    border-radius: 50%;
+}
+
+.chart-donut-hole {
+    position: absolute;
+    top: 20%;
+    left: 20%;
+    width: 60%;
+    height: 60%;
+    border-radius: 50%;
+    background: var(--bg-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 节点关系图基类 */
+.node-circle-center {
+    width: clamp(80px, 12cqw, 160px);
+    height: clamp(80px, 12cqw, 160px);
+    border-radius: 50%;
+    background: var(--brand-green);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--h3-size);
+    font-weight: 700;
+    text-align: center;
+    padding: clamp(0.3rem, 0.5cqw, 0.5rem);
+}
+
+.node-circle-child {
+    width: clamp(60px, 8cqw, 100px);
+    height: clamp(60px, 8cqw, 100px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--body-l1);
+    font-weight: 600;
+    text-align: center;
+    padding: 0.2em;
+}
+
+/* 分割布局基类 */
+.split-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--divider);
+    margin: clamp(0.5rem, 1cqw, 1rem) 0;
+}
+
+/* PART标签基类 */
+.part-label {
+    font-size: var(--small-size);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: clamp(0.2rem, 0.4cqw, 0.4rem);
+}
+
+/* ===========================================
+   线条布局浅色填充组件
+   border-left/border-top 装饰的配套浅底填充
+   =========================================== */
+
+/* 竖线+浅绿底（品牌绿线配套） */
+.line-fill-green {
+    border-left: 2px solid var(--brand-green);
+    background: var(--brand-green-ultra);
+    border-radius: 0 var(--corner-radius) var(--corner-radius) 0;
+    padding: clamp(0.5rem, 1cqw, 1rem);
+}
+
+/* 竖线+浅蓝底（辅助蓝线配套） */
+.line-fill-navy {
+    border-left: 2px solid var(--accent-navy);
+    background: var(--accent-navy-ultra);
+    border-radius: 0 var(--corner-radius) var(--corner-radius) 0;
+    padding: clamp(0.5rem, 1cqw, 1rem);
+}
+
+/* 顶线+浅绿底 */
+.topline-fill-green {
+    border-top: 2px solid var(--brand-green);
+    background: var(--brand-green-ultra);
+    border-radius: var(--corner-radius);
+    padding: clamp(0.5rem, 1cqw, 1rem);
+}
+
+/* 顶线+浅蓝底 */
+.topline-fill-navy {
+    border-top: 2px solid var(--accent-navy);
+    background: var(--accent-navy-ultra);
+    border-radius: var(--corner-radius);
+    padding: clamp(0.5rem, 1cqw, 1rem);
+}
+
+/* brand-dot — 横线装饰替代品（小方块标记） */
+.brand-dot {
+    display: inline-block;
+    width: clamp(6px, 0.6cqw, 10px);
+    height: clamp(6px, 0.6cqw, 10px);
+    background: var(--brand-green);
+    border-radius: 1px;
+    vertical-align: middle;
+    margin-right: clamp(4px, 0.4cqw, 8px);
 }

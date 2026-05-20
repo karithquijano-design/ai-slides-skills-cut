@@ -1,6 +1,6 @@
 # 版式骨架库（Layouts）
 
-12种白绿品牌专用版式骨架。每种都是完整可粘贴的 `<section>` 代码块，直接替换文案即可。
+22种白绿品牌专用版式骨架。每种都是完整可粘贴的 `<section>` 代码块，直接替换文案即可。
 
 ---
 
@@ -59,7 +59,7 @@
 
 每页末尾必须包含版式计数注释：
 ```html
-<!-- 当前版式: [版式名] / 竖线2列:N / KPI Hero:N / Pipeline:N / Table:N / 版式种类:N -->
+<!-- 当前版式: [版式名] / 竖线2列:N / KPI Hero:N / Pipeline:N / Table:N / Chart:N / Node:N / Split:N / 版式种类:N -->
 ```
 
 使用"从/传统/过去 [痛点] → 系统/平台/方案 [解决方案]"对比句式。
@@ -73,20 +73,24 @@
 3. **打破均匀感**：使用卡片版式时，卡片不应等高等宽等间距排列；应通过字号大小对比、留白不均匀、主次层级差异来打破AI模板感
 4. **非卡片版式优先**：优先使用绿线分割、左文右图、纯文字编号等无框版式，卡片仅用于真正需要视觉分隔的数据展示
 
-**无框版式列表**（应占60%+页数）：Hero Cover、Section Divider、Big Quote、Text-Heavy、Closing、Highlight Box、Metric Row
-**卡片版式列表**（应占≤40%页数）：KPI Hero、Image Grid、Pipeline/Process、Comparison、Table/Data、Feature Grid
+**无框版式列表**（应占60%+页数）：Hero Cover、Section Divider、Big Quote、Text-Heavy、Closing、Highlight Box、Metric Row、Chart Bar、Chart H-Bar、Chart Donut、Node Diagram、Comparison Dual
+**卡片版式列表**（应占≤40%页数）：KPI Hero、Image Grid、Pipeline/Process、Comparison、Table/Data、Feature Grid、Split Layout
 
 5. **结构去重配额**（硬约束，最常见的AI重复问题）：
    - 竖线2列模块结构（Text-Heavy/Two Column 的 border-left 版）整份PPT ≤ **3页**
    - 同结构检测：主体区域布局相同即计为同结构，不受版式名称限制
    - 任何一种结构在整个PPT中使用不得超过3页
-6. **新增3种版式强制配额**：
-   - ≥8页PPT：Highlight Box / Metric Row / Feature Grid 至少使用 **2种**
-   - ≥12页PPT：三种新版式 **全部使用**
+6. **新增7种版式强制配额**：
+   - ≥8页PPT：Highlight Box / Metric Row / Feature Grid / Chart Bar / Chart Donut / Node Diagram / Split Layout 至少使用 **3种**
+   - ≥12页PPT：7种新版式至少使用 **5种**，且 Highlight Box + Metric Row + Feature Grid 三种基础版式每种至少1页
 7. **版式替换策略**（竖线模块超额时）：
    - 竖线模块 → Feature Grid（同类内容用图标+文字卡片展示）
    - 竖线模块 → Highlight Box（要点强调用高亮框展示）
    - KPI Hero → Metric Row（数字展示改用无框色线版）
+   - 文字列表数据 → Chart Bar / Chart H-Bar（数据对比改用图表）
+   - 文字列表占比 → Chart Donut（占比构成改用环形图）
+   - Feature Grid层级关系 → Node Diagram（层级/连接关系改用节点图）
+   - 5模块强行塞入 → Split Layout（1+4/2+3/左大右4）
 
 ### G. ≤3模块竖向排版+侧面绿色块（写死，必须遵守）
 
@@ -103,6 +107,123 @@
 10. **竖线对齐+等长+行间颜色交替**：同行竖线必须 `align-items:stretch` 等高对齐，行内统一色，行间交替——奇数行 `var(--brand-green)`，偶数行 `var(--accent-navy)`（绿蓝对比更鲜明）
 11. **混合展示方式间距增大**：同一页≥2种展示方式时，不同样式区域间距用 `var(--section-gap)`，同样式内间距用 `var(--content-gap)`
 12. 封面/章节分隔/结尾页豁免
+
+### H. 线条布局浅色填充（P1级强制规则）
+
+使用 `border-left` 或 `border-top` 装饰的布局容器，其主容器必须添加对应颜色的浅色背景填充：
+
+| 线条类型 | 填充方案 | CSS类 |
+|---------|---------|------|
+| `border-left` 绿线 | 极浅绿底 | `class="line-fill-green"` |
+| `border-left` 蓝线 | 极浅蓝底 | `class="line-fill-navy"` |
+| `border-top` 绿线 | 极浅绿底 | `class="topline-fill-green"` |
+| `border-top` 蓝线 | 极浅蓝底 | `class="topline-fill-navy"` |
+
+**实施范围**：Metric Row指标列、Highlight Box、Text-Heavy双栏竖线模块、Pipeline流程卡、Summary Closing总结卡、Two Column竖线文字列
+
+**禁止实施**：Feature Grid卡片（已有 `--bg-secondary`）、`data-content-amount="dense"` 时的最小装饰、偶数位交替背景色已覆盖的模块
+
+### I. 横线装饰使用数量硬约束（P0级强制规则）
+
+- 整份deck中使用横线装饰的页面数 **≤2页**
+- 同一页面内的横线条数 **≤1行**
+- 横线只允许在**封面页**和**Summary Closing结尾总结页**出现
+- **除封面+结尾外，其余页面禁止使用任何 `.brand-rule` 横线或 `border-top` 装饰线**
+
+**横线替代方案**：
+
+| 原样式 | 替代 | 代码 |
+|-------|------|------|
+| `.brand-rule` 标题横线 | 品牌绿小方块标记 | `<span class="brand-dot"></span>标题文字` |
+| `.brand-rule` 标题横线 | 空分隔（删除横线，加大间距） | 删除元素 + `margin-bottom:var(--content-gap)` 补偿 |
+| Metric Row `border-top` | `border-left` + 浅底填充 | `class="line-fill-green"` 或 `class="line-fill-navy"` |
+| Summary总结卡 `border-top` | 无顶线，仅浅底填充 | `background:var(--brand-green-ultra);border-radius:var(--corner-radius);padding:clamp(0.8rem,1.5cqw,1.5rem)` |
+
+### J. 竖线装饰对齐规则（P1级强制规则）
+
+同一行/同一列内的所有竖线装饰必须严格对齐：
+- **水平对齐**：相同 `border-left-width`（统一2px或3px）+ 相同 `padding-left`
+- **垂直对齐**：容器使用 `align-items:stretch`（flex）或隐式等高（grid），使模块等高
+- **行间对齐**：跨行竖线容器使用 `grid` 统一列宽
+- 同一页面内同类竖线容器的 `border-left-width`、`padding-left`、`border-radius` 必须统一
+
+### K. 目录页（≥8页强制）
+
+页数≥8页时，封面后第2页**必须**为目录页，列出全部分节标题。
+
+目录页版式选择：
+- **Feature Grid 2x2/2x3**：每个章节占一格，标题+简短描述(≤15字)
+- **竖线双栏**：左右各列章节标题+描述
+- **禁止纯文字列表**目录页（缺乏视觉结构）
+
+目录页骨架（Feature Grid版）：
+```html
+<section class="slide" data-density="normal">
+  <div class="slide-header">
+    <p class="reveal" style="font-size:var(--small-size);color:var(--brand-green);letter-spacing:0.15em;">目录 · TABLE OF CONTENTS</p>
+    <h2 class="reveal" style="font-size:var(--content-title-size);color:var(--text-primary);">内容导航</h2>
+  </div>
+  <div class="slide-body" style="display:grid;grid-template-columns:repeat(2,1fr);gap:var(--content-gap);">
+    <div class="reveal" style="border-left:2px solid var(--brand-green);background:var(--brand-green-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.5rem,1cqw,1rem);">
+      <h3 style="font-size:var(--h3-size);color:var(--brand-green);">01 章节标题</h3>
+      <p style="font-size:var(--body-size);color:var(--text-secondary);margin-top:clamp(0.2rem,0.4cqw,0.4rem);">章节简短描述</p>
+    </div>
+    <div class="reveal" style="border-left:2px solid var(--accent-navy);background:var(--accent-navy-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.5rem,1cqw,1rem);">
+      <h3 style="font-size:var(--h3-size);color:var(--accent-navy);">02 章节标题</h3>
+      <p style="font-size:var(--body-size);color:var(--text-secondary);margin-top:clamp(0.2rem,0.4cqw,0.4rem);">章节简短描述</p>
+    </div>
+    <!-- 更多章节... -->
+  </div>
+  <!-- 当前版式: Table of Contents / 竖线2列:0 / 版式种类:N -->
+</section>
+```
+
+目录页骨架（竖线双栏版）：
+```html
+<section class="slide" data-density="normal">
+  <div class="slide-header">
+    <p class="reveal" style="font-size:var(--small-size);color:var(--brand-green);letter-spacing:0.15em;">目录 · TABLE OF CONTENTS</p>
+    <h2 class="reveal" style="font-size:var(--content-title-size);color:var(--text-primary);">内容导航</h2>
+  </div>
+  <div class="slide-body" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--section-gap);">
+    <div style="display:flex;flex-direction:column;gap:var(--content-gap);">
+      <div class="reveal" style="border-left:2px solid var(--brand-green);background:var(--brand-green-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.5rem,1cqw,1rem);">
+        <h3 style="font-size:var(--h3-size);color:var(--brand-green);">01 章节标题</h3>
+        <p style="font-size:var(--body-size);color:var(--text-secondary);">简短描述</p>
+      </div>
+      <div class="reveal" style="border-left:2px solid var(--accent-navy);background:var(--accent-navy-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.5rem,1cqw,1rem);">
+        <h3 style="font-size:var(--h3-size);color:var(--accent-navy);">03 章节标题</h3>
+        <p style="font-size:var(--body-size);color:var(--text-secondary);">简短描述</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:var(--content-gap);">
+      <div class="reveal" style="border-left:2px solid var(--accent-navy);background:var(--accent-navy-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.5rem,1cqw,1rem);">
+        <h3 style="font-size:var(--h3-size);color:var(--accent-navy);">02 章节标题</h3>
+        <p style="font-size:var(--body-size);color:var(--text-secondary);">简短描述</p>
+      </div>
+      <div class="reveal" style="border-left:2px solid var(--brand-green);background:var(--brand-green-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.5rem,1cqw,1rem);">
+        <h3 style="font-size:var(--h3-size);color:var(--brand-green);">04 章节标题</h3>
+        <p style="font-size:var(--body-size);color:var(--text-secondary);">简短描述</p>
+      </div>
+    </div>
+  </div>
+  <!-- 当前版式: Table of Contents / 竖线2列:0 / 版式种类:N -->
+</section>
+```
+
+### L. 禁止小短句独占页面（NON-NEGOTIABLE）
+
+任何内容页不得仅由1-2句短语组成。唯一允许短文字独占的页面：章节分隔页、大引用页、结尾页。其他所有页面必须满足字数门禁（≥100字）和模块最低行数要求（≤3模块≥6行，4-6模块≥5行，7+模块≥3行）。违规时合并到相邻页或扩展为完整内容页。
+
+### M. 多模块页面缩减规则（P1级强制规则）
+
+**≤3模块**：每模块≥6行≥100字，描述字号使用 `--small-size`（与注释同级）
+
+当单个页面内独立模块数量超过4个时：
+- 4-6个模块：每模块≥5行≥80字，可用 `--body-l1` 或 `--body-size`，无需升级
+- 7个以上：每模块≥3行≥40字，用 `--body-l2` 或 `--body-l1`，紧凑行距
+- 不计入模块：页面标题、钩子句、图例区、底部补充块
+- 优先使用grid多列布局减少单列堆叠
 
 ---
 
@@ -746,25 +867,25 @@
     <div class="reveal" style="display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(0.5rem,1cqw,1.5rem);padding:clamp(0.75rem,1.5cqw,1.5rem) 0;">
       <!-- 奇数位：绿色 -->
       <div style="display:flex;flex-direction:column;gap:0.2em;padding:clamp(0.6rem,1.2cqw,1.2rem);border-top:2px solid var(--brand-green);">
-        <span style="font-size:clamp(1.4rem,2.6cqw,3rem);font-weight:800;color:var(--brand-green);line-height:1;font-family:var(--font-num,Manrope,sans-serif);">1,234</span>
+        <span style="font-size:clamp(1.2rem,2.3cqw,2.7rem);font-weight:800;color:var(--brand-green);line-height:1;font-family:var(--font-num,Manrope,sans-serif);">1,234</span>
         <span style="font-size:var(--small-size);color:var(--text-secondary);">指标名称</span>
         <span style="font-size:var(--small-size);color:var(--text-tertiary);">同比+12%</span>
       </div>
       <!-- 偶数位：蓝色 -->
       <div style="display:flex;flex-direction:column;gap:0.2em;padding:clamp(0.6rem,1.2cqw,1.2rem);border-top:2px solid var(--accent-navy);">
-        <span style="font-size:clamp(1.4rem,2.6cqw,3rem);font-weight:800;color:var(--accent-navy);line-height:1;font-family:var(--font-num,Manrope,sans-serif);">5,678</span>
+        <span style="font-size:clamp(1.2rem,2.3cqw,2.7rem);font-weight:800;color:var(--accent-navy);line-height:1;font-family:var(--font-num,Manrope,sans-serif);">5,678</span>
         <span style="font-size:var(--small-size);color:var(--text-secondary);">指标名称</span>
         <span style="font-size:var(--small-size);color:var(--text-tertiary);">环比+8%</span>
       </div>
       <!-- 奇数位：绿色 -->
       <div style="display:flex;flex-direction:column;gap:0.2em;padding:clamp(0.6rem,1.2cqw,1.2rem);border-top:2px solid var(--brand-green);">
-        <span style="font-size:clamp(1.4rem,2.6cqw,3rem);font-weight:800;color:var(--brand-green);line-height:1;font-family:var(--font-num,Manrope,sans-serif);">90%</span>
+        <span style="font-size:clamp(1.2rem,2.3cqw,2.7rem);font-weight:800;color:var(--brand-green);line-height:1;font-family:var(--font-num,Manrope,sans-serif);">90%</span>
         <span style="font-size:var(--small-size);color:var(--text-secondary);">达标率</span>
         <span style="font-size:var(--small-size);color:var(--text-tertiary);">年度目标</span>
       </div>
       <!-- 偶数位：蓝色 -->
       <div style="display:flex;flex-direction:column;gap:0.2em;padding:clamp(0.6rem,1.2cqw,1.2rem);border-top:2px solid var(--accent-navy);">
-        <span style="font-size:clamp(1.4rem,2.6cqw,3rem);font-weight:800;color:var(--accent-navy);line-height:1;font-family:var(--font-num,Manrope,sans-serif);">¥2.5M</span>
+        <span style="font-size:clamp(1.2rem,2.3cqw,2.7rem);font-weight:800;color:var(--accent-navy);line-height:1;font-family:var(--font-num,Manrope,sans-serif);">¥2.5M</span>
         <span style="font-size:var(--small-size);color:var(--text-secondary);">营收</span>
         <span style="font-size:var(--small-size);color:var(--text-tertiary);">季度累计</span>
       </div>
@@ -952,22 +1073,22 @@
     <!-- 上区（约1/3）：Metric Row 4个指标 -->
     <div class="reveal" style="display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(0.5rem,1cqw,1.5rem);">
       <div style="padding:clamp(0.6rem,1.2cqw,1.2rem);border-top:2px solid var(--brand-green);">
-        <span style="font-size:clamp(1.4rem,2.6cqw,3rem);font-weight:800;color:var(--brand-green);line-height:1;font-family:'Manrope',sans-serif;">指标1</span>
+        <span style="font-size:clamp(1.2rem,2.3cqw,2.7rem);font-weight:800;color:var(--brand-green);line-height:1;font-family:'Manrope',sans-serif;">指标1</span>
         <p style="font-size:var(--body-l1);color:var(--text-secondary);margin-top:0.2em;">指标说明</p>
         <p style="font-size:var(--small-size);color:var(--text-tertiary);">副说明</p>
       </div>
       <div style="padding:clamp(0.6rem,1.2cqw,1.2rem);border-top:2px solid var(--accent-navy);">
-        <span style="font-size:clamp(1.4rem,2.6cqw,3rem);font-weight:800;color:var(--accent-navy);line-height:1;font-family:'Manrope',sans-serif;">指标2</span>
+        <span style="font-size:clamp(1.2rem,2.3cqw,2.7rem);font-weight:800;color:var(--accent-navy);line-height:1;font-family:'Manrope',sans-serif;">指标2</span>
         <p style="font-size:var(--body-l1);color:var(--text-secondary);margin-top:0.2em;">指标说明</p>
         <p style="font-size:var(--small-size);color:var(--text-tertiary);">副说明</p>
       </div>
       <div style="padding:clamp(0.6rem,1.2cqw,1.2rem);border-top:2px solid var(--brand-green);">
-        <span style="font-size:clamp(1.4rem,2.6cqw,3rem);font-weight:800;color:var(--brand-green);line-height:1;font-family:'Manrope',sans-serif;">指标3</span>
+        <span style="font-size:clamp(1.2rem,2.3cqw,2.7rem);font-weight:800;color:var(--brand-green);line-height:1;font-family:'Manrope',sans-serif;">指标3</span>
         <p style="font-size:var(--body-l1);color:var(--text-secondary);margin-top:0.2em;">指标说明</p>
         <p style="font-size:var(--small-size);color:var(--text-tertiary);">副说明</p>
       </div>
       <div style="padding:clamp(0.6rem,1.2cqw,1.2rem);border-top:2px solid var(--accent-navy);">
-        <span style="font-size:clamp(1.4rem,2.6cqw,3rem);font-weight:800;color:var(--accent-navy);line-height:1;font-family:'Manrope',sans-serif;">指标4</span>
+        <span style="font-size:clamp(1.2rem,2.3cqw,2.7rem);font-weight:800;color:var(--accent-navy);line-height:1;font-family:'Manrope',sans-serif;">指标4</span>
         <p style="font-size:var(--body-l1);color:var(--text-secondary);margin-top:0.2em;">指标说明</p>
         <p style="font-size:var(--small-size);color:var(--text-tertiary);">副说明</p>
       </div>
@@ -1066,6 +1187,10 @@
 | 8:4 | `grid-template-columns:8fr 4fr` | 大段文字+小图 |
 | 3等分 | `grid-template-columns:repeat(3,1fr)` | 3项并列 |
 | 4等分 | `grid-template-columns:repeat(4,1fr)` | 4项并列 |
+| 5等分 | `grid-template-columns:repeat(5,1fr)` | 5项并列(compact) |
+| **5fr:4fr** | **`grid-template-columns:5fr 4fr`** | **Split 1+3(左大右小)** |
+| **6fr:5fr** | **`grid-template-columns:6fr 5fr`** | **Split 左大右4** |
+| **3fr:8fr** | **`grid-template-columns:3fr 8fr`** | **≤3模块侧边块** |
 
 所有网格预留 `gap: clamp(0.5rem, 1.5cqw, 1rem)`，可单独覆写。
 
@@ -1106,3 +1231,395 @@
 | 14 | Closing | 收尾 |
 
 先画版式规划表，再动手写代码。跳过规划直接粘骨架 = 全是同一版式。
+
+---
+
+## Layout 17：Chart Bar（纯CSS柱状图）
+
+纯CSS/SVG实现的垂直柱状图，用于数据对比展示。柱体绿蓝交替，无需JS依赖。
+
+**适用模块数量**：3-6组数据对比
+
+```html
+<!-- Layout 17：Chart Bar（3-6组柱状图） -->
+<section class="slide" data-density="normal">
+  <div class="slide-header">
+    <p class="reveal" style="font-size:var(--small-size);color:var(--brand-green);">数据对比 · Comparison</p>
+    <h2 class="reveal">数据对比标题</h2>
+    <div class="brand-rule reveal" aria-hidden="true"></div>
+  </div>
+  <div class="slide-body" style="display:flex;flex-direction:column;gap:var(--content-gap);flex:1;">
+    <p class="reveal hook-sentence" style="font-size:var(--body-l1);color:var(--text-secondary);line-height:var(--line-height-body);">从[痛点]到[解决方案]，具体内容...</p>
+    <div class="reveal" style="display:flex;align-items:flex-end;gap:clamp(1rem,2cqw,2rem);flex:1;padding:clamp(0.5rem,1cqw,1rem) 0;min-height:clamp(150px,28cqh,260px);">
+      <!-- 柱1：绿色 -->
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:clamp(0.3rem,0.6cqw,0.6rem);">
+        <span style="font-size:var(--body-l2);font-weight:700;color:var(--brand-green);">85%</span>
+        <div style="width:100%;max-width:clamp(40px,6cqw,80px);height:70%;background:var(--brand-green);border-radius:var(--corner-radius) var(--corner-radius) 0 0;
+          style="transition:height 0.3s ease;"></div>
+        <span style="font-size:var(--small-size);color:var(--text-secondary);">Q1</span>
+      </div>
+      <!-- 柱2：蓝色 -->
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:clamp(0.3rem,0.6cqw,0.6rem);">
+        <span style="font-size:var(--body-l2);font-weight:700;color:var(--accent-navy);">67%</span>
+        <div style="width:100%;max-width:clamp(40px,6cqw,80px);height:55%;background:var(--accent-navy);border-radius:var(--corner-radius) var(--corner-radius) 0 0;"></div>
+        <span style="font-size:var(--small-size);color:var(--text-secondary);">Q2</span>
+      </div>
+      <!-- 柱3：绿色 -->
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:clamp(0.3rem,0.6cqw,0.6rem);">
+        <span style="font-size:var(--body-l2);font-weight:700;color:var(--brand-green);">92%</span>
+        <div style="width:100%;max-width:clamp(40px,6cqw,80px);height:80%;background:var(--brand-green);border-radius:var(--corner-radius) var(--corner-radius) 0 0;"></div>
+        <span style="font-size:var(--small-size);color:var(--text-secondary);">Q3</span>
+      </div>
+      <!-- 柱4：蓝色 -->
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:clamp(0.3rem,0.6cqw,0.6rem);">
+        <span style="font-size:var(--body-l2);font-weight:700;color:var(--accent-navy);">78%</span>
+        <div style="width:100%;max-width:clamp(40px,6cqw,80px);height:65%;background:var(--accent-navy);border-radius:var(--corner-radius) var(--corner-radius) 0 0;"></div>
+        <span style="font-size:var(--small-size);color:var(--text-secondary);">Q4</span>
+      </div>
+    </div>
+    <!-- 底部趋势色块（装饰方向一致性：仅用横线，禁止border-left竖线） -->
+    <div class="reveal" style="display:flex;gap:var(--section-gap);">
+      <div style="flex:1;border-top:2px solid var(--brand-green);background:var(--brand-green-ultra);border-radius:var(--corner-radius);padding:clamp(0.6rem,1.2cqw,1.2rem);">
+        <p style="font-size:var(--body-l1);font-weight:600;color:var(--brand-green-dark);margin-bottom:clamp(0.1rem,0.2cqw,0.2rem);">趋势标题</p>
+        <p style="font-size:var(--small-size);color:var(--text-secondary);line-height:1.5;">趋势说明文字≥20字</p>
+      </div>
+      <div style="flex:1;border-top:2px solid var(--accent-navy);background:var(--accent-navy-ultra);border-radius:var(--corner-radius);padding:clamp(0.6rem,1.2cqw,1.2rem);">
+        <p style="font-size:var(--body-l1);font-weight:600;color:var(--accent-navy-dark);margin-bottom:clamp(0.1rem,0.2cqw,0.2rem);">对比标题</p>
+        <p style="font-size:var(--small-size);color:var(--text-secondary);line-height:1.5;">对比说明文字≥20字</p>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+**规则**：
+- 柱体绿蓝交替（奇绿偶蓝），高度用百分比（`height:X%`）表示数据比例
+- 柱顶标注数值（`font-weight:700`），底部标签用 `var(--small-size)`
+- 底部必须加趋势色块填充（装饰方向一致性：仅 `border-top` 横线，禁止 `border-left` 竖线）
+- 3组数据用 `repeat(3,1fr)`，5-6组用 `repeat(5,1fr)` 或 `repeat(6,1fr)` 并缩小柱宽为 `max-width:clamp(30px,4cqw,60px)`
+
+---
+
+## Layout 18：Chart Horizontal Bar（水平条形图）
+
+水平条形图，用于排名/进度/占比对比。适合4-6项数据。
+
+```html
+<!-- Layout 18：Chart Horizontal Bar（4-6组水平条形） -->
+<section class="slide" data-density="normal">
+  <div class="slide-header">
+    <p class="reveal" style="font-size:var(--small-size);color:var(--brand-green);">排名 · Ranking</p>
+    <h2 class="reveal">排名/进度标题</h2>
+    <div class="brand-rule reveal" aria-hidden="true"></div>
+  </div>
+  <div class="slide-body" style="display:flex;flex-direction:column;gap:var(--content-gap);flex:1;">
+    <p class="reveal hook-sentence" style="font-size:var(--body-l1);color:var(--text-secondary);line-height:var(--line-height-body);">从[痛点]到[解决方案]，具体内容...</p>
+    <div class="reveal" style="display:flex;flex-direction:column;gap:clamp(0.6rem,1.2cqw,1.2rem);flex:1;justify-content:space-evenly;">
+      <!-- 条1：绿色 -->
+      <div style="display:flex;align-items:center;gap:clamp(0.5rem,1cqw,1rem);">
+        <div style="width:clamp(60px,10cqw,120px);text-align:right;font-size:var(--body-l2);color:var(--text-primary);font-weight:500;">类别一</div>
+        <div style="flex:1;background:var(--bg-secondary);border-radius:0 var(--corner-radius) var(--corner-radius) 0;height:clamp(20px,3cqh,36px);overflow:hidden;">
+          <div style="width:85%;height:100%;background:var(--brand-green);border-radius:0 var(--corner-radius) var(--corner-radius) 0;"></div>
+        </div>
+        <span style="font-size:var(--body-l2);font-weight:600;color:var(--brand-green);min-width:clamp(36px,4cqw,52px);text-align:right;">85%</span>
+      </div>
+      <!-- 条2：蓝色 -->
+      <div style="display:flex;align-items:center;gap:clamp(0.5rem,1cqw,1rem);">
+        <div style="width:clamp(60px,10cqw,120px);text-align:right;font-size:var(--body-l2);color:var(--text-primary);font-weight:500;">类别二</div>
+        <div style="flex:1;background:var(--bg-secondary);border-radius:0 var(--corner-radius) var(--corner-radius) 0;height:clamp(20px,3cqh,36px);overflow:hidden;">
+          <div style="width:67%;height:100%;background:var(--accent-navy);border-radius:0 var(--corner-radius) var(--corner-radius) 0;"></div>
+        </div>
+        <span style="font-size:var(--body-l2);font-weight:600;color:var(--accent-navy);min-width:clamp(36px,4cqw,52px);text-align:right;">67%</span>
+      </div>
+      <!-- 条3：绿色 -->
+      <div style="display:flex;align-items:center;gap:clamp(0.5rem,1cqw,1rem);">
+        <div style="width:clamp(60px,10cqw,120px);text-align:right;font-size:var(--body-l2);color:var(--text-primary);font-weight:500;">类别三</div>
+        <div style="flex:1;background:var(--bg-secondary);border-radius:0 var(--corner-radius) var(--corner-radius) 0;height:clamp(20px,3cqh,36px);overflow:hidden;">
+          <div style="width:45%;height:100%;background:var(--brand-green);border-radius:0 var(--corner-radius) var(--corner-radius) 0;"></div>
+        </div>
+        <span style="font-size:var(--body-l2);font-weight:600;color:var(--brand-green);min-width:clamp(36px,4cqw,52px);text-align:right;">45%</span>
+      </div>
+      <!-- 条4：蓝色 -->
+      <div style="display:flex;align-items:center;gap:clamp(0.5rem,1cqw,1rem);">
+        <div style="width:clamp(60px,10cqw,120px);text-align:right;font-size:var(--body-l2);color:var(--text-primary);font-weight:500;">类别四</div>
+        <div style="flex:1;background:var(--bg-secondary);border-radius:0 var(--corner-radius) var(--corner-radius) 0;height:clamp(20px,3cqh,36px);overflow:hidden;">
+          <div style="width:23%;height:100%;background:var(--accent-navy);border-radius:0 var(--corner-radius) var(--corner-radius) 0;"></div>
+        </div>
+        <span style="font-size:var(--body-l2);font-weight:600;color:var(--accent-navy);min-width:clamp(36px,4cqw,52px);text-align:right;">23%</span>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+**规则**：
+- 条形绿蓝交替（奇绿偶蓝），宽度用百分比表示数据
+- 左侧标签区固定宽度 `clamp(60px,10cqw,120px)`，右侧百分比数值右对齐
+- 条形背景用 `var(--bg-secondary)` 底色，前景条用品牌色
+- 5-6项时条形高度缩小为 `clamp(16px,2.5cqh,30px)`，`data-density="compact"`
+
+---
+
+## Layout 19：Chart Donut（环形图/饼图）
+
+纯CSS `conic-gradient` 实现的环形图，用于占比/构成展示。3-6段均可。
+
+```html
+<!-- Layout 19：Chart Donut（3-6段环形图+图例） -->
+<section class="slide" data-density="normal">
+  <div class="slide-header">
+    <p class="reveal" style="font-size:var(--small-size);color:var(--brand-green);">构成 · Composition</p>
+    <h2 class="reveal">数据构成标题</h2>
+    <div class="brand-rule reveal" aria-hidden="true"></div>
+  </div>
+  <div class="slide-body" style="display:flex;gap:var(--section-gap);align-items:center;flex:1;margin-top:clamp(1rem,2cqw,2rem);">
+    <p class="reveal hook-sentence" style="font-size:var(--body-l1);color:var(--text-secondary);line-height:var(--line-height-body);display:none;">从[痛点]到[解决方案]，具体内容...</p>
+    <!-- 左侧：环形图 -->
+    <div class="reveal" style="flex:0 0 clamp(140px,25cqw,240px);position:relative;display:flex;align-items:center;justify-content:center;">
+      <!-- conic-gradient 5段：品牌绿/蓝/深绿/深蓝/灰 循环色板 -->
+      <div style="width:clamp(140px,25cqw,240px);height:clamp(140px,25cqw,240px);border-radius:50%;
+        background:conic-gradient(
+          var(--brand-green) 0% 35%,
+          var(--accent-navy) 35% 60%,
+          var(--brand-green-dark) 60% 75%,
+          var(--accent-navy-dark) 75% 87%,
+          var(--text-secondary) 87% 100%
+        );"></div>
+      <!-- 中心圆（环形孔） -->
+      <div style="position:absolute;top:20%;left:20%;width:60%;height:60%;border-radius:50%;background:var(--bg-primary);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+        <span style="font-size:clamp(1.1rem,1.75cqw,1.8rem);font-weight:800;color:var(--brand-green);font-family:'Manrope',sans-serif;">100%</span>
+        <span style="font-size:var(--small-size);color:var(--text-secondary);">总计</span>
+      </div>
+    </div>
+    <!-- 右侧：图例 -->
+    <div class="reveal" style="flex:1;display:flex;flex-direction:column;gap:clamp(0.5rem,1cqw,1rem);">
+      <div style="display:flex;align-items:center;gap:clamp(0.4rem,0.8cqw,0.8rem);">
+        <div style="width:16px;height:16px;border-radius:3px;background:var(--brand-green);flex-shrink:0;"></div>
+        <span style="font-size:var(--body-l2);color:var(--text-primary);flex:1;">类别一</span>
+        <span style="font-size:var(--body-l2);font-weight:600;color:var(--brand-green);">35%</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:clamp(0.4rem,0.8cqw,0.8rem);">
+        <div style="width:16px;height:16px;border-radius:3px;background:var(--accent-navy);flex-shrink:0;"></div>
+        <span style="font-size:var(--body-l2);color:var(--text-primary);flex:1;">类别二</span>
+        <span style="font-size:var(--body-l2);font-weight:600;color:var(--accent-navy);">25%</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:clamp(0.4rem,0.8cqw,0.8rem);">
+        <div style="width:16px;height:16px;border-radius:3px;background:var(--brand-green-dark);flex-shrink:0;"></div>
+        <span style="font-size:var(--body-l2);color:var(--text-primary);flex:1;">类别三</span>
+        <span style="font-size:var(--body-l2);font-weight:600;color:var(--brand-green-dark);">15%</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:clamp(0.4rem,0.8cqw,0.8rem);">
+        <div style="width:16px;height:16px;border-radius:3px;background:var(--accent-navy-dark);flex-shrink:0;"></div>
+        <span style="font-size:var(--body-l2);color:var(--text-primary);flex:1;">类别四</span>
+        <span style="font-size:var(--body-l2);font-weight:600;color:var(--accent-navy-dark);">12%</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:clamp(0.4rem,0.8cqw,0.8rem);">
+        <div style="width:16px;height:16px;border-radius:3px;background:var(--text-secondary);flex-shrink:0;"></div>
+        <span style="font-size:var(--body-l2);color:var(--text-primary);flex:1;">其他</span>
+        <span style="font-size:var(--body-l2);font-weight:600;color:var(--text-secondary);">13%</span>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+**规则**：
+- 色板循环：`--brand-green` → `--accent-navy` → `--brand-green-dark` → `--accent-navy-dark` → `--text-secondary`
+- 3段时只用前3色，4段用前4色，5-6段用全部+可复用浅色版
+- 环形孔中心显示总计数字
+- 图例每行：色块(16px方) + 标签 + 百分比（`font-weight:600`）
+- 严禁渐变色，所有扇区为纯色
+
+---
+
+## Layout 20：Node Diagram（节点关系图）
+
+圆形节点+连线的关系展示，用于组织架构、系统关系、分类关系。
+
+**3节点变体（1中心+2下级）**：
+```html
+<!-- Layout 20：Node Diagram（3节点关系） -->
+<section class="slide" data-density="normal">
+  <div class="slide-header">
+    <p class="reveal" style="font-size:var(--small-size);color:var(--brand-green);">关系 · Relationship</p>
+    <h2 class="reveal">关系图标题</h2>
+    <div class="brand-rule reveal" aria-hidden="true"></div>
+  </div>
+  <div class="slide-body" style="display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:var(--content-gap);">
+    <p class="reveal hook-sentence" style="font-size:var(--body-l1);color:var(--text-secondary);line-height:var(--line-height-body);">从[痛点]到[解决方案]，具体内容...</p>
+    <!-- 中心节点 -->
+    <div class="reveal" style="display:flex;flex-direction:column;align-items:center;gap:clamp(0.5rem,1cqw,1rem);">
+      <div style="width:clamp(80px,12cqw,160px);height:clamp(80px,12cqw,160px);border-radius:50%;background:var(--brand-green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:var(--h3-size);font-weight:700;text-align:center;padding:clamp(0.3rem,0.5cqw,0.5rem);">核心概念</div>
+      <!-- 连线区（SVG） -->
+      <svg width="200" height="40" style="overflow:visible;">
+        <line x1="50" y1="0" x2="0" y2="40" stroke="var(--divider)" stroke-width="1"/>
+        <line x1="150" y1="0" x2="200" y2="40" stroke="var(--divider)" stroke-width="1"/>
+      </svg>
+      <!-- 下级节点 -->
+      <div style="display:flex;gap:clamp(2rem,6cqw,6rem);">
+        <div style="width:clamp(60px,8cqw,100px);height:clamp(60px,8cqw,100px);border-radius:50%;background:var(--accent-navy-soft);border:2px solid var(--accent-navy);color:var(--accent-navy-dark);display:flex;align-items:center;justify-content:center;font-size:var(--body-l1);font-weight:600;text-align:center;padding:0.2em;">模块A</div>
+        <div style="width:clamp(60px,8cqw,100px);height:clamp(60px,8cqw,100px);border-radius:50%;background:var(--brand-green-soft);border:2px solid var(--brand-green);color:var(--brand-green-dark);display:flex;align-items:center;justify-content:center;font-size:var(--body-l1);font-weight:600;text-align:center;padding:0.2em;">模块B</div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+**4节点变体（1中心+3下级）**：中心节点下方3个下级节点横排，`gap:clamp(1.5rem,4cqw,4rem)`，连接线从中心扇形展开。
+
+**6节点变体（无中心）**：2×3或3×2网格排列，每节点为圆形，用CSS `border` + `gap` 暗示关系（无连线），绿蓝交替。
+
+**规则**：
+- 中心圆用 `brand-green` 实底白字，下级圆用 `soft` 底+`border`+`dark` 字
+- 下级圆绿蓝交替
+- 连线用 SVG `<line>` 或 `<path>`，颜色 `var(--divider)`，宽度1px
+- 节点内文字简短（≤4字），详细说明放图例区或改用 Feature Grid
+
+---
+
+## Layout 21：Split Layout（分割布局）
+
+上下或左右分割布局，用于5个模块的多种排布，以及4模块的1+3变体。填补5模块排布空白。
+
+**1+4变体（上1大+下4小）**：
+```html
+<!-- Layout 21：Split Layout 1+4（5模块） -->
+<section class="slide" data-density="normal">
+  <div class="slide-header">
+    <p class="reveal" style="font-size:var(--small-size);color:var(--brand-green);">要点 · Key Points</p>
+    <h2 class="reveal">页面标题</h2>
+    <div class="brand-rule reveal" aria-hidden="true"></div>
+  </div>
+  <div class="slide-body" style="display:flex;flex-direction:column;gap:var(--section-gap);flex:1;margin-top:clamp(0.5rem,1cqw,1rem);">
+    <p class="reveal hook-sentence" style="font-size:var(--body-l1);color:var(--text-secondary);line-height:var(--line-height-body);">从[痛点]到[解决方案]，具体内容...</p>
+    <!-- 上区：1个大模块（跨满宽） -->
+    <div class="reveal" style="border-left:3px solid var(--brand-green);background:var(--brand-green-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.8rem,1.5cqw,1.5rem);">
+      <h3 style="font-size:var(--h3-size);color:var(--brand-green);margin-bottom:clamp(0.2rem,0.4cqw,0.4rem);">核心要点标题</h3>
+      <p style="font-size:var(--body-size);color:var(--text-primary);line-height:var(--line-height-body);">核心要点的详细描述，说明为什么这是最重要的模块，至少2行≥30字。</p>
+    </div>
+    <!-- 分割线 -->
+    <div style="width:100%;height:1px;background:var(--divider);"></div>
+    <!-- 下区：4个小编号卡 -->
+    <div class="reveal" style="display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(0.5rem,1cqw,1.2rem);">
+      <div style="display:flex;gap:clamp(0.3rem,0.5cqw,0.5rem);align-items:flex-start;">
+        <div style="flex-shrink:0;width:clamp(28px,2.8cqw,40px);height:clamp(28px,2.8cqw,40px);border-radius:8px;background:var(--brand-green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:var(--body-l2);font-weight:700;">01</div>
+        <div><p style="font-size:var(--body-l1);font-weight:600;color:var(--text-primary);">标题</p><p style="font-size:var(--body-l2);color:var(--text-secondary);">简短说明</p></div>
+      </div>
+      <div style="display:flex;gap:clamp(0.3rem,0.5cqw,0.5rem);align-items:flex-start;">
+        <div style="flex-shrink:0;width:clamp(28px,2.8cqw,40px);height:clamp(28px,2.8cqw,40px);border-radius:8px;background:var(--accent-navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:var(--body-l2);font-weight:700;">02</div>
+        <div><p style="font-size:var(--body-l1);font-weight:600;color:var(--text-primary);">标题</p><p style="font-size:var(--body-l2);color:var(--text-secondary);">简短说明</p></div>
+      </div>
+      <div style="display:flex;gap:clamp(0.3rem,0.5cqw,0.5rem);align-items:flex-start;">
+        <div style="flex-shrink:0;width:clamp(28px,2.8cqw,40px);height:clamp(28px,2.8cqw,40px);border-radius:8px;background:var(--brand-green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:var(--body-l2);font-weight:700;">03</div>
+        <div><p style="font-size:var(--body-l1);font-weight:600;color:var(--text-primary);">标题</p><p style="font-size:var(--body-l2);color:var(--text-secondary);">简短说明</p></div>
+      </div>
+      <div style="display:flex;gap:clamp(0.3rem,0.5cqw,0.5rem);align-items:flex-start;">
+        <div style="flex-shrink:0;width:clamp(28px,2.8cqw,40px);height:clamp(28px,2.8cqw,40px);border-radius:8px;background:var(--accent-navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:var(--body-l2);font-weight:700;">04</div>
+        <div><p style="font-size:var(--body-l1);font-weight:600;color:var(--text-primary);">标题</p><p style="font-size:var(--body-l2);color:var(--text-secondary);">简短说明</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+**2+3变体（上2大+下3小，5模块）**：
+- 上区2个Highlight Box（绿蓝），`grid-template-columns:1fr 1fr`
+- 分割线
+- 下区3个小编号卡，`grid-template-columns:repeat(3,1fr)`，编号圆绿蓝绿交替
+
+**1+3变体（4模块）**：
+- 左侧1个大模块（`5fr`）含 h3 + 多行描述 + 可选指标
+- 右侧3个小模块（`4fr`）竖排，每模块1行标题+1行描述
+- `grid-template-columns:5fr 4fr`
+
+**左大右4变体（5模块）**：
+- 左侧1大模块（`6fr`）竖跨全高
+- 右侧4小卡（`5fr`）2×2网格
+- `grid-template-columns:6fr 5fr`
+
+**规则**：
+- 上下区用 `1px solid var(--divider)` 分割线明确区分
+- 两区间距 `var(--section-gap)`，同区内用 `var(--content-gap)`
+- 编号圆绿蓝交替（奇绿偶蓝），紧凑尺寸 `clamp(28px,2.8cqw,40px)`
+- 下区卡片无背景无边框（纯编号+文字），避免与上区Highlight Box重复
+
+---
+
+## Layout 22：Comparison Dual（PART标签版双栏对比）
+
+带PART标签的双栏对比，视觉区分比Comparison更明确，适合方案对比、新旧对比。
+
+```html
+<!-- Layout 22：Comparison Dual（PART标签双栏对比） -->
+<section class="slide" data-density="normal">
+  <div class="slide-header">
+    <p class="reveal" style="font-size:var(--small-size);color:var(--brand-green);">对比 · Comparison</p>
+    <h2 class="reveal">方案对比标题</h2>
+    <div class="brand-rule reveal" aria-hidden="true"></div>
+  </div>
+  <div class="slide-body" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--section-gap);flex:1;margin-top:clamp(1rem,2cqw,2rem);">
+    <p class="reveal hook-sentence" style="font-size:var(--body-l1);color:var(--text-secondary);line-height:var(--line-height-body);grid-column:1/-1;">从[痛点]到[解决方案]，具体内容...</p>
+    <!-- 左栏：PART 01 -->
+    <div class="reveal" style="border-top:2px solid var(--brand-green);padding-top:clamp(0.6rem,1.2cqw,1.2rem);">
+      <p style="font-size:var(--small-size);color:var(--brand-green);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:clamp(0.2rem,0.4cqw,0.4rem);">PART 01</p>
+      <h3 style="font-size:var(--h3-size);color:var(--text-primary);font-weight:700;margin-bottom:clamp(0.4rem,0.8cqw,0.8rem);">方案A标题</h3>
+      <ul style="font-size:var(--body-l1);color:var(--text-secondary);line-height:var(--line-height-body);padding-left:1em;display:flex;flex-direction:column;gap:clamp(0.3rem,0.5cqw,0.5rem);">
+        <li>要点一：关键特征说明</li>
+        <li>要点二：核心优势描述</li>
+        <li>要点三：适用场景列举</li>
+      </ul>
+    </div>
+    <!-- 右栏：PART 02 -->
+    <div class="reveal" style="border-top:2px solid var(--accent-navy);padding-top:clamp(0.6rem,1.2cqw,1.2rem);">
+      <p style="font-size:var(--small-size);color:var(--accent-navy);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:clamp(0.2rem,0.4cqw,0.4rem);">PART 02</p>
+      <h3 style="font-size:var(--h3-size);color:var(--text-primary);font-weight:700;margin-bottom:clamp(0.4rem,0.8cqw,0.8rem);">方案B标题</h3>
+      <ul style="font-size:var(--body-l1);color:var(--text-secondary);line-height:var(--line-height-body);padding-left:1em;display:flex;flex-direction:column;gap:clamp(0.3rem,0.5cqw,0.5rem);">
+        <li>要点一：关键特征说明</li>
+        <li>要点二：核心优势描述</li>
+        <li>要点三：适用场景列举</li>
+      </ul>
+    </div>
+  </div>
+</section>
+```
+
+**规则**：
+- 左栏 `PART 01` 用绿色（`--brand-green`），右栏 `PART 02` 用蓝色（`--accent-navy`）
+- PART标签样式：`font-size:var(--small-size); letter-spacing:0.1em; text-transform:uppercase`
+- 两栏顶部各用2px色线区分（绿/蓝），替代传统竖线分隔
+- 每栏包含：PART标签 + h3标题 + ul要点列表（≥3条）
+- 两栏内容量差异不得超过20%，否则需补内容或调结构
+
+---
+
+## I. 模块数量→版式选择决策树
+
+生成时根据模块数量和信息类型，从此决策树选择版式变体：
+
+| 模块数 | 信息类型 | 首选版式 | 备选版式 | 备注 |
+|-------|---------|---------|---------|------|
+| 2 | 要点对比 | L22 Comparison Dual | L13 Highlight Box 2框 | PART标签版区分度更高 |
+| 2 | 要点强调 | L13 Highlight Box 2框横排 | L13 左绿侧边+2竖排 | ≤3模块侧边块优先 |
+| 2 | 数字指标 | L14 Metric Row 2列 | L3 KPI Hero 2卡 | Metric Row更轻量 |
+| 2 | 图文混排 | L4 Two Column 左文右图 | — | 7:5分栏 |
+| 3 | 功能/特性 | L15 Feature Grid 3横排 | L13 Highlight Box 3竖排 | 横排更适合带图标的特性 |
+| 3 | 关系展示 | L20 Node Diagram 3节点 | — | 中心+2下级圆 |
+| 3 | 要点强调 | L13 Highlight Box 3竖排 | L13 左绿侧边+3竖排 | ≤3模块侧边块优先 |
+| 3 | 层级差异 | L21 Split 品字型(1上2下) | — | 上1大+下2小 |
+| 3 | 数字指标 | L14 Metric Row 3列 | — | 绿蓝绿交替顶线 |
+| 4 | 编号/功能 | L15 Feature Grid 2×2编号 | L15 Feature Grid 2×2图标 | 编号圆01-04 vs 图标圆 |
+| 4 | 数字指标 | L14 Metric Row 4列 | L3 KPI Hero 4卡 | 无框色线 vs 卡片框 |
+| 4 | 混合内容 | L16 Metric+Highlight Mix | L21 Split 2+2上下 | 上数字下说明 |
+| 4 | 主次分明 | L21 Split 1+3(左大右小) | — | 5fr:4fr分栏 |
+| 4 | 数据对比 | L17 Chart Bar 4组 | L18 Chart H-Bar 4组 | 垂直柱 vs 水平条 |
+| 4 | 排名/进度 | L18 Chart H-Bar 4组 | — | 水平条形更适合排名 |
+| **5** | **有1个核心** | **L21 Split 1+4** | — | **上1大Highlight+下4小编号** |
+| **5** | **两层结构** | **L21 Split 2+3** | — | **上2大+下3小编号** |
+| **5** | **编号列表** | **L15 Feature Grid 5横排(compact)** | **L21 Split 1+4** | **5横排需compact密度** |
+| **5** | **占比/构成** | **L19 Chart Donut 5段** | — | **环形图+图例** |
+| **5** | **主次+网格** | **L21 Split 左大右4** | — | **左1大+右2×2小卡** |
+| 6 | 功能/特性 | L15 Feature Grid 2×3 | — | compact密度 |
+| 6 | 数字指标 | L14 Metric Row 2×3 | L3 KPI Hero 2×3 | 双行指标 |
+| 6 | 占比/构成 | L19 Chart Donut 6段 | — | 6色循环色板 |
+| 7+ | 密集功能 | L15 Feature Grid 2×4(dense) | Text-Heavy 双栏 | dense密度 |
+| 任意 | 架构/关系 | L20 Node Diagram | — | 按节点数选变体 |

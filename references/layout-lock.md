@@ -42,13 +42,13 @@
 | 标题+多步骤卡片 | Pipeline/Process | **≤2页** | Timeline / Feature Grid |
 | 标题+数据表格 | Table/Data | **≤2页** | Metric Row + Highlight Box |
 
-**新增3种版式强制配额**：
+**新增7种版式强制配额**：
 
-| PPT页数 | Highlight Box | Metric Row | Feature Grid | 合计最低 |
-|--------|-------------|-----------|-------------|----------|
-| 5-7页 | 可选 | 可选 | 可选 | ≥1种 |
-| 8-11页 | 至少1页 | 至少1页 | 可选 | ≥2种 |
-| 12页+ | 至少1页 | 至少1页 | 至少1页 | 全部3种 |
+| PPT页数 | Highlight Box | Metric Row | Feature Grid | Chart/Node/Split | 合计最低 |
+|--------|-------------|-----------|-------------|-----------------|----------|
+| 5-7页 | 可选 | 可选 | 可选 | 可选 | ≥1种 |
+| 8-11页 | 至少1页 | 至少1页 | 可选 | 至少1种 | ≥3种 |
+| 12页+ | 至少1页 | 至少1页 | 至少1页 | 至少2种 | ≥5种 |
 
 ### 规则2：版式最低多样性
 
@@ -59,7 +59,7 @@
 | 13-20页 | ≥8种 | 长篇 |
 | 20页+ | ≥10种 | 超长篇 |
 
-版式种类指 layouts.md 中定义的15种版式（Hero Cover、Section Divider、KPI Hero、Highlight Box、Metric Row、Feature Grid等）。
+| 版式种类指 layouts.md 中定义的22种版式（Hero Cover、Section Divider、KPI Hero、Highlight Box、Metric Row、Feature Grid、Chart Bar、Chart H-Bar、Chart Donut、Node Diagram、Split Layout、Comparison Dual、Table of Contents等）。
 
 ### 规则3：呼吸页间隔
 
@@ -72,6 +72,30 @@
 - Closing（结尾页）
 
 呼吸页的作用是让听众的视觉和注意力得到短暂休息，避免连续密集内容造成疲劳。
+
+### 规则4：目录页强制（≥8页）
+
+**页数≥8页时，封面后第2页必须为目录页。**
+
+- 目录页版式：Feature Grid 2x2/2x3 或竖线双栏
+- 每个章节占一格/一栏，配简短描述（≤15字）
+- 禁止纯文字列表目录页（缺乏视觉结构）
+- 页数≤7页可不设目录页
+
+### 规则5：禁止小短句独占页面
+
+**任何内容页不得仅由1-2句短语组成。**
+
+- 唯一允许短文字独占：章节分隔页、大引用页、结尾页
+- 其他所有页面必须满足字数门禁（≥100字）和模块最低行数要求（≤3模块≥6行，4-6模块≥5行，7+模块≥3行）
+- 违规时合并到相邻页或扩展为完整内容页
+
+### 规则6：横线装饰约束（P0级强制）
+
+- 整份deck中使用横线装饰的页面数 ≤2页
+- 横线只允许在封面页和Summary Closing结尾总结页出现
+- 内容页禁止 `.brand-rule` 横线或 `border-top` 装饰线
+- 替代方案：`.brand-dot` 小方块标记 / `border-left` + 浅底填充
 
 ---
 
@@ -155,13 +179,14 @@
 | 页码 | 版式 | data-density | 标题/主题 | 选用理由 | 图片槽位 |
 |------|------|-------------|----------|---------|---------|
 | 01 | Hero Cover | normal | 项目标题 | 开场 | - |
-| 02 | KPI Hero | compact | 核心数据 | 数据抛出 | - |
-| 03 | Two Column | normal | 核心内容 | 图文说明 | img-right |
-| 04 | Section Divider | relaxed | 第二部分 | 呼吸过渡 | - |
-| 05 | Pipeline | normal | 执行流程 | 步骤讲解 | - |
-| 06 | Comparison | normal | 方案对比 | 优劣分析 | - |
-| 07 | Big Quote | relaxed | 核心金句 | 观点总结 | - |
-| 08 | Closing | relaxed | 感谢 | 收尾 | - |
+| 02 | Table of Contents | normal | 目录导航 | 全局概览 | - |
+| 03 | KPI Hero | compact | 核心数据 | 数据抛出 | - |
+| 04 | Two Column | normal | 核心内容 | 图文说明 | img-right |
+| 05 | Section Divider | relaxed | 第二部分 | 呼吸过渡 | - |
+| 06 | Pipeline | normal | 执行流程 | 步骤讲解 | - |
+| 07 | Comparison | normal | 方案对比 | 优劣分析 | - |
+| 08 | Big Quote | relaxed | 核心金句 | 观点总结 | - |
+| 09 | Closing | relaxed | 感谢 | 收尾 | - |
 
 **自检**：填写完后检查：
 - 无连续3行版式相同
@@ -171,10 +196,10 @@
 
 ---
 
-## 15种版式用途速查
+## 22种版式用途速查
 
 | 版式 | 用途 | 信息密度 | 是否呼吸页 | 同结构上限 |
-|------|------|---------|-----------|----------|
+|------|------|---------|-----------|------------|
 | Hero Cover | 开场封面 | 低 | 是（结构上） | 1 |
 | Section Divider | 章节过渡 | 极低 | **是** | ≤3 |
 | KPI Hero | 数据展示 | 中-高 | 视指标数 | **≤2** |
@@ -190,6 +215,14 @@
 | **Highlight Box** | **要点强调** | **中** | **否** | **无上限** |
 | **Metric Row** | **无框数字** | **中** | **否** | **无上限** |
 | **Feature Grid** | **功能展示** | **中** | **否** | **无上限** |
+| Metric+Highlight Mix | 数字+说明 | 中-高 | 否 | ≤2 |
+| **Chart Bar** | **数据对比** | **中** | **否** | **≤2** |
+| **Chart H-Bar** | **排名/进度** | **中** | **否** | **≤2** |
+| **Chart Donut** | **占比/构成** | **中** | **否** | **≤2** |
+| **Node Diagram** | **关系/架构** | **中** | **否** | **≤2** |
+| **Split Layout** | **5模块/1+N** | **中-高** | **否** | **≤2** |
+| **Comparison Dual** | **PART标签对比** | **中** | **否** | **≤2** |
+| **Table of Contents** | **目录导航** | **低** | **否** | **≤1** |
 
 ---
 
@@ -230,13 +263,14 @@
 
 ```
 01 - Hero Cover           ← 开场
-02 - KPI Hero             ← 数据抛出（呼吸感）
-03 - Two Column           ← 核心内容
-04 - Section Divider      ← 呼吸过渡 ✓
-05 - Pipeline             ← 流程讲解
-06 - Comparison           ← 对比分析
-07 - Big Quote            ← 金句总结（呼吸感）✓
-08 - Closing              ← 收尾
+02 - Table of Contents    ← 目录导航（≥8页强制）
+03 - KPI Hero             ← 数据抛出（呼吸感）
+04 - Two Column           ← 核心内容
+05 - Section Divider      ← 呼吸过渡 ✓
+06 - Pipeline             ← 流程讲解
+07 - Comparison           ← 对比分析
+08 - Big Quote            ← 金句总结（呼吸感）✓
+09 - Closing              ← 收尾
 ```
 
 版式种类 = 7 ≥ 5（满足）
