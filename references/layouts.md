@@ -125,7 +125,7 @@
 
 ### I. 横线装饰使用数量硬约束（P0级强制规则）
 
-- 整份deck中使用横线装饰的页面数 **≤2页**
+- 整份deck中使用横线装饰的页面数 **≤3页**
 - 同一页面内的横线条数 **≤1行**
 - 横线只允许在**封面页**和**Summary Closing结尾总结页**出现
 - **除封面+结尾外，其余页面禁止使用任何 `.brand-rule` 横线或 `border-top` 装饰线**
@@ -213,11 +213,11 @@
 
 ### L. 禁止小短句独占页面（NON-NEGOTIABLE）
 
-任何内容页不得仅由1-2句短语组成。唯一允许短文字独占的页面：章节分隔页、大引用页、结尾页。其他所有页面必须满足字数门禁（≥100字）和模块最低行数要求（≤3模块≥6行，4-6模块≥5行，7+模块≥3行）。违规时合并到相邻页或扩展为完整内容页。
+任何内容页不得仅由1-2句短语组成。唯一允许短文字独占的页面：章节分隔页、大引用页、结尾页。其他所有页面必须满足字数门禁（≥100字）和模块行数要求（1模块≥8行，2模块3-5行，3模块≥5行，4+模块3-5行）。违规时合并到相邻页或扩展为完整内容页。
 
 ### M. 多模块页面缩减规则（P1级强制规则）
 
-**≤3模块**：每模块≥6行≥100字，描述字号使用 `--small-size`（与注释同级）
+**≤3模块**：每模块行数按模块数确定（1模块≥8行，2模块3-5行，3模块≥5行），描述/注释字号统一 `--subtitle-size`（与解释同级）
 
 当单个页面内独立模块数量超过4个时：
 - 4-6个模块：每模块≥5行≥80字，可用 `--body-l1` 或 `--body-size`，无需升级
@@ -785,7 +785,7 @@
   </div>
   <div class="slide-body" style="display:grid;grid-template-columns:3fr 8fr;gap:var(--section-gap);">
     <!-- 左栏：绿色侧边块（小标题+要点列表，必须有文字） -->
-    <div class="reveal" style="background:var(--brand-green-soft);padding:clamp(1rem,2cqw,2rem);display:flex;flex-direction:column;justify-content:center;border-radius:var(--corner-radius);">
+    <div class="reveal" style="background:var(--sidebar-bg);padding:clamp(1rem,2cqw,2rem);display:flex;flex-direction:column;justify-content:center;border-radius:var(--corner-radius);">
       <p style="font-size:var(--h3-size);font-weight:600;color:var(--brand-green-dark);line-height:1.5;margin-bottom:clamp(0.5rem,1cqw,1rem);">侧边标题</p>
       <ul style="font-size:var(--body-l1);color:var(--text-secondary);line-height:1.6;padding-left:1em;display:flex;flex-direction:column;gap:clamp(0.4rem,0.6cqw,0.8rem);">
         <li>要点一（含数据更佳）</li>

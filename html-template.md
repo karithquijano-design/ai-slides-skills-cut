@@ -30,6 +30,7 @@
         --brand-green-dark: #007a3e;
         --brand-green-soft: #e6f5ed;
         --brand-green-ultra: rgba(0,167,88,0.06);
+        --sidebar-bg: #c8ebd8;
         --accent-navy: #024097;
         --accent-navy-soft: #e8edf6;
         --accent-navy-ultra: rgba(2,64,151,0.06);
@@ -708,16 +709,26 @@ If user chose "No images" in Phase 1, skip entirely. If images were provided:
 **Content Page Title Upgrade（内容页标题升级，NON-NEGOTIABLE）：**
 - 所有非封面页标题（内容页/章节分隔页/结尾页）使用 `--content-title-size`（2.6cqw）替代 `--title-size`（2.1cqw）
 - 章节分隔页标题保持 5.2cqw，结尾页标题保持 5.2cqw，封面页标题保持 6.4cqw
-- h3标题不升级，保持 `--h3-size`
+- h3标题升级为 `--h2-size`（2.35cqw），与原h3拉开层级
 
 **Module Content Font Rule（模块内容字号规则，NON-NEGOTIABLE）：**
-- **≤3模块页面**：模块内描述性文字**必须使用 `--small-size`（0.90cqw）**，与注释/标签字号同级，不得升级
-  - 理由：≤3模块每模块≥6行内容，小字号确保6行文字充分填充模块空间
-- **4+模块页面**：描述性文字在当前层级基础上+2级：
-  - `--body-l2(1.05cqw)` → `--body-size(1.75cqw)`
-  - `--body-l1(1.40cqw)` → `--subtitle-size(2.0cqw)`
-  - `--small-size(0.90cqw)` → `--body-l1(1.40cqw)`
-- 例外：hook句、标签栏文字保持原字号不升级
+- 模块标题(h3)：`--h2-size`（2.35cqw）
+- 模块描述/解释：`--subtitle-size`（2.0cqw）
+- 模块注释：`--subtitle-size`（2.0cqw），与解释同字号，颜色不变
+- 钩子句：`--body-l1`（1.40cqw）不变，标签栏：`--small-size` 不变
+- 图标适量变大
+- **≤3模块和4+模块统一使用上述字号**
+- 解释文字每行≤30字，段落不超过一行，拆分为短句
+- ≤3模块解释≤5句，4+模块解释≤3句
+
+**TOC Page Font Rule（目录页字号）：**
+- 标题：`--content-title-size`（2.6cqw）
+- 非标题：`--subtitle-size`（2.0cqw）
+
+**Cover/Closing/Section Font Rule（封面/结尾/分隔页字号）：**
+- 标题：6.4cqw（封面）/ 5.2cqw（章节分隔/结尾）
+- 非标题：`--h2-size`（2.35cqw）
+- 章节分隔页标题在左侧白板居中
 
 **Line Fill Rule（线条布局浅色填充，P1级强制）：**
 - border-left/border-top装饰的容器必须加对应颜色的浅色背景
@@ -725,8 +736,10 @@ If user chose "No images" in Phase 1, skip entirely. If images were provided:
 - 蓝线用 `.line-fill-navy`（竖线）或 `.topline-fill-navy`（顶线）
 - Feature Grid卡片豁免（已有 `--bg-secondary`）
 
-**Horizontal Line Constraint（横线装饰约束，P0级强制）：**
-- 整份deck横线装饰页≤2页，仅允许封面+结尾总结页
+**Style Usage Constraint（样式使用数量约束，P0级强制）：**
+- 任何单一版式/样式整份deck≤3页（图标页除外）
+- 竖线样式(border-left)≤3页
+- 横线装饰(accent bar/brand-rule/border-top)≤3页，允许封面+结尾+章节分隔页
 - 内容页禁止使用 `.brand-rule` 横线，改用 `.brand-dot` 小方块标记替代
 - Metric Row禁用 `border-top`，改用 `.line-fill-green/navy` 替代
 
@@ -738,14 +751,16 @@ If user chose "No images" in Phase 1, skip entirely. If images were provided:
 **No Short-Sentence Pages（禁止小短句独占页面，NON-NEGOTIABLE）：**
 - 内容页不得仅由1-2行短语组成
 - 唯一允许短文字：章节分隔/大引用/结尾页
-- 其他页面必须满足≥100字+模块最低行数要求（≤3模块≥6行，4-6模块≥5行，7+模块≥3行）
+- 其他页面必须满足≥100字+模块行数要求（1模块≥8行，2模块3-5行，3模块≥5行，4+模块3-5行）
 
 **≤3 Modules Layout Rule（≤3模块竖向排版规则，写死）：**
-- 当一页只有3个及以下内容模块时，禁止grid-3或横向flex排列
+- 当一页只有3个及以下内容模块时，禁止grid-3或横向flex排列（例外：2模块竖向溢出时强制横向排布）
 - 必须竖向排版：模块从上到下堆叠
-- 必须加侧面绿色块：左右两栏（3fr 8fr），左栏浅绿底色侧边块（必须有文字），右栏内容竖堆
+- 必须加侧面绿色块：左右两栏（3fr 8fr），左栏 `--sidebar-bg` 侧边块（必须有文字，文字上下左右居中），右栏内容竖堆
 - HTML骨架：`<div style="display:grid;grid-template-columns:3fr 8fr;gap:var(--section-gap);">` 左侧green-side + 右侧flex-column
+- **2模块+左侧栏：模块1无竖线**，仅模块2起可加border-left
 - **右栏模块交替背景色**：第1个透明、第2个 `background: var(--brand-green-ultra)`、第3个透明；奇数透明偶数浅绿，>3个继续交替
+- **竖线右文字靠左对齐**：`text-align:left`，禁止居中
 - 封面/章节分隔/结尾页豁免
 
 **Universal Layout Micro-Rules（通用版式微调规则，必须遵守）：**
@@ -768,9 +783,9 @@ If user chose "No images" in Phase 1, skip entirely. If images were provided:
 - **相邻版式不可重复**：相邻2页不得使用同种版式名称或同种视觉结构，间隔≥1页才能复用
 - **结构去重**：同一种结构整份PPT≤3页。主体区域布局相同=同结构，不受版式名称限制
 - **竖线2列模块配额**：Text-Heavy/Two Column 的 border-left 版整份PPT≤3页（最常见的AI重复模式）
-- **KPI Hero配额**：整份PPT≤2页，超出用 Metric Row 替代
-- **Pipeline配额**：整份PPT≤2页
-- **Table/Data配额**：整份PPT≤2页
+- **KPI Hero配额**：整份PPT≤3页，超出用 Metric Row 替代
+- **Pipeline配额**：整份PPT≤3页
+- **Table/Data配额**：整份PPT≤3页
 - **新3种版式强制配额**：≥8页PPT至少使用 Highlight Box/Metric Row/Feature Grid 中的2种；≥12页PPT全部3种必须使用
 - **替换策略**：竖线模块→Feature Grid，竖线模块→Highlight Box，KPI Hero→Metric Row
 - **版式最低多样性**：8-12页≥6种，13-20页≥8种

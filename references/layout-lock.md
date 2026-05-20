@@ -38,9 +38,9 @@
 | 结构特征 | 包含的版式 | 整份PPT上限 | 替代方案 |
 |---------|-----------|-----------|----------|
 | 标题+2列等高竖线模块（border-left） | Text-Heavy / Two Column 的竖线版 | **≤3页** | Feature Grid / Highlight Box |
-| 标题+N格KPI卡片 | KPI Hero | **≤2页** | Metric Row（无框色线版） |
-| 标题+多步骤卡片 | Pipeline/Process | **≤2页** | Timeline / Feature Grid |
-| 标题+数据表格 | Table/Data | **≤2页** | Metric Row + Highlight Box |
+| 标题+N格KPI卡片 | KPI Hero | **≤3页** | Metric Row（无框色线版） |
+| 标题+多步骤卡片 | Pipeline/Process | **≤3页** | Timeline / Feature Grid |
+| 标题+数据表格 | Table/Data | **≤3页** | Metric Row + Highlight Box |
 
 **新增7种版式强制配额**：
 
@@ -87,12 +87,12 @@
 **任何内容页不得仅由1-2句短语组成。**
 
 - 唯一允许短文字独占：章节分隔页、大引用页、结尾页
-- 其他所有页面必须满足字数门禁（≥100字）和模块最低行数要求（≤3模块≥6行，4-6模块≥5行，7+模块≥3行）
+- 其他所有页面必须满足字数门禁（≥100字）和模块行数要求（1模块≥8行，2模块3-5行，3模块≥5行，4+模块3-5行）
 - 违规时合并到相邻页或扩展为完整内容页
 
 ### 规则6：横线装饰约束（P0级强制）
 
-- 整份deck中使用横线装饰的页面数 ≤2页
+- 整份deck中使用横线装饰的页面数 ≤3页
 - 横线只允许在封面页和Summary Closing结尾总结页出现
 - 内容页禁止 `.brand-rule` 横线或 `border-top` 装饰线
 - 替代方案：`.brand-dot` 小方块标记 / `border-left` + 浅底填充

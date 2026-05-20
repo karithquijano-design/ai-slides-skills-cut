@@ -289,9 +289,9 @@
   [ ] 无连续3页同版式
   [ ] 竖线2列模块结构整份PPT≤3页
   [ ] 同一结构整份PPT≤3页（主体区域布局相同=同结构）
-  [ ] KPI Hero整份PPT≤2页
-  [ ] Pipeline整份PPT≤2页
-  [ ] Table/Data整份PPT≤2页
+  [ ] KPI Hero整份PPT≤3页
+  [ ] Pipeline整份PPT≤3页
+  [ ] Table/Data整份PPT≤3页
   [ ] ≥8页PPT已使用Highlight Box/Metric Row/Feature Grid中的≥2种
   [ ] ≥12页PPT已使用全部3种新版式（Highlight Box+Metric Row+Feature Grid）
   [ ] ≥8页有≥6种不同版式

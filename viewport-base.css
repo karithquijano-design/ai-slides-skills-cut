@@ -105,6 +105,9 @@ html {
     --brand-green-ultra: rgba(0,167,88,0.06);    /* 极浅绿底，border-left绿线配套 */
     --accent-navy-ultra: rgba(2,64,151,0.06);    /* 极浅蓝底，border-left蓝线配套 */
 
+    /* === 左侧栏专用背景色（比 brand-green-soft 更明显） === */
+    --sidebar-bg: #c8ebd8;                       /* 浅绿色侧边栏背景，确保可见 */
+
     /* === 内容页标题升级字号（冻结，不随+2.5级调整） === */
     /* 非封面页标题使用此变量，保持页面标题大小不变 */
     --content-title-size: clamp(2.2rem, 2.6cqw, 4.5rem);
