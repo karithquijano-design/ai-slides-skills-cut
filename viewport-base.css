@@ -33,6 +33,7 @@ html {
 }
 
 /* 3. Content container with flex for top-down flow */
+/* DEPRECATED: .slide-content is not used in any template. Use .slide-header + .slide-body instead. */
 .slide-content {
     flex: 1;
     display: flex;
@@ -46,6 +47,8 @@ html {
 /* Anchor钩子句与正文间距控制 */
 .slide-body {
     gap: var(--element-gap);
+    min-height: 0;          /* 必须：防止grid 1fr行 min-height:auto 导致内容撑开溢出 */
+    overflow: hidden;      /* 防止内容溢出网格行边界，配合 .slide overflow:hidden 双重保护 */
 }
 .hook-sentence {
     margin-bottom: calc(var(--element-gap) * 0.5);
@@ -62,7 +65,7 @@ html {
     /* === 自适应字号体系（页面标题冻结，非标题+2.5级） === */
     /* 相邻层级cqw差≤0.5，确保字号平滑过渡，无断崖式跳跃 */
     /* 字号仅使用cqw（16:9容器内cqw/cqh等比例） */
-    /* 冻结项：--content-title-size(2.6cqw)=内容页标题，6.4cqw=封面，5.2cqw=章节/结尾 */
+    /* 冻结项：--content-title-size(2.6cqw)=内容页标题，--hero-size(6.4cqw)=封面，--section-title-size(5.2cqw)=章节/结尾 */
     --title-size: clamp(2.1rem, 2.5cqw, 4.2rem);       /* ≈69px 基础标题参考值（+2.5级） */
     --h2-size:    clamp(1.9rem, 2.35cqw, 3.7rem);       /* ≈65px 二级标题（+2.5级） */
     --h3-size:    clamp(1.75rem, 2.15cqw, 3.4rem);      /* ≈59px 三级标题/卡片标题（+2.5级） */
@@ -75,6 +78,10 @@ html {
 
     /* === 冻结项（页面标题，不随+2.5级调整） === */
     --content-title-size: clamp(2.2rem, 2.6cqw, 4.5rem); /* 内容页标题 冻结 */
+
+    /* === 封面/章节标题专用 === */
+    --hero-size:          clamp(5.5rem, 6.4cqw, 10rem);   /* 封面页标题 */
+    --section-title-size: clamp(4.5rem, 5.2cqw, 8.5rem);  /* 章节分隔页/结尾页标题 */
 
     /* 行距 — 中文标准排版 */
     --line-height-title: 1.5;

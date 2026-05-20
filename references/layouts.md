@@ -91,6 +91,9 @@
    - 文字列表占比 → Chart Donut（占比构成改用环形图）
    - Feature Grid层级关系 → Node Diagram（层级/连接关系改用节点图）
    - 5模块强行塞入 → Split Layout（1+4/2+3/左大右4）
+   - 6模块一排横排 → Feature Grid 2×3 或 3×2
+   - 目录页竖线双栏 → Feature Grid 卡片式
+   - 两行横线不对齐 → 上行横线+下行卡片 或 上行卡片+下行横线
 
 ### G. ≤3模块竖向排版+侧面绿色块（写死，必须遵守）
 
@@ -153,8 +156,8 @@
 
 目录页版式选择：
 - **Feature Grid 2x2/2x3**：每个章节占一格，标题+简短描述(≤15字)
-- **竖线双栏**：左右各列章节标题+描述
 - **禁止纯文字列表**目录页（缺乏视觉结构）
+- **❌ 禁止竖线样式**：目录页不得使用 `border-left` 竖线双栏布局。竖线样式与目录页的导航定位功能冲突，视觉噪音过大，降低扫读效率。统一使用 Feature Grid 卡片式布局
 
 目录页骨架（Feature Grid版）：
 ```html
@@ -178,38 +181,8 @@
 </section>
 ```
 
-目录页骨架（竖线双栏版）：
-```html
-<section class="slide" data-density="normal">
-  <div class="slide-header">
-    <p class="reveal" style="font-size:var(--small-size);color:var(--brand-green);letter-spacing:0.15em;">目录 · TABLE OF CONTENTS</p>
-    <h2 class="reveal" style="font-size:var(--content-title-size);color:var(--text-primary);">内容导航</h2>
-  </div>
-  <div class="slide-body" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--section-gap);">
-    <div style="display:flex;flex-direction:column;gap:var(--content-gap);">
-      <div class="reveal" style="border-left:2px solid var(--brand-green);background:var(--brand-green-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.5rem,1cqw,1rem);">
-        <h3 style="font-size:var(--h3-size);color:var(--brand-green);">01 章节标题</h3>
-        <p style="font-size:var(--body-size);color:var(--text-secondary);">简短描述</p>
-      </div>
-      <div class="reveal" style="border-left:2px solid var(--accent-navy);background:var(--accent-navy-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.5rem,1cqw,1rem);">
-        <h3 style="font-size:var(--h3-size);color:var(--accent-navy);">03 章节标题</h3>
-        <p style="font-size:var(--body-size);color:var(--text-secondary);">简短描述</p>
-      </div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:var(--content-gap);">
-      <div class="reveal" style="border-left:2px solid var(--accent-navy);background:var(--accent-navy-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.5rem,1cqw,1rem);">
-        <h3 style="font-size:var(--h3-size);color:var(--accent-navy);">02 章节标题</h3>
-        <p style="font-size:var(--body-size);color:var(--text-secondary);">简短描述</p>
-      </div>
-      <div class="reveal" style="border-left:2px solid var(--brand-green);background:var(--brand-green-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.5rem,1cqw,1rem);">
-        <h3 style="font-size:var(--h3-size);color:var(--brand-green);">04 章节标题</h3>
-        <p style="font-size:var(--body-size);color:var(--text-secondary);">简短描述</p>
-      </div>
-    </div>
-  </div>
-  <!-- 当前版式: Table of Contents / 竖线2列:0 / 版式种类:N -->
-</section>
-```
+目录页骨架（竖线双栏版）——**已禁止，仅供历史参考，不得使用**：
+~~删除竖线双栏目录页模板，目录页统一使用 Feature Grid 卡片式布局~~
 
 ### L. 禁止小短句独占页面（NON-NEGOTIABLE）
 
@@ -233,7 +206,7 @@
 <section class="slide title-slide" data-animate="hero" data-density="normal">
   <div class="slide-header" style="flex:1;justify-content:center;align-items:center;gap:clamp(1rem,2cqw,2rem);">
     <p class="reveal" style="font-size:var(--small-size);color:var(--brand-green);letter-spacing:0.15em;text-transform:uppercase;">标签语 · Tagline</p>
-    <h1 class="reveal" style="font-size:6.4cqw;color:var(--brand-green);line-height:1.2;font-weight:700;">演示标题</h1>
+    <h1 class="reveal" style="font-size:var(--hero-size);color:var(--brand-green);line-height:1.2;font-weight:700;">演示标题</h1>
     <div class="brand-rule reveal" aria-hidden="true"></div>
     <p class="reveal" style="font-size:var(--subtitle-size);color:var(--text-secondary);max-width:70cqw;">副标题描述文字，简洁说明本次演示的核心内容</p>
     <div class="reveal" style="display:flex;gap:clamp(1rem,2cqw,2rem);margin-top:clamp(1rem,2cqw,2rem);">
@@ -261,12 +234,12 @@
     <!-- 左栏：章节标题（垂直居中） -->
     <div class="slide-header" style="justify-content:center;align-items:center;gap:clamp(1rem,2cqw,2rem); padding:clamp(1.5rem,3cqw,3rem);">
       <p class="reveal" style="font-size:var(--small-size);color:var(--brand-green);letter-spacing:0.15em;">第一部分 · Part I</p>
-      <h2 class="reveal" style="font-size:5.2cqw;color:var(--brand-green);line-height:1.2;font-weight:700;">章节标题</h2>
+      <h2 class="reveal" style="font-size:var(--section-title-size);color:var(--brand-green);line-height:1.2;font-weight:700;">章节标题</h2>
       <div class="brand-rule reveal" aria-hidden="true"></div>
       <p class="reveal" style="font-size:var(--body-size);color:var(--text-secondary);">章节简短描述</p>
     </div>
     <!-- 右栏：品牌绿色块（负边距接顶接底，内部grid-row:1/-1确保跨满slide全高） -->
-    <div class="green-block reveal" style="background:var(--brand-green); margin-top:calc(-1 * var(--slide-padding)); margin-right:calc(-1 * var(--slide-padding)); margin-bottom:calc(-1 * (var(--slide-padding) + clamp(28px, 4.5cqh, 50px))); padding:clamp(1.5rem,3cqw,3rem); display:flex; flex-direction:column; justify-content:center;">
+    <div class="green-block reveal" style="background:var(--brand-green); margin-top:calc(-1 * var(--slide-padding)); margin-right:calc(-1 * var(--slide-padding)); margin-bottom:calc(-1 * var(--footer-height)); padding:clamp(1.5rem,3cqw,3rem); display:flex; flex-direction:column; justify-content:center;">
       <p style="font-size:var(--h3-size); font-weight:600; color:#ffffff; line-height:1.5; margin-bottom:clamp(0.5rem,1cqw,1rem);">本章要点</p>
       <ul style="font-size:var(--body-l1); color:#ffffff; line-height:1.5; padding-left:1em; opacity:0.95;">
         <li>要点一：关键内容预览</li>
@@ -285,7 +258,7 @@
     <!-- 上方：章节标题 -->
     <div class="slide-header" style="justify-content:center;align-items:center;gap:clamp(1rem,2cqw,2rem); padding:clamp(1.5rem,3cqw,3rem); flex:0 0 auto;">
       <p class="reveal" style="font-size:var(--small-size);color:var(--brand-green);letter-spacing:0.15em;">第一部分 · Part I</p>
-      <h2 class="reveal" style="font-size:5.2cqw;color:var(--brand-green);line-height:1.2;font-weight:700;">章节标题</h2>
+      <h2 class="reveal" style="font-size:var(--section-title-size);color:var(--brand-green);line-height:1.2;font-weight:700;">章节标题</h2>
       <div class="brand-rule reveal" aria-hidden="true"></div>
       <p class="reveal" style="font-size:var(--body-size);color:var(--text-secondary);">章节简短描述</p>
     </div>
@@ -305,7 +278,7 @@
 **用途**：章节间呼吸页、主题切换过渡
 
 **字号规范**：
-- 标题字号：`5.2cqw` — **比封面页(6.4cqw)小2号**
+- 标题字号：`var(--section-title-size)` 5.2cqw — **比封面页(`var(--hero-size)` 6.4cqw)小2号**
 - 严禁使用 5.8cqw 或更高级别
 
 **空间填充规则**：
@@ -561,7 +534,7 @@
     <p class="reveal" style="font-size:var(--small-size);color:var(--brand-green);">核心观点 · Quote</p>
   </div>
   <div class="slide-body" style="flex:1;justify-content:center;align-items:flex-start;gap:clamp(1.5rem,3cqw,3rem);">
-    <blockquote class="reveal" style="font-size:5.2cqw;font-weight:700;line-height:1.2;color:var(--brand-green);max-width:75cqw;">
+    <blockquote class="reveal" style="font-size:var(--section-title-size);font-weight:700;line-height:1.2;color:var(--brand-green);max-width:75cqw;">
       <span data-anim="line" style="display:block;">"引用文字第一行，</span>
       <span data-anim="line" style="display:block;">引用文字第二行。"</span>
     </blockquote>
@@ -691,7 +664,7 @@
 ```html
 <section class="slide" data-animate="hero" data-density="relaxed">
   <div class="slide-header" style="flex:1;justify-content:center;align-items:center;text-align:center;gap:clamp(1rem,2cqw,2rem);">
-    <h2 class="reveal" style="font-size:5.2cqw;color:var(--brand-green);font-weight:700;">感谢观看</h2>
+    <h2 class="reveal" style="font-size:var(--section-title-size);color:var(--brand-green);font-weight:700;">感谢观看</h2>
     <div class="brand-rule reveal" aria-hidden="true" style="justify-content:center;"></div>
     <p class="reveal" style="font-size:var(--subtitle-size);color:var(--text-secondary);">副标题/联系信息</p>
     <div class="reveal" style="display:flex;flex-direction:column;gap:clamp(0.3rem,0.5cqw,0.5rem);margin-top:clamp(1rem,2cqw,2rem);">
@@ -988,7 +961,7 @@
     <!-- 左栏：标题区，垂直居中 -->
     <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(1rem,2cqw,2rem);padding:clamp(1.5rem,3cqw,3rem);">
       <p class="reveal" style="font-size:var(--small-size);color:var(--brand-green);letter-spacing:0.15em;text-transform:uppercase;">项目汇报 · Project Report</p>
-      <h1 class="reveal h-hero" style="font-size:6.4cqw;color:var(--brand-green);line-height:1.2;font-weight:700;">封面主标题</h1>
+      <h1 class="reveal h-hero" style="font-size:var(--hero-size);color:var(--brand-green);line-height:1.2;font-weight:700;">封面主标题</h1>
       <div class="brand-rule reveal" aria-hidden="true"></div>
       <p class="reveal" style="font-size:var(--subtitle-size);color:var(--text-secondary);max-width:55cqw;">封面副标题说明文字</p>
       <div class="reveal" style="display:flex;gap:clamp(1rem,2cqw,2rem);margin-top:clamp(0.5rem,1cqw,1rem);">
@@ -997,7 +970,7 @@
       </div>
     </div>
     <!-- 右栏：品牌绿色块，负边距接顶接底 -->
-    <div class="reveal" style="background:var(--brand-green);margin-top:calc(-1 * var(--slide-padding));margin-right:calc(-1 * var(--slide-padding));margin-bottom:calc(-1 * (var(--slide-padding) + clamp(40px,6cqh,68px)));padding:clamp(1.5rem,3cqw,3rem);display:flex;flex-direction:column;justify-content:center;">
+    <div class="reveal" style="background:var(--brand-green);margin-top:calc(-1 * var(--slide-padding));margin-right:calc(-1 * var(--slide-padding));margin-bottom:calc(-1 * var(--footer-height));padding:clamp(1.5rem,3cqw,3rem);display:flex;flex-direction:column;justify-content:center;">
       <p style="font-size:var(--h3-size);font-weight:600;color:#ffffff;line-height:1.5;margin-bottom:clamp(0.5rem,1cqw,1rem);">项目关键词</p>
       <ul style="font-size:var(--body-l1);color:#ffffff;line-height:1.5;padding-left:1em;opacity:0.95;display:flex;flex-direction:column;gap:clamp(0.3rem,0.5cqw,0.5rem);">
         <li>关键词标签 1</li>
@@ -1027,7 +1000,7 @@
 <section class="slide" data-animate="hero" data-density="relaxed">
   <div class="slide-header" style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:clamp(0.8rem,1.5cqw,1.5rem);">
     <!-- 上半区：结束语 -->
-    <h2 class="reveal" style="font-size:5.2cqw;color:var(--brand-green);font-weight:700;">感谢聆听</h2>
+    <h2 class="reveal" style="font-size:var(--section-title-size);color:var(--brand-green);font-weight:700;">感谢聆听</h2>
     <div class="brand-rule reveal" aria-hidden="true" style="justify-content:center;"></div>
     <p class="reveal" style="font-size:var(--subtitle-size);color:var(--text-secondary);">副标题或项目名称</p>
     <!-- 下半区：3条核心结论（Metric Row 样式，绿蓝交替顶线） -->
@@ -1125,7 +1098,7 @@
 
 ### H1. 标题断行规则（最高优先级）
 
-1. **保持单行优先（最高优先级）**：标题文本若单行能完整显示（≤容器可用宽度），必须保持单行，不主动断行。**≤10个中文字符的内容页标题禁止强行分两行**。封面页标题（6.4cqw）仅当≥12字时才分两行
+1. **保持单行优先（最高优先级）**：标题文本若单行能完整显示（≤容器可用宽度），必须保持单行，不主动断行。**≤10个中文字符的内容页标题禁止强行分两行**。封面页标题（`var(--hero-size)` 6.4cqw）仅当≥12字时才分两行
 2. **语义边界断行**：标题仅当确实一行排不下时（≥11字），才选择语义自然的断点，禁止在任何位置随意截断：
    - **中文**：在词/短语边界断，如"自动开通与到期回收"→ 断在"自动开通"与"与到期回收"中间，不断在"自"后或"动"后
    - **中英混排**：在中文与英文的边界断，如"权限审核管理平台 v2.0"→ 断在"平台"与"v2.0"之间。**中英混排标题≤10字如"三级审批与SLA保障"（9字）保持单行，禁止断行**
@@ -1142,12 +1115,12 @@
 2. **手动断行判定流程（必须按序执行）**：
    - ① 计算标题总字数（含标点）
    - ② 如果 ≤10字（中英混排标题同理按总字符计）→ **禁止加 `<br>`**，保持单行
-   - ③ 如果 ≥11字 → 判断容器宽度下是否一行排得下：用 `max-width:85cqw` 做参考，内容页 title-size(2.1cqw) 下一行约容纳15-18个中文字符
+   - ③ 如果 ≥11字 → 判断容器宽度下是否一行排得下：用 `max-width:85cqw` 做参考，内容页 `var(--content-title-size)` (2.6cqw) 下一行约容纳15-18个中文字符
    - ④ 一行确实排不下时，在语义边界插入 `<br>`，确保两行字数差≤3字
-   - ⑤ 封面页（6.4cqw）仅在 ≥12字时才分两行
+   - ⑤ 封面页（`var(--hero-size)` 6.4cqw）仅在 ≥12字时才分两行
 3. **多行行距**：多行标题的 `line-height` 设为 1.3-1.4（比单行的1.2略大），行间距≥字间距
 4. **标题宽度约束**：标题 `max-width` 建议设为 `85cqw`（封面页可设 `70cqw`），避免标题撑满整个顶部宽度导致过早换行
-5. **封面/章节分隔标题豁免**：封面页 h1 使用 `6.4cqw` 大字，章节分隔页使用 `5.2cqw`，需单独保证断行美观
+5. **封面/章节分隔标题豁免**：封面页 h1 使用 `var(--hero-size)` 6.4cqw 大字，章节分隔页使用 `var(--section-title-size)` 5.2cqw，需单独保证断行美观
 
 ### H3. 生成检查清单
 
@@ -1618,7 +1591,7 @@
 | **5** | **编号列表** | **L15 Feature Grid 5横排(compact)** | **L21 Split 1+4** | **5横排需compact密度** |
 | **5** | **占比/构成** | **L19 Chart Donut 5段** | — | **环形图+图例** |
 | **5** | **主次+网格** | **L21 Split 左大右4** | — | **左1大+右2×2小卡** |
-| 6 | 功能/特性 | L15 Feature Grid 2×3 | — | compact密度 |
+| 6 | 功能/特性 | L15 Feature Grid 2×3 | L15 Feature Grid 3×2 | **禁止6横排**，必须2×3或3×2 |
 | 6 | 数字指标 | L14 Metric Row 2×3 | L3 KPI Hero 2×3 | 双行指标 |
 | 6 | 占比/构成 | L19 Chart Donut 6段 | — | 6色循环色板 |
 | 7+ | 密集功能 | L15 Feature Grid 2×4(dense) | Text-Heavy 双栏 | dense密度 |

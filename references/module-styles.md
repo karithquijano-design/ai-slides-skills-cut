@@ -1,0 +1,114 @@
+# 七种新模块样式与场景触发器
+
+> 本文档为 SKILL.md Phase 3 的扩展参考。定义除原有12种版式外的7种新模块样式（Layout 13-22），以及内容类型→版式的自动触发规则。
+
+---
+
+## 七种新模块样式
+
+除原有12种版式外，还有7种新模块样式（Layout 13-22），其中 Layout 13-16 已有骨架，Layout 17-22 为新增图表/关系/分割/对比样式，共计22种版式变体。
+
+### 1. Highlight Box（高亮框）
+
+`border-left:3px` + 极浅底色的信息强调框，绿蓝双版——
+
+- 绿色版：`border-left: 3px solid var(--brand-green); background: var(--brand-green-ultra);` → 用于客户/产品类信息
+- 蓝色版：`border-left: 3px solid var(--accent-navy); background: var(--accent-navy-ultra);` → 用于数据/合规/监管类信息
+- 内部文字：绿色版 `color: var(--brand-green-dark); font-weight: 500`，蓝色版 `color: var(--accent-navy-dark); font-weight: 500`
+- 圆角：右侧两角 `border-radius: 0 var(--corner-radius) var(--corner-radius) 0`
+
+### 2. Metric Row（无框大数字横排）
+
+比 KPI Hero 更轻量的数字展示——
+
+- 无卡片边框，仅顶部2px色线 + 大数字 + 标签 + 副标签
+- 色线绿蓝交替：奇数位 `border-top: 2px solid var(--brand-green)`，偶数位 `border-top: 2px solid var(--accent-navy)`
+- 数字颜色跟随色线：奇数 `color: var(--brand-green)`，偶数 `color: var(--accent-navy)`
+- 数字字号：`font-size: clamp(1.2rem, 2.3cqw, 2.7rem); font-weight: 800`
+- 布局：`display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(0.5rem,1cqw,1.5rem);`
+
+### 3. Feature Grid（图标+文字卡片）
+
+左图标+右文字的功能展示卡片——
+
+- 图标圆：`width/height: clamp(36px,3.6cqw,52px); border-radius:10px; display:flex; align-items:center; justify-content:center;`
+- 图标圆颜色交替：奇数 `background:var(--brand-green-soft); color:var(--brand-green-dark)`，偶数 `background:var(--accent-navy-soft); color:var(--accent-navy-dark)`
+- 卡片：`background:var(--bg-secondary); border:1px solid var(--divider); border-radius:var(--corner-radius); padding:clamp(0.9rem,1.6cqw,1.8rem); display:flex; gap:clamp(0.6rem,1cqw,1.2rem); align-items:flex-start;`
+- 布局变体（按卡片数量选择）：
+
+| 卡片数量 | grid布局 | 图标尺寸 | 内距调整 | 描述字号 |
+|--------|---------|---------|---------|---------|
+| 3个 | `repeat(3,1fr)` 横排 | `clamp(36px,3.6cqw,52px)` | 标准 | `var(--small-size)` |
+| 4个 | `1fr 1fr`（2x2） | `clamp(36px,3.6cqw,52px)` | 标准 | `var(--small-size)` |
+| **5个** | **`repeat(5,1fr)` 横排（`data-density="compact"`）** | **`clamp(28px,2.8cqw,40px)`** | **`clamp(0.6rem,1cqw,1.2rem)`** | **`var(--body-l2)`** |
+| 6个 | `1fr 1fr`（2x3，`data-density="compact"`）**禁止6横排** | `clamp(32px,3.2cqw,46px)` | `clamp(0.7rem,1.2cqw,1.4rem)` | `var(--body-l2)` |
+| 8个 | `1fr 1fr`（2x4，`data-density="compact" data-content-amount="dense"`）| `clamp(28px,2.8cqw,40px)` | `clamp(0.6rem,1cqw,1.2rem)` | `var(--body-l2)` |
+
+### 4. Chart Bar（纯CSS柱状图）— Layout 17
+
+垂直柱状图，用于3-6组数据对比——
+
+- 柱体绿蓝交替（奇绿偶蓝），高度用百分比表示数据比例
+- 容器：`display:flex; align-items:flex-end; gap:clamp(1rem,2cqw,2rem);`
+- 柱体：`max-width:clamp(40px,6cqw,80px); border-radius:var(--corner-radius) var(--corner-radius) 0 0;`
+- 柱顶数值标注 + 底部标签（`var(--small-size)`）+ 底部趋势色块（仅 `border-top` 横线，禁止竖线）
+
+### 5. Chart Horizontal Bar（水平条形图）— Layout 18
+
+用于4-6项排名/进度对比——
+
+- 条形绿蓝交替，`width:X%` 表示数据比例
+- 行结构：`display:flex; align-items:center; gap:clamp(0.5rem,1cqw,1rem);`
+- 标签区固定宽度 `clamp(60px,10cqw,120px)`，条形高度 `clamp(20px,3cqh,36px)`
+- 百分比数值右对齐，颜色跟随条形色
+
+### 6. Chart Donut（环形图/饼图）— Layout 19
+
+纯CSS `conic-gradient` 实现，用于3-6段占比展示——
+
+- 色板循环：`--brand-green` → `--accent-navy` → `--brand-green-dark` → `--accent-navy-dark` → `--text-secondary`
+- 3段用前3色，4段用前4色，5-6段用全部+复用浅色版
+- 环形孔中心显示总计数字
+- 图例：色块(16px方) + 标签 + 百分比（`font-weight:600`）
+- **特别注意**：conic-gradient 用于扇区颜色分区（纯色块），不是渐变效果。每个扇区是独立纯色，相邻扇区颜色不同——这**不违反**"严禁渐变色"规则
+
+### 7. Node Diagram（节点关系图）— Layout 20
+
+圆形节点+连线，用于组织架构/系统关系——
+
+- 中心圆：`background:var(--brand-green); color:#fff; width:clamp(80px,12cqw,160px); border-radius:50%;`
+- 下级圆：`background:var(--accent-navy-soft); border:2px solid var(--accent-navy);`（绿蓝交替）
+- 下级圆尺寸：`width:clamp(60px,8cqw,100px); border-radius:50%;`
+- 连线：SVG `<line>` 或 `<path>`，颜色 `var(--divider)`，宽度1px
+- 变体：3节点(1+2)、4节点(1+3)、6节点(无中心2x3)
+- 节点内文字简短(≤4字)，详细说明放图例区
+
+### Split Layout（分割布局）— Layout 21 & Comparison Dual（PART标签版双栏对比）— Layout 22
+
+版式骨架变体，详见 [layouts.md](layouts.md)。Split Layout 填补了5模块排布空白，Comparison Dual 提供比 Comparison 更明确的双栏视觉区分。
+
+---
+
+## 新版式使用场景触发器
+
+当页面内容匹配以下触发条件时，**优先使用新版式**，除非已有同结构超标：
+
+| 内容类型 | 必须使用的版式 | 替代的旧版式 | 触发条件 |
+|---------|--------------|------------|----------|
+| 4+个数字指标展示 | **Metric Row** | KPI Hero | 页面无图片、纯数字+标签 |
+| 3-4个功能特性介绍 | **Feature Grid** | 竖线2列模块 | 内容有图标/编号+短描述 |
+| 2-4条要点强调 | **Highlight Box** | 竖线2列模块 | 内容有客户/产品/数据/合规类要点 |
+| 对比分析（2项） | **Comparison Dual**(PART标签版) / Highlight Box（绿蓝双版） | Comparison | 对比项≤2个 |
+| 核心数据（2-4个） | Metric Row | KPI Hero | 需要强调趋势（同比/环比） |
+| **3-6组数据对比** | **Chart Bar** / Chart H-Bar | 文字列表 | 纯数值对比，有量级差异 |
+| **3-6段占比/构成** | **Chart Donut** | 文字列表 | 需要展示占比、构成比例 |
+| **组织架构/系统关系** | **Node Diagram** | Feature Grid | 有层级关系或连接关系 |
+| **5个模块** | **Split Layout**(1+4/2+3) | Feature Grid 5横排 | 有主次层级差异 |
+
+**规则说明**：
+- 当竖线2列模块计数已达3页上限时，**必须**使用触发器映射的替代版式
+- 当 KPI Hero 计数已达2页上限时，**必须**使用 Metric Row 替代
+- ≥8页PPT必须使用≥3种新版式，≥12页PPT必须≥5种新版式都使用
+- **5模块页面必须使用 Split Layout（Layout 21），不得强行塞入 Feature Grid 或竖线模块**
+
+> 统一规则（避免重复）：深色块内文字行距固定 1.5；brand-rule 在深色背景必须加 `.on-dark`；同行同色、行间按绿蓝交替。

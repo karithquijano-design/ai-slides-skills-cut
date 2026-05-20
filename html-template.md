@@ -366,10 +366,12 @@
             footer.style.cssText = `
               position: absolute;
               left: 0; right: 0; bottom: 0;
+              height: var(--footer-height);
               padding: clamp(0.5rem, 1cqw, 1rem) var(--slide-padding);
               display: flex;
               justify-content: space-between;
               align-items: center;
+              background: var(--bg-primary);
               pointer-events: none;
               z-index: 10;
             `;
@@ -745,7 +747,8 @@ If user chose "No images" in Phase 1, skip entirely. If images were provided:
 
 **Table of Contents（目录页，≥8页强制）：**
 - ≥8页时封面后第2页必须为目录页
-- 使用 Feature Grid 或竖线双栏排布章节标题
+- 使用 Feature Grid 卡片式布局排布章节标题
+- **禁止竖线样式**：目录页不得使用 `border-left` 竖线双栏布局
 - 禁止纯文字列表目录页
 
 **No Short-Sentence Pages（禁止小短句独占页面，NON-NEGOTIABLE）：**
@@ -762,6 +765,14 @@ If user chose "No images" in Phase 1, skip entirely. If images were provided:
 - **右栏模块交替背景色**：第1个透明、第2个 `background: var(--brand-green-ultra)`、第3个透明；奇数透明偶数浅绿，>3个继续交替
 - **竖线右文字靠左对齐**：`text-align:left`，禁止居中
 - 封面/章节分隔/结尾页豁免
+
+**6 Modules Layout Rule（6模块禁止一排，写死）：**
+- 6个模块**禁止**使用 `repeat(6,1fr)` 单排横排，必须采用 2×3 或 3×2 网格
+- 唯一例外：图表页（Chart Bar/H-Bar/Donut）的6组数据可横排
+
+**Multi-Row Topline Alignment Rule（横线布局多行对齐，P0级）：**
+- 使用 `border-top` 顶线的多行布局，**禁止两行均用横线但不对齐**
+- 正确做法（二选一）：上行横线+下行卡片，或上行卡片+下行横线
 
 **Universal Layout Micro-Rules（通用版式微调规则，必须遵守）：**
 - **绿蓝双色交替**：品牌绿(#00A758)为主色，辅助蓝(#024097)为强调色，同行统一一种色系，行间/卡片间绿蓝交替

@@ -76,19 +76,19 @@
     /* 自适应字号（页面标题冻结，非标题+2.5级） */
     --title-size:          clamp(2.1rem, 2.5cqw, 4.2rem);
     --content-title-size:  clamp(2.2rem, 2.6cqw, 4.5rem);  /* 内容页标题 冻结 */
-    --h2-size:             clamp(1.9rem, 2.25cqw, 3.5rem);
-    --h3-size:             clamp(1.7rem, 2.05cqw, 3.2rem);
-    --subtitle-size:       clamp(1.4rem, 1.7cqw, 2.7rem);
-    --body-size:           clamp(1.2rem, 1.45cqw, 2.3rem);
-    --body-l1:             clamp(1.05rem, 1.15cqw, 1.8rem);
-    --body-l2:             clamp(0.95rem, 1.0cqw, 1.55rem);
-    --small-size:          clamp(0.85rem, 0.85cqw, 1.3rem);
-    --stat-size:           clamp(2.5rem, 2.75cqw, 5.3rem);
+    --h2-size:             clamp(1.9rem, 2.35cqw, 3.7rem);
+    --h3-size:             clamp(1.75rem, 2.15cqw, 3.4rem);
+    --subtitle-size:       clamp(1.6rem, 2.0cqw, 3.2rem);
+    --body-size:           clamp(1.4rem, 1.75cqw, 2.8rem);
+    --body-l1:             clamp(1.1rem, 1.40cqw, 2.2rem);
+    --body-l2:             clamp(0.95rem, 1.05cqw, 1.6rem);
+    --small-size:          clamp(0.85rem, 0.90cqw, 1.35rem);
+    --stat-size:           clamp(2.5rem, 2.85cqw, 5.5rem);
 
-    /* 行距 — 中文紧凑排版 */
+    /* 行距 — 中文紧凑排版（compact密度下 viewport-base.css 会进一步收紧 body 到 1.55） */
     --line-height-title:   1.5;
-    --line-height-body:    1.6;
-    --line-height-tight:   1.5;
+    --line-height-body:    1.7;
+    --line-height-tight:   1.6;
 
     /* 动画 — 极简 */
     --anim-duration:       0.3s;
@@ -135,17 +135,17 @@
     --content-gap:         clamp(0.8rem, 2cqw, 1.75rem);
     --section-gap:         clamp(2rem, 4cqw, 4rem);
 
-    /* 自适应字号（标题固定，非标题减一级） */
-    --title-size:          clamp(2rem, 2.1cqw, 4rem);
-    --content-title-size:  clamp(2.2rem, 2.6cqw, 4.5rem);  /* 内容页标题升级字号 */
-    --h2-size:             clamp(1.55rem, 1.85cqw, 2.9rem);
-    --h3-size:             clamp(1.45rem, 1.65cqw, 2.5rem);
-    --subtitle-size:       clamp(1.2rem, 1.15cqw, 1.8rem);
-    --body-size:           clamp(1.05rem, 0.95cqw, 1.4rem);
-    --body-l1:             clamp(0.95rem, 0.85cqw, 1.2rem);
-    --body-l2:             clamp(0.9rem, 0.8cqw, 1.1rem);
-    --small-size:          clamp(0.85rem, 0.75cqw, 1.0rem);
-    --stat-size:           clamp(2rem, 2.25cqw, 4.5rem);
+    /* 自适应字号（页面标题冻结，非标题+2.5级） */
+    --title-size:          clamp(2.1rem, 2.5cqw, 4.2rem);
+    --content-title-size:  clamp(2.2rem, 2.6cqw, 4.5rem);  /* 内容页标题 冻结 */
+    --h2-size:             clamp(1.9rem, 2.35cqw, 3.7rem);
+    --h3-size:             clamp(1.75rem, 2.15cqw, 3.4rem);
+    --subtitle-size:       clamp(1.6rem, 2.0cqw, 3.2rem);
+    --body-size:           clamp(1.4rem, 1.75cqw, 2.8rem);
+    --body-l1:             clamp(1.1rem, 1.40cqw, 2.2rem);
+    --body-l2:             clamp(0.95rem, 1.05cqw, 1.6rem);
+    --small-size:          clamp(0.85rem, 0.90cqw, 1.35rem);
+    --stat-size:           clamp(2.5rem, 2.85cqw, 5.5rem);
 
     /* 行距 — 中文标准排版 */
     --line-height-title:   1.5;
@@ -324,18 +324,18 @@
 
 | 页面类型 | 标题字号 | 说明 |
 |---------|---------|------|
-| **封面页标题** | `6.4cqw` | 最大字号，视觉焦点，使用 `.h-hero` 类 |
+| **封面页标题** | `var(--hero-size)` 6.4cqw | 最大字号，视觉焦点，使用 `.h-hero` 类 |
 
 **规则**：
-1. 封面页标题**必须**使用 6.4cqw，对应 CSS 类 `.h-hero`
-2. **严禁**在封面页使用 2.1cqw 或更小的内容页字号
+1. 封面页标题**必须**使用 `var(--hero-size)`（6.4cqw），对应 CSS 类 `.h-hero`
+2. **严禁**在封面页使用 `var(--content-title-size)`（2.6cqw）或更小的内容页字号
 
 **章节分隔页 vs 结尾页标题字号**（NON-NEGOTIABLE）：
 
 | 页面类型 | 标题字号 | 说明 |
 |---------|---------|------|
-| 章节分隔页标题 | `5.2cqw` | **比封面页小2号** |
-| 结尾页标题 | `5.2cqw` | 与章节分隔页同级 |
+| 章节分隔页标题 | `var(--section-title-size)` 5.2cqw | **比封面页小2号** |
+| 结尾页标题 | `var(--section-title-size)` 5.2cqw | 与章节分隔页同级 |
 
 **内容页中文大标题分档**（仅适用于内容页）：
 
@@ -349,9 +349,9 @@
 | 3行或更长 | 优先改写标题；不得已用 `1.7cqw` | 内容页多行标题 |
 
 **规则**：
-1. 封面页使用 `.h-hero` (6.4cqw)，严禁在内容页/章节分隔页使用
-2. 章节分隔页/结尾页标题必须降级至 5.2cqw，严禁使用 5.8cqw 或更高级别
-3. 内容页分档表**仅适用于内容页**，封面页必须用 6.4cqw
+1. 封面页使用 `var(--hero-size)` (6.4cqw)，严禁在内容页/章节分隔页使用
+2. 章节分隔页/结尾页标题必须使用 `var(--section-title-size)`（5.2cqw），严禁使用 5.8cqw 或更高级别
+3. 内容页分档表**仅适用于内容页**，封面页必须用 `var(--hero-size)`（6.4cqw）
 4. 中文标题优先改短，其次降字号；不要让标题挤占下方图文区域
 
 **图片与文字字号协调规则**（NON-NEGOTIABLE）：
@@ -429,7 +429,7 @@ body { display: flex; align-items: center; justify-content: center; }
   grid-template-rows: auto 1fr auto;  /* header / body / footer */
   row-gap: clamp(1rem, 2cqw, 2rem);
   padding: var(--slide-padding);
-  padding-bottom: calc(var(--slide-padding) + clamp(28px, 4.5cqh, 50px));
+  padding-bottom: var(--footer-height);    /* 与 viewport-base.css 一致，仅为 logo+页码预留空间 */
   position: relative;
   background: var(--bg-primary);
   scroll-snap-align: start;

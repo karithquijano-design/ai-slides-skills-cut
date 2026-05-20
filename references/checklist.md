@@ -26,7 +26,7 @@
 
 **现象**：某页缺少LOGO水印，或LOGO位置不一致
 
-**做法**：每页底部必须通过JS自动添加LOGO（base64）+公司名+页码。位置统一在 `bottom: var(--slide-padding); left: var(--slide-padding);`。**即使JS自动添加了，生成后也必须逐页目视确认LOGO存在且位置一致。如果JS失效，必须在每个 `<section class="slide">` 内手动嵌入LOGO HTML代码。**
+**做法**：每页底部必须通过JS自动添加LOGO（base64）+公司名+页码。LOGO位于 `.slide-footer`（`position:absolute; bottom:0; left:0; right:0; height:var(--footer-height); background:var(--bg-primary); z-index:10`），左对齐，padding 内。**即使JS自动添加了，生成后也必须逐页目视确认LOGO存在且位置一致。如果JS失效，必须在每个 `<section class="slide">` 内手动嵌入LOGO HTML代码。**
 
 **自检**：逐页目视确认LOGO存在且位置一致。在浏览器中打开HTML，逐页翻看，确认每页左下角都有LOGO。缺失=整页报废。
 
@@ -227,14 +227,14 @@
 自适应排版（全局字号已上移2级写死，中文行距标准写死）
   [ ] 所有字号使用预定义CSS变量（--title-size/--body-size/--small-size等）
   [ ] 无直接写clamp()或固定px值的字号
-  [ ] 字号符合新基准：title=4.5cqw, h2=4.0cqw, h3=3.5cqw, subtitle=2.9cqw, body=2.4cqw, body-l1=2.0cqw, body-l2=1.8cqw, small=1.7cqw, stat=5.5cqw
+  [ ] 字号符合新基准：title=2.5cqw, h2=2.35cqw, h3=2.15cqw, subtitle=2.0cqw, body=1.75cqw, body-l1=1.40cqw, body-l2=1.05cqw, small=0.90cqw, stat=2.85cqw, hero=6.4cqw, section=5.2cqw
   [ ] 行距符合中文标准：title=1.5, body=1.7, tight=1.6。严禁使用2.5以上行距
-  [ ] 中文大标题按页面类型分档（封面页=6.4cqw，内容页≤8字=4.5cqw）
+  [ ] 中文大标题按页面类型分档（封面页=`var(--hero-size)` 6.4cqw，内容页=`var(--content-title-size)` 2.6cqw，章节/结尾=`var(--section-title-size)` 5.2cqw）
   [ ] 相邻字号层级cqw差值≤1.0，无断崖式跳跃
   [ ] 标题/正文字号比例在1.5~2.5倍之间（禁止3倍以上悬殊差距）
   [ ] 正文最小≥0.9rem，1280px视口下≥14px
   [ ] font-weight无200/300极细体，正文≥400，标题≥500
-  [ ] 封面页标题=6.4cqw，使用.h-hero类，严禁使用2.1cqw
+  [ ] 封面页标题=`var(--hero-size)` 6.4cqw，使用.h-hero类，严禁使用--content-title-size
   [ ] 图片相关文字字号协调：说明文字≥图片标题-1级，段落文字≥图片文字-1级
   [ ] 图文混排时字号层级差值最大为1级（如body-size→body-l1可以，body-size→small-size不行）
   [ ] ≤3模块页面：竖向排版+侧面绿色块（3fr 8fr），侧边块必须有文字
@@ -250,13 +250,13 @@
   [ ] Feature Grid 图标圆绿蓝交替：奇--brand-green-soft偶--accent-navy-soft，禁止全绿
   [ ] 混合展示方式间距增大：同一页≥2种展示方式时，不同样式区域间距=section-gap
   [ ] 章节分隔页内部容器加 grid-row:1/-1 跨满 slide 三行，确保色块负边距能接底
-  [ ] 内容页无.h-hero类（6.4cqw仅限封面页），内容页标题≤--title-size(2.1cqw)
-  [ ] 章节分隔页标题=5.2cqw，比封面页(6.4cqw)小2号，严禁使用5.8cqw
+  [ ] 内容页无.h-hero类（`var(--hero-size)` 6.4cqw仅限封面页），内容页标题=`var(--content-title-size)` 2.6cqw
+  [ ] 章节分隔页标题=`var(--section-title-size)` 5.2cqw，比封面页(`var(--hero-size)` 6.4cqw)小2号，严禁使用5.8cqw
   [ ] 章节分隔页色块位置自适应：左侧文字<50%PPT宽度→色块放下方；≥50%→色块放右侧
   [ ] 章节分隔页右侧色块必须从顶部边缘延伸到底部边缘（使用负边距突破slide padding），禁止只占一小块高度
   [ ] 章节分隔页色块内文字使用 line-height:1.5（非全局 --line-height-body）
   [ ] 章节分隔页色块必须使用品牌绿色（#00A758），色块内文字为白色
-  [ ] 结尾页标题=5.2cqw，与章节分隔页同级
+  [ ] 结尾页标题=`var(--section-title-size)` 5.2cqw，与章节分隔页同级
   [ ] 章节分隔页右侧色块负边距使用 `var(--footer-height)`，底部无白边
   [ ] 章节分隔页/封面页右侧色块负边距与 `.slide` padding-bottom 一致
   [ ] header-body间距使用 `var(--content-gap)` 而非 `var(--section-gap)`，无大段空白
@@ -283,6 +283,9 @@
   [ ] 无彩色文字堆砌
   [ ] 装饰方向一致性：Metric Row 页底部填充物用横线（border-top），禁止竖线（border-left）
   [ ] 竖线模块页竖线模块数≥4个，每个竖线模块≥3行/≥50字正文描述
+  [ ] 目录页禁止竖线样式（border-left），统一使用 Feature Grid 卡片式
+  [ ] 6模块禁止一排布局（repeat(6,1fr)），必须 2×3 或 3×2（图表页例外）
+  [ ] 横线布局多行时禁止两行均用横线但不对齐；应用“上行横线+下行卡片”或“上行卡片+下行横线”
 
 版式多样性
   [ ] 无相邻2页同版式（相邻页强制不同版式）

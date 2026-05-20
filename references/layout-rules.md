@@ -1,0 +1,223 @@
+# 版式细节规则
+
+> 本文档为 SKILL.md Phase 3 的扩展参考。包含通用微调、模块行数格式、线条填充、竖线对齐、多模块缩减等 P0-P1 级强制规则。
+
+---
+
+## 通用版式微调规则
+
+以下规则适用于所有内容页，确保视觉层级分明、节奏舒适：
+
+### 0. 目录页禁止竖线样式（P0级强制）
+
+目录页**禁止**使用 `border-left` 竖线双栏布局。原因：竖线样式与目录页的导航定位功能冲突，视觉噪音过大，降低扫读效率。目录页统一使用 Feature Grid 卡片式布局。
+
+### 0.5 六模块禁止一排布局（P0级强制）
+
+6个模块的内容页**禁止**使用单排横排布局（`grid-template-columns:repeat(6,1fr)`），必须采用 **2×3**（`repeat(3,1fr)` 两行）或 **3×2**（`1fr 1fr` 三行）网格布局。唯一例外：图表页（Chart Bar/H-Bar/Donut）的6组数据可视需要横排。
+
+### 0.6 横线布局多行对齐规则（P0级强制）
+
+使用 `border-top`（顶线/横线）装饰的多行模块布局，**禁止两行均使用横线但不对齐**的情况（如上行3列横线+下行2列横线，宽窄不一导致横线错位）。
+
+**正确做法**（二选一）：
+- **上行横线 + 下行卡片**：上行使用 `border-top` 顶线模块，下行使用 Feature Grid 卡片（无边框顶线，仅有 `background` + `border-radius`），两种样式视觉层次分明
+- **上行卡片 + 下行横线**：上行使用卡片式模块，下行使用 `border-top` 顶线模块
+
+**禁止**：两行均为 `border-top` 顶线模块但列数不同或宽窄不一致的情况。
+
+### 0. header-body间距控制（P1级）
+
+- `.slide` 使用 `grid-template-rows: auto 1fr auto` 时，`row-gap` 必须设为 `var(--content-gap)`（约 2cqw），**禁止使用 `var(--section-gap)`（约 4cqw）**，否则标题与正文之间出现大段空白
+- 具体实施：`.slide` CSS 的 `row-gap` 引用 `var(--header-body-gap)`（= `var(--content-gap)`），不要直接写 `var(--section-gap)`
+- 示例：`.slide { display: grid; grid-template-rows: auto 1fr auto; row-gap: var(--header-body-gap); ... }`
+- 四风格密度异常规则：若非 content-gap 不足以区分层级，最多用到 `clamp(0.5rem, 1.5cqw, 1.5rem)`
+
+### 0.5 钩子句与正文内容间距控制（P1级）
+
+- `.slide-body` 的 `gap` 必须设为 `var(--element-gap)`（约1cqw），**禁止使用 `var(--content-gap)`（约2cqw）**，否则钩子句与后续内容块之间间距过大
+- 钩子句 `<p>` 必须添加 `.hook-sentence` CSS 类，该类设置 `margin-bottom: calc(var(--element-gap) * 0.5)`（约0.5cqw）
+- 效果：钩子句→正文的最终间距 = `max(slide-body gap, hook-sentence margin-bottom)` ≈1cqw，比原先减半
+- CSS实现：
+  ```css
+  .slide-body { gap: var(--element-gap); }
+  .hook-sentence { margin-bottom: calc(var(--element-gap) * 0.5); }
+  .hook-sentence + * { margin-top: 0; }
+  ```
+- 所有包含 `从...到...` 钩子句的 slide-body 内的 `<p>` 标签，必须添加 `class="reveal hook-sentence"`
+- **严禁**在 `.slide-body` 上使用内联 `style="gap: var(--content-gap)"` 覆盖上述规则
+
+### 1. 色块对侧文字垂直居中
+
+当页面一侧有色块（浅绿侧边块/深绿分隔块），另一侧的文字内容必须 `justify-content:center` 垂直居中，使文字的垂直中轴与色块的垂直中轴对齐。严禁文字顶部对齐后留出大片底部空白。
+
+### 2. brand-rule水平居中强制
+
+任何包含 `.brand-rule` 的 `flex-direction:column` 容器，必须同时声明 `align-items:center`。brand-rule为 `inline-flex`，仅靠 `justify-content:center` 只能垂直居中，无法水平居中——遗漏 `align-items:center` 会导致绿条+灰尾装饰线整体偏左，视觉失衡。
+
+### 3. 双栏内容密度均衡
+
+左右双栏布局时，两栏内容量（要点数/段落数）差异不得超过20%。若一侧内容明显偏少（导致悬空留白），应①补充callout块 ②调整段落长度 ③改用竖向堆叠版式（Highlight Box/Pipeline）。差异超20%的页面必须重构。
+
+### 4. 多排模块行间距增大+末行贴近底部
+
+同一页面出现≥2排模块时，必须遵守——
+
+- **排间距 > 同行内模块间距**：`row-gap: var(--section-gap); column-gap: var(--content-gap);`，禁止行列间距相同
+- **末行贴近页面底部**：多排模块的容器使用 `display:flex; flex-direction:column; justify-content:space-between`，使最后一行内容自动贴近页面底部。禁止末行与页面底边之间留出大面积空白
+
+### 5. 竖线对齐+等长+行间颜色交替
+
+模块使用 `border-left` 竖线时，必须遵守以下子规则——
+
+- **对齐与等长**：同一行内所有模块的竖线必须严格左对齐（相同 `border-left-width` + 相同 `padding-left`），使用 `align-items:stretch` 让同行模块等高，竖线从模块顶部延伸至底部
+- **行内统一色**：同一行所有模块竖线使用同一颜色，禁止同行混色
+- **行间颜色交替**：奇数行绿、偶数行蓝，详见"绿蓝交替速查表"
+
+### 6. 混合展示方式间距增大
+
+当同一页使用≥2种模块展示方式（如无框文字+竖线框、卡片+绿线分割等），**不同样式区域之间的间距必须使用 `var(--section-gap)`**（而非 `var(--content-gap)`），确保视觉层级分明。
+
+### 7. Timeline横线动态定位
+
+时间线节点横线必须 `top:50%; transform:translateY(-50%)` 穿过圆点中心；圆点尺寸用 `clamp(8px,1cqw,14px)`；slide-body 用 `justify-content:center` 保持垂直居中。
+
+### 8. 竖线模块数量下限（P1级）
+
+同一页内使用 `border-left` 竖线装饰的模块（Highlight Box 框、Two Column 竖线栏、Comparison 竖线对比栏等），单个页面的竖线模块数量**不得少于4个**：
+
+- 竖线模块 < 4个 → 必然导致底部大面积空白或填充困难，必须改用无框装饰方案
+- 替代方案：使用纯背景色块（`background: var(--brand-green-ultra)`）替代竖线，或改用 Feature Grid 卡片式布局
+- 竖线模块内部必须有 h3 标题 + ≥3 行/≥50 字正文描述（见"模块质量要求"），禁止空竖线框
+- 竖线模块自身使用 `flex:1;display:flex;flex-direction:column;justify-content:center;` 使内容垂直居中，避免顶部对齐底部空白
+
+---
+
+## 模块行数与解释格式规则（P0级强制规则，覆盖所有内容页）
+
+### 模块行数要求
+
+| 模块数量 | 每模块行数 | 每模块解释句数上限 | 每模块最少字数 | 模块内行距(line-height) |
+|---------|-----------|-----------------|-------------|----------------------|
+| 1 个模块 | ≥8 行 | ≤5 句 | ≥120 字 | 1.85（宽松） |
+| 2 个模块（+左侧栏） | 3-5 行 | ≤5 句 | ≥60 字 | 1.85（宽松） |
+| 3 个模块（+左侧栏） | ≥5 行 | ≤5 句 | ≥80 字 | 1.7（标准） |
+| 4+ 个模块 | 3-5 行 | ≤3 句 | ≥50 字 | 1.6（紧凑） |
+
+### 解释文字格式规则
+
+- 解释文字每行不超过30个字（超长句必须拆分）
+- 段落不宜过长，最好不超过一行，可拆分为多个短句
+- ≤3模块：每模块解释文字不超过5句
+- 4+模块：每模块解释文字不超过3句
+- 模块内数字无最大位数限制（大数字正常展示）
+
+### ≤2模块（+左侧栏）的固化规则
+
+- 模块内容（标题+解释+注释）控制在3-5行
+- 模块1前面不加竖线装饰（仅模块2起可有竖线）
+- 竖向排列出现内容溢出时，强制横向排布
+
+### ≤3模块的填充策略
+
+已达行数要求但不足70%视觉填充率时：
+
+- 使用"垂直拉伸"（flex容器撑满），而非继续加文字
+- 模块内的 `<p>` 使用 `flex:1;display:flex;align-items:center;` 纵向拉伸
+
+### 所有模块的通用固化规则
+
+- 禁止将短标签（"灵活高效"、"集成便捷"等4字短语）作为完整描述
+- 每个模块的第一个 `<p>` 必须是完整句，不得以项目符号/图标开头
+- 描述性文字字号统一使用 `--subtitle-size`，注释同字号
+
+---
+
+## 线条布局浅色填充规则（P1级强制规则）
+
+**使用 `border-left` 或 `border-top` 装饰的布局容器，其主容器必须添加对应颜色的浅色背景填充。**
+
+| 线条类型 | 填充方案 | CSS |
+|---------|---------|-----|
+| `border-left` 竖线（品牌绿） | 极浅绿底 | `background: var(--brand-green-ultra); border-radius: 0 var(--corner-radius) var(--corner-radius) 0;` |
+| `border-left` 竖线（辅助蓝） | 极浅蓝底 | `background: var(--accent-navy-ultra); border-radius: 0 var(--corner-radius) var(--corner-radius) 0;` |
+| `border-top` 顶线（品牌绿） | 极浅绿底 | `background: var(--brand-green-ultra); border-radius: var(--corner-radius);` |
+| `border-top` 顶线（辅助蓝） | 极浅蓝底 | `background: var(--accent-navy-ultra); border-radius: var(--corner-radius);` |
+
+### 实施范围
+
+必须对所有线装饰布局应用，包括但不限于：
+
+- Metric Row 的每个指标列（顶线 + 浅底填充）
+- Highlight Box 的每个框（竖线 + 浅底填充）
+- Text-Heavy 双栏竖线模块的每个竖线容器
+- Pipeline 流程卡的边框/背景
+- Summary Closing 的顶线总结卡
+- 竖线双栏（Two Column）的每个竖线文字列
+
+### 禁止实施场景
+
+- 纯白色卡片的 `border-left` 作为数据密度高时的最小装饰（`data-content-amount="dense"` 时豁免）
+- 模块偶数位交替背景色（`≤3模块竖向排版+侧面绿色块` 规则的奇透偶浅绿已覆盖，不重复添加）
+- Feature Grid 卡片已有 `--bg-secondary` 边框背景，不额外添加
+
+### 色值明细
+
+- `--brand-green-ultra: rgba(0,167,88,0.06)` — 极浅绿，用于品牌绿线的填充
+- `--accent-navy-ultra: rgba(2,64,151,0.06)` — 极浅蓝，用于辅助蓝线的填充
+- 禁止使用高透明度（opacity < 0.05 不可见，> 0.15 喧宾夺主）
+
+---
+
+## 竖线装饰对齐与文字规则（P1级强制规则）
+
+**使用 `border-left` 竖线装饰的布局容器，同一行/同一列内的所有竖线必须严格保持对齐。**
+
+| 对齐维度 | 强制规则 | CSS 实施 |
+|---------|---------|---------|
+| **水平位置** | 同一列内所有模块的 `border-left` 竖线必须位于相同的水平起始位置 | 相同 `border-left-width`（统一 2px 或 3px）+ 相同 `padding-left` 值 |
+| **垂直位置** | 同一行内所有模块的竖线必须从模块顶部延伸至底部 | 容器使用 `align-items:stretch`（flex）或隐式等高（grid），使模块等高 |
+| **行间对齐** | 跨行的竖线容器，各行之间的竖线水平位置必须一致 | 使用 `grid` 布局统一列宽，避免 flex + wrap 导致竖线错位 |
+| **文字对齐** | 竖线右边的文字必须靠左对齐 | `text-align: left`，禁止 `text-align: center` |
+
+### 实施方式
+
+- 同一页面内，同类竖线容器的 `border-left-width` 必须统一（不能有的 2px 有的 3px）
+- 同一页面内，同类竖线容器的 `padding-left` 必须统一（不能有的 1rem 有的 1.2rem）
+- 竖线容器使用相同的 `border-radius` 值（竖线风格的统一为 `0 var(--corner-radius) var(--corner-radius) 0`）
+- **不同行/不同列的竖线容器**可混用不同装饰样式（如一行用竖线、另一行用浅底填充无竖线），但**同一行内**的所有竖线必须对齐
+
+### 混合样式规则
+
+一个页面可以混合使用竖线装饰和其他样式（如纯浅底填充、卡组顶线的替代样式），但：
+
+- 竖线装饰的容器必须保持对齐（遵守上述对齐规则）
+- 非竖线容器不需要与竖线容器对齐
+- 混合样式适用于页面底部补充块、标题区域装饰等
+
+---
+
+## 多模块页面缩减规则（P1级强制规则）
+
+**当单个页面内的独立模块数量（不计标题和钩子句）超过 4 个时，模块内容及字号可以缩减至 3-5 行/模块。**
+
+| 模块数量 | 每模块行数 | 每模块最少字数 | 解释句数 | 字号策略 |
+|---------|-----------|--------------|---------|---------|
+| 1 个模块 | ≥8 行 | ≥120 字 | ≤5 句 | 模块标题 `--h2-size`，描述/注释 `--subtitle-size` |
+| 2 个模块（+左侧栏） | 3-5 行 | ≥60 字 | ≤5 句 | 模块标题 `--h2-size`，描述/注释 `--subtitle-size` |
+| 3 个模块（+左侧栏） | ≥5 行 | ≥80 字 | ≤5 句 | 模块标题 `--h2-size`，描述/注释 `--subtitle-size` |
+| 4+ 个模块 | 3-5 行 | ≥50 字 | ≤3 句 | 模块标题 `--h2-size`，描述/注释 `--subtitle-size` |
+
+### 缩减规则细节
+
+- 模块数量计算：页面内独立的内容卡片、竖线框、指标卡、步骤框等，每个算 1 个模块
+- 不计入模块的：页面标题、钩子句、图例区、底部补充块
+- 4+ 模块时，模块描述文字可使用 `font-size:var(--body-l1)` 替代升级字号
+- 4+ 模块时，模块内部间距可缩减至 `gap:clamp(0.1rem,0.2cqw,0.3rem)`
+- 模块数目超过 4 个时优先使用 grid 多列布局（2 列或 3 列），减少单列堆叠高度
+
+### 非缩减场景
+
+- Big Quote 呼吸页、Section Divider 章节页、Closing 结尾页不适用此规则（这些页面的"模块"定义不同）
+- 表格行不计入模块数量
+- 底部补充块不计入
