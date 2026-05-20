@@ -774,9 +774,14 @@ If user chose "No images" in Phase 1, skip entirely. If images were provided:
 - **竖线右文字靠左对齐**：`text-align:left`，禁止居中
 - 封面/章节分隔/结尾页豁免
 
-**6 Modules Layout Rule（6模块禁止一排，写死）：**
-- 6个模块**禁止**使用 `repeat(6,1fr)` 单排横排，必须采用 2×3 或 3×2 网格
-- 唯一例外：图表页（Chart Bar/H-Bar/Donut）的6组数据可横排
+**≥3 Modules Layout Rule（≥3模块禁止单行排布，写死）：**
+- 内容模块≥3时禁止排为单行，必须分为≥2行排布
+- 3模块：品字型（上2下1）或 3竖排+左侧栏
+- 4模块：2×2 网格（禁止 `repeat(4,1fr)`）
+- 5模块：Split Layout（1+4/2+3/左大右4）
+- 6模块：2×3 或 3×2 网格
+- 唯一例外：Feature Grid 3横排、图表页（Chart Bar/H-Bar/Donut）
+- 单列内容溢出时（文字总高超过容器可用高度90%），必须切换为多列布局
 
 **Multi-Row Topline Alignment Rule（横线布局多行对齐，P0级）：**
 - 使用 `border-top` 顶线的多行布局，**禁止两行均用横线但不对齐**

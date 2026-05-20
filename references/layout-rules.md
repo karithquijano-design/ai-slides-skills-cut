@@ -67,6 +67,31 @@
 - 绿色系：`background: var(--brand-green-ultra); border-radius: var(--corner-radius)`
 - 蓝色系：`background: var(--accent-navy-ultra); border-radius: var(--corner-radius)`
 
+### 0.8 横线双行对齐规则（P1级强制）
+
+同一页面出现上下两行横线装饰模块（border-top）时，两行必须对齐（相同模块数）。
+
+**不对齐时的强制替换方案**：
+- 当上方N个模块 + 下方M个模块（N≠M）且均有 border-top 横线时，必须将其中一行改为**卡片样式**（去掉 border-top，仅保留 `background` + `border-radius`）
+- **推荐**：上方横线 + 下方卡片，或上方卡片 + 下方横线，不可两行均为横线但不对齐
+
+### 0.9 ≥3模块禁止单行排布（P1级强制）
+
+内容模块≥3时禁止排为单行，必须分≥2行排布：
+- 3模块：品字型（上2下1）或 3竖排+左侧栏
+- 4模块：2×2 网格（禁止 `repeat(4,1fr)`）
+- 5模块：Split Layout（1+4/2+3/左大右4）
+- 6模块：2×3 或 3×2 网格
+
+_例外_：Feature Grid 3横排、Chart Bar/Donut/H-Bar 可维持单行。
+
+### 0.10 内容溢出禁止单列（P1级强制）
+
+单列排布时，若文字总高超过容器可用高度90%（内容即将溢出或已溢出一行），必须切换为多列布局释放垂直空间：
+- 竖排模块 → 改为 2列网格（每列纵向堆叠）
+- 长列表 → 均分2栏或3栏
+- 长段落描述 → 合并精简或缩短行距
+
 ### 0. header-body间距控制（P1级）
 
 - `.slide` 使用 `grid-template-rows: auto 1fr auto` 时，`row-gap` 必须设为 `var(--content-gap)`（约 2cqw），**禁止使用 `var(--section-gap)`（约 4cqw）**，否则标题与正文之间出现大段空白

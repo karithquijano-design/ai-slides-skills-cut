@@ -25,7 +25,8 @@
 - 色线绿蓝交替：奇数位 `border-top: 2px solid var(--brand-green)`，偶数位 `border-top: 2px solid var(--accent-navy)`
 - 数字颜色跟随色线：奇数 `color: var(--brand-green)`，偶数 `color: var(--accent-navy)`
 - 数字字号：`font-size: clamp(1.2rem, 2.3cqw, 2.7rem); font-weight: 800`
-- 布局：`display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(0.5rem,1cqw,1.5rem);`
+- 布局：3列用 `repeat(3,1fr)`，4列**必须**用 `repeat(2,1fr)`（2×2），禁止 `repeat(4,1fr)` 单排横排
+- 4个指标的页面底部必须加填充区块（callout/数据表/趋势块），使总字数≥120字
 
 ### 3. Feature Grid（图标+文字卡片）
 
@@ -76,12 +77,16 @@
 
 圆形节点+连线，用于组织架构/系统关系——
 
-- 中心圆：`background:var(--brand-green); color:#fff; width:clamp(80px,12cqw,160px); border-radius:50%;`
-- 下级圆：`background:var(--accent-navy-soft); border:2px solid var(--accent-navy);`（绿蓝交替）
-- 下级圆尺寸：`width:clamp(60px,8cqw,100px); border-radius:50%;`
+- 节点圆形使用**自适应尺寸**：`min-width:clamp(...)` + `min-height:clamp(...)` + `aspect-ratio:1`，文字撑开时圆形自动扩大保持正圆
+- 中心圆：`min-width:clamp(60px,9cqw,120px);min-height:clamp(60px,9cqw,120px);padding:clamp(0.3rem,0.6cqw,1rem);aspect-ratio:1;border-radius:50%;background:var(--brand-green);color:#fff;`
+- 下级圆：`min-width:clamp(44px,5cqw,60px);min-height:clamp(44px,5cqw,60px);padding:clamp(0.35em,0.6cqw,0.8em);aspect-ratio:1;border-radius:50%;`
+- 下级圆颜色绿蓝交替：奇数位 `background:var(--accent-navy-soft);border:2px solid var(--accent-navy)`，偶数位 `background:var(--brand-green-soft);border:2px solid var(--brand-green)`
 - 连线：SVG `<line>` 或 `<path>`，颜色 `var(--divider)`，宽度1px
+- **两种排列变体**：
+  - **纵向**（上→下）：外层 `display:flex;flex-direction:column;align-items:center;gap:clamp(0.5rem,1cqw,1rem)`，层间用向下箭头SVG连接（适合3-6层）
+  - **横向**（左→右）：外层 `display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(0.5rem,1.2cqw,1.5rem)`，层间用右向箭头SVG连接（适合≤3层）
 - 变体：3节点(1+2)、4节点(1+3)、6节点(无中心2x3)
-- 节点内文字简短(≤4字)，详细说明放图例区
+- 节点内文字简短(≤4字为佳)，超过时通过自适应圆自动扩大容纳
 
 ### Split Layout（分割布局）— Layout 21 & Comparison Dual（PART标签版双栏对比）— Layout 22
 

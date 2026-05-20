@@ -857,7 +857,7 @@
     <div class="brand-rule reveal" aria-hidden="true"></div>
   </div>
   <div class="slide-body" style="margin-top:clamp(1rem,2cqw,2rem);">
-    <div class="reveal" style="display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(0.5rem,1cqw,1.5rem);padding:clamp(0.75rem,1.5cqw,1.5rem) 0;">
+    <div class="reveal" style="display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(0.5rem,1cqw,1.5rem);padding:clamp(0.75rem,1.5cqw,1.5rem) 0;">
       <!-- 奇数位：绿色 -->
       <div style="display:flex;flex-direction:column;gap:0.2em;padding:clamp(0.6rem,1.2cqw,1.2rem);border-top:2px solid var(--brand-green);">
         <span style="font-size:clamp(1.2rem,2.3cqw,2.7rem);font-weight:800;color:var(--brand-green);line-height:1;font-family:var(--font-num,Manrope,sans-serif);">1,234</span>
@@ -1064,7 +1064,7 @@
   </div>
   <div class="slide-body">
     <!-- 上区（约1/3）：Metric Row 4个指标 -->
-    <div class="reveal" style="display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(0.5rem,1cqw,1.5rem);">
+    <div class="reveal" style="display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(0.5rem,1cqw,1.5rem);">
       <div style="padding:clamp(0.6rem,1.2cqw,1.2rem);border-top:2px solid var(--brand-green);">
         <span style="font-size:clamp(1.2rem,2.3cqw,2.7rem);font-weight:800;color:var(--brand-green);line-height:1;font-family:'Manrope',sans-serif;">指标1</span>
         <p style="font-size:var(--body-l1);color:var(--text-secondary);margin-top:0.2em;">指标说明</p>
@@ -1179,7 +1179,7 @@
 | 5:7 | `grid-template-columns:5fr 7fr` | 左图右文 |
 | 8:4 | `grid-template-columns:8fr 4fr` | 大段文字+小图 |
 | 3等分 | `grid-template-columns:repeat(3,1fr)` | 3项并列 |
-| 4等分 | `grid-template-columns:repeat(4,1fr)` | 4项并列 |
+| 4等分 | `grid-template-columns:repeat(2,1fr)` 2×2 | 4项2行2列 |
 | 5等分 | `grid-template-columns:repeat(5,1fr)` | 5项并列(compact) |
 | **5fr:4fr** | **`grid-template-columns:5fr 4fr`** | **Split 1+3(左大右小)** |
 | **6fr:5fr** | **`grid-template-columns:6fr 5fr`** | **Split 左大右4** |
@@ -1442,7 +1442,7 @@
     <p class="reveal hook-sentence" style="font-size:var(--body-l1);color:var(--text-secondary);line-height:var(--line-height-body);">从[痛点]到[解决方案]，具体内容...</p>
     <!-- 中心节点 -->
     <div class="reveal" style="display:flex;flex-direction:column;align-items:center;gap:clamp(0.5rem,1cqw,1rem);">
-      <div style="width:clamp(80px,12cqw,160px);height:clamp(80px,12cqw,160px);border-radius:50%;background:var(--brand-green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:var(--h3-size);font-weight:700;text-align:center;padding:clamp(0.3rem,0.5cqw,0.5rem);">核心概念</div>
+      <div style="min-width:clamp(60px,9cqw,120px);min-height:clamp(60px,9cqw,120px);padding:clamp(0.3rem,0.6cqw,1rem);aspect-ratio:1;border-radius:50%;background:var(--brand-green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:var(--h3-size);font-weight:700;text-align:center;">核心概念</div>
       <!-- 连线区（SVG） -->
       <svg width="200" height="40" style="overflow:visible;">
         <line x1="50" y1="0" x2="0" y2="40" stroke="var(--divider)" stroke-width="1"/>
@@ -1450,8 +1450,8 @@
       </svg>
       <!-- 下级节点 -->
       <div style="display:flex;gap:clamp(2rem,6cqw,6rem);">
-        <div style="width:clamp(60px,8cqw,100px);height:clamp(60px,8cqw,100px);border-radius:50%;background:var(--accent-navy-soft);border:2px solid var(--accent-navy);color:var(--accent-navy-dark);display:flex;align-items:center;justify-content:center;font-size:var(--body-l1);font-weight:600;text-align:center;padding:0.2em;">模块A</div>
-        <div style="width:clamp(60px,8cqw,100px);height:clamp(60px,8cqw,100px);border-radius:50%;background:var(--brand-green-soft);border:2px solid var(--brand-green);color:var(--brand-green-dark);display:flex;align-items:center;justify-content:center;font-size:var(--body-l1);font-weight:600;text-align:center;padding:0.2em;">模块B</div>
+        <div style="min-width:clamp(44px,5cqw,60px);min-height:clamp(44px,5cqw,60px);padding:clamp(0.35em,0.6cqw,0.8em);aspect-ratio:1;border-radius:50%;background:var(--accent-navy-soft);border:2px solid var(--accent-navy);color:var(--accent-navy-dark);display:flex;align-items:center;justify-content:center;font-size:var(--body-l1);font-weight:600;text-align:center;">模块A</div>
+        <div style="min-width:clamp(44px,5cqw,60px);min-height:clamp(44px,5cqw,60px);padding:clamp(0.35em,0.6cqw,0.8em);aspect-ratio:1;border-radius:50%;background:var(--brand-green-soft);border:2px solid var(--brand-green);color:var(--brand-green-dark);display:flex;align-items:center;justify-content:center;font-size:var(--body-l1);font-weight:600;text-align:center;">模块B</div>
       </div>
     </div>
   </div>
@@ -1464,9 +1464,13 @@
 
 **规则**：
 - 中心圆用 `brand-green` 实底白字，下级圆用 `soft` 底+`border`+`dark` 字
-- 下级圆绿蓝交替
+- 下级圆绿蓝交替：奇数位 `accent-navy-soft`，偶数位 `brand-green-soft`
+- 节点圆形使用自适应尺寸：`min-width` + `min-height` + `aspect-ratio:1`，文字撑开时圆形自动扩大保持正圆
 - 连线用 SVG `<line>` 或 `<path>`，颜色 `var(--divider)`，宽度1px
-- 节点内文字简短（≤4字），详细说明放图例区或改用 Feature Grid
+- **两种排列变体**：
+  - 纵向（上→下）：外层 `display:flex;flex-direction:column;align-items:center`，层间用向下箭头SVG连接（适合3-6层）
+  - 横向（左→右）：外层 `display:flex;flex-direction:row;align-items:center;justify-content:center`，层间用右向箭头SVG连接（适合≤3层）
+- 节点内文字简短（≤4字为佳），超过时通过自适应圆自动扩大容纳
 
 ---
 
@@ -1493,7 +1497,7 @@
     <!-- 分割线 -->
     <div style="width:100%;height:1px;background:var(--divider);"></div>
     <!-- 下区：4个小编号卡 -->
-    <div class="reveal" style="display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(0.5rem,1cqw,1.2rem);">
+    <div class="reveal" style="display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(0.5rem,1cqw,1.2rem);">
       <div style="display:flex;gap:clamp(0.3rem,0.5cqw,0.5rem);align-items:flex-start;">
         <div style="flex-shrink:0;width:clamp(28px,2.8cqw,40px);height:clamp(28px,2.8cqw,40px);border-radius:8px;background:var(--brand-green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:var(--body-l2);font-weight:700;">01</div>
         <div><p style="font-size:var(--body-l1);font-weight:600;color:var(--text-primary);">标题</p><p style="font-size:var(--body-l2);color:var(--text-secondary);">简短说明</p></div>
@@ -1601,7 +1605,7 @@
 | 3 | 层级差异 | L21 Split 品字型(1上2下) | — | 上1大+下2小 |
 | 3 | 数字指标 | L14 Metric Row 3列 | — | 绿蓝绿交替顶线 |
 | 4 | 编号/功能 | L15 Feature Grid 2×2编号 | L15 Feature Grid 2×2图标 | 编号圆01-04 vs 图标圆 |
-| 4 | 数字指标 | L14 Metric Row 4列 | L3 KPI Hero 4卡 | 无框色线 vs 卡片框 |
+| 4 | 数字指标 | L14 Metric Row 2×2列 | L3 KPI Hero 2×2卡 | 无框色线 vs 卡片框 |
 | 4 | 混合内容 | L16 Metric+Highlight Mix | L21 Split 2+2上下 | 上数字下说明 |
 | 4 | 主次分明 | L21 Split 1+3(左大右小) | — | 5fr:4fr分栏 |
 | 4 | 数据对比 | L17 Chart Bar 4组 | L18 Chart H-Bar 4组 | 垂直柱 vs 水平条 |
