@@ -420,14 +420,12 @@ body { display: flex; align-items: center; justify-content: center; }
   box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
 }
 
+/* .slide 尺寸定义见 viewport-base.css — 以下仅覆盖布局细节 */
 .slide {
-  width: 100%;
-  height: 100%;                       /* = 100cqh = 16:9 */
-  aspect-ratio: 16 / 9;
   overflow: hidden;
   display: grid;
   grid-template-rows: auto 1fr auto;  /* header / body / footer */
-  row-gap: clamp(1rem, 2cqw, 2rem);
+  row-gap: var(--header-body-gap);
   padding: var(--slide-padding);
   padding-bottom: var(--footer-height);    /* 与 viewport-base.css 一致，仅为 logo+页码预留空间 */
   position: relative;

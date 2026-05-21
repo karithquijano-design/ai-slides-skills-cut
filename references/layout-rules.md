@@ -61,7 +61,7 @@
 **正确做法**：将其中一种模块样式改为纯背景卡片（仅有 `background` + `border-radius`，无边框线装饰），确保全页仅使用一种线装饰。
 
 **示例**：
-- 上行 Metric Row（border-top）+ 下行原竖线模块 → 下行改为纯背景卡片（去掉 border-left）
+- 上行 Metric Row（短装饰线）+ 下行原竖线模块 → 下行改为纯背景卡片（去掉 border-left）
 - 上行原竖线模块 + 下行 border-top 卡片 → 上行改为纯背景卡片
 
 **替代方案色值**：
@@ -322,9 +322,9 @@ Pipeline 步卡因天然结构（编号tag + 步名 + 1行描述）无法达到�
 
 | 上方模块 | 下方模块 | 间距值 |
 |---------|---------|-------|
-| Metric Row（border-top 指标卡） | 纯背景卡片 | `margin-top: var(--content-gap)` |
+| Metric Row（短装饰线指标卡） | 纯背景卡片 | `margin-top: var(--content-gap)` |
 | 数据表格（data-table） | Pipeline 步卡 | `margin-top: var(--content-gap)` |
-| Metric 指标行（border-top） | Highlight 卡片 | `margin-top: var(--content-gap)` |
+| Metric 指标行（短装饰线） | Highlight 卡片 | `margin-top: var(--content-gap)` |
 
 ### 判断标准
 

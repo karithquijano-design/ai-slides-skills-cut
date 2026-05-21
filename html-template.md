@@ -755,7 +755,7 @@ If user chose "No images" in Phase 1, skip entirely. If images were provided:
 - 竖线样式(border-left)≤3页
 - 横线装饰(accent bar/brand-rule/border-top)≤3页，允许封面+结尾+章节分隔页
 - 内容页禁止使用 `.brand-rule` 横线，改用 `.brand-dot` 小方块标记替代
-- Metric Row禁用 `border-top`，改用 `.line-fill-green/navy` 替代
+- Metric Row禁用 `border-top`，改用短装饰线（`<div>` 元素）替代
 
 **Table of Contents（目录页，≥8页强制）：**
 - ≥8页时封面后第2页必须为目录页
@@ -821,9 +821,9 @@ If user chose "No images" in Phase 1, skip entirely. If images were provided:
 - **色块内文字行距 1.5**：深绿底色块内文字 `line-height:1.5`，非全局 --line-height-body
 - **章节分隔页 grid-row:1/-1**：内部容器必须加 `grid-row:1/-1; height:100%` 跨满 slide 三行，否则色块负边距无法接底
 
-**Three New Module Styles（三种新模块样式，必须遵守）：**
+**New Module Styles（新版式模块，完整七种定义见 [references/module-styles.md](references/module-styles.md)）：**
 - **Highlight Box（高亮框）**：`border-left:3px` + 极浅底色，绿版(`--brand-green`+`--brand-green-ultra`)用于客户/产品，蓝版(`--accent-navy`+`--accent-navy-ultra`)用于数据/合规，禁止全绿
-- **Metric Row（无框大数字横排）**：无卡片边框，仅顶部2px色线+大数字，色线绿蓝交替(奇绿偶蓝)，数字颜色跟随色线
+- **Metric Row（无框大数字横排）**：无卡片边框，顶部短装饰线+大数字，色线绿蓝交替(奇绿偶蓝)，数字颜色跟随色线
 - **Feature Grid（图标+文字卡片）**：左图标圆+右文字，图标圆绿蓝交替(奇`--brand-green-soft`偶`--accent-navy-soft`)，禁止全绿
 
 **Layout Diversity Rules（版式多样性约束，NON-NEGOTIABLE）：**

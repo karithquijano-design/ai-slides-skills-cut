@@ -371,9 +371,11 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 8. **右栏容器居中 + 紧凑间距**：右栏容器使用 `display:flex;flex-direction:column;justify-content:center;gap:clamp(0.3rem,0.6cqw,0.8rem);`，与左栏同步垂直居中。禁止使用 `justify-content:space-between`（会导致钩子句与模块拉开、整体无法居中）
 9. **封面页/结尾页豁免**：仅封面页和结尾页可豁免此规则
 
-**侧边块溢出优化规则**（内容溢出时启用）：
+**侧边块溢出优化规则**（含主动触发器）：
 
-当右栏模块内容溢出时，按以下顺序降级字号与间距：
+**主动触发器**：当模块描述文字 ≥30字 时，**必须**在生成代码时直接应用以下降级参数，无需等待内容溢出。此规则防止参考代码默认 padding/gap 值偏大导致长文本内容截断。
+
+当右栏模块内容溢出时（或触发主动触发器时），按以下顺序降级字号与间距：
 
 - **模块标题** → `font-size:var(--body-size)`（从 h3-size 降1.5级），`line-height:1.5`
 - **模块描述** → `font-size:var(--body-l1)`（从 body-size 降1级），`line-height:1.5`
@@ -452,7 +454,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 | # | 样式 | 核心特征 | 典型场景 |
 |---|------|---------|---------|
 | 1 | **Highlight Box** | border-left 3px + 浅底，绿蓝双版 | 要点强调 |
-| 2 | **Metric Row** | 无框，顶部2px色线 + 大数字 | 轻量数字展示 |
+| 2 | **Metric Row** | 无框，顶部短装饰线 + 大数字 | 轻量数字展示 |
 | 3 | **Feature Grid** | 图标圆 + 标题 + 描述，2x2/3横排/5横排 | 功能特性介绍 |
 | 4 | **Chart Bar** | 纯CSS柱状图，绿蓝交替 | 3-6组数据对比 |
 | 5 | **Chart H-Bar** | 水平条形图 | 4-6项排名对比 |
@@ -540,21 +542,15 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 |-------|---------|---------|
 | `.brand-rule` 标题横线（无横线的封面/结尾页不计入） | 品牌绿小方块标记 | `<span class="brand-dot" style="display:inline-block;width:clamp(6px,0.6cqw,10px);height:clamp(6px,0.6cqw,10px);background:var(--brand-green);border-radius:1px;vertical-align:middle;margin-right:clamp(4px,0.4cqw,8px);"></span>` |
 | `.brand-rule` 标题横线 | 空分隔（仅加大标题与正文间距） | 删除 `.brand-rule` 元素，通过 `margin-bottom` 补偿间距 |
-| Metric Row / Tech Stack `border-top` 卡组顶线 | `border-left` 竖线 + 浅底填充 | `border-left:2px solid var(--brand-green);background:var(--brand-green-ultra);border-radius:var(--corner-radius);padding:clamp(0.5rem,1cqw,1rem);` |
 | Summary Closing 总结卡顶线 | 无顶线，仅浅底填充 | `background:var(--brand-green-ultra);border-radius:var(--corner-radius);padding:clamp(0.8rem,1.5cqw,1.5rem);` |
 | 底部补充块横线（执行引擎/流式输出等） | `border-left` 竖线 | `border-left:2px solid var(--color);background:var(--color-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.6rem,1.2cqw,1.2rem);` |
 
-**横线只允许在这 3 种场景出现**：
+**横线装饰允许场景**（横线装饰指 `border-top` 或 `.brand-rule`，内容页优先使用竖线/brand-dot/浅色填充替代）：
 1. **封面页** `.brand-rule` 标题装饰横线
 2. **Summary Closing 结尾总结页** `.brand-rule` + 总结卡顶线
 3. **章节分隔页** 可使用1条 `.brand-rule` 横线
 
-**除上述场景外，其余页面优先使用竖线/brand-dot/浅色填充等替代装饰。**
-- 标题下方的 `.brand-rule` 分隔横线
-- Metric Row 指标卡的 `border-top` 顶线
-- Tech Stack 技术栈卡的 `border-top` 顶线
-- 底部补充块的 `border-top` 横线
-- Summary 总结卡的 `border-top` 顶线（仅在 Summary Closing 页允许）
+**Metric Row** 使用短装饰线（`<div>` 元素）替代 `border-top`，详见 Metric Row 模块定义。
 
 ### 竖线装饰对齐与文字规则（速查，P1级）
 
@@ -683,7 +679,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - Two Column 双文字栏 **左右各仅2个模块**时：每个模块内的 `<p>` 描述段必须加 `flex:1;display:flex;align-items:center;`，使文字块纵向拉伸填充，禁止顶部对齐后留出底部空白
 - **Metric Row 页（仅4列无框数字）**：若仅有 1 行 anchor 句 + 4 列数字指标且无底部填充区块，判定为底部空白超标。必须在指标行下方补充 callout/数据表/趋势块，使其内容总字数≥120字
 - **装饰方向一致性（新增，P1级）**：同一页内禁止横线装饰和竖线装饰混用。
-  - Metric Row 使用 `border-top` 横线 → 底部填充只能使用横线装饰（`border-top` 色块、纯背景色块、无框数据表），**禁止 `border-left` 竖线**
+  - Metric Row 使用短装饰线（`<div>` 元素）→ 底部填充只能使用横线装饰（`border-top` 色块、纯背景色块、无框数据表），**禁止 `border-left` 竖线**
   - 竖线类版式（Highlight Box / Two Column / Comparison 使用 `border-left`）→ 底部填充只能使用竖线装饰，禁止 `border-top` 横线
   - 具体方案：Metric Row 底部填充改为 `border-top: 2px solid var(--brand-green)` + `background: var(--brand-green-ultra)` 的横线色块，或纯 `background` 色块，禁止使用 `border-left`
 - **所有内容页**（封面/结尾除外）：任意模块数≤3且非竖向堆叠的页，必须检查底部空白；超标则执行垂直拉伸填充；模块数≤2且字数<200字时按"内容量不足直接重构"处理

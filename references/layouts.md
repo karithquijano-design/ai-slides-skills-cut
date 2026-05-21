@@ -139,7 +139,7 @@
 |-------|------|------|
 | `.brand-rule` 标题横线 | 品牌绿小方块标记 | `<span class="brand-dot"></span>标题文字` |
 | `.brand-rule` 标题横线 | 空分隔（删除横线，加大间距） | 删除元素 + `margin-bottom:var(--content-gap)` 补偿 |
-| Metric Row `border-top` | `border-left` + 浅底填充 | `class="line-fill-green"` 或 `class="line-fill-navy"` |
+| Metric Row 短装饰线 | 纯背景色块 | `background:var(--brand-green-ultra);border-radius:var(--corner-radius)` |
 | Summary总结卡 `border-top` | 无顶线，仅浅底填充 | `background:var(--brand-green-ultra);border-radius:var(--corner-radius);padding:clamp(0.8rem,1.5cqw,1.5rem)` |
 
 ### J. 竖线装饰对齐规则（P1级强制规则）
@@ -860,9 +860,7 @@
 
 ## Layout 14：Metric Row（无框大数字横排）
 
-> **⚠️ 新规范（2025-05更新）**：Metric Row **禁止 border-top 全宽横线**，改用短装饰线（`<div>` 元素）+ 浅底色通铺 + 卡片内多行填充。详见 [references/module-styles.md](module-styles.md) Metric Row 节。以下模板代码仍使用旧版 border-top 样式，待更新。
-
-比 KPI Hero 更轻量的数字展示，无卡片边框，仅顶部色线+大数字。
+比 KPI Hero 更轻量的数字展示，无卡片边框，顶部短装饰线+大数字。
 
 ```html
 <section class="slide" data-density="normal">
@@ -874,25 +872,29 @@
   <div class="slide-body" style="margin-top:clamp(1rem,2cqw,2rem);">
     <div class="reveal" style="display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(0.5rem,1cqw,1.5rem);padding:clamp(0.75rem,1.5cqw,1.5rem) 0;">
       <!-- 奇数位：绿色 -->
-      <div style="display:flex;flex-direction:column;gap:0.2em;padding:clamp(0.6rem,1.2cqw,1.2rem);border-top:2px solid var(--brand-green);">
+      <div style="display:flex;flex-direction:column;gap:0.2em;padding:clamp(0.6rem,1.2cqw,1.2rem);">
+        <div style="width:clamp(130px,15cqw,240px);height:2px;background:var(--brand-green);"></div>
         <span style="font-size:clamp(1.2rem,2.3cqw,2.7rem);font-weight:800;color:var(--brand-green);line-height:1;font-family:var(--font-num,Manrope,sans-serif);">1,234</span>
         <span style="font-size:var(--small-size);color:var(--text-secondary);">指标名称</span>
         <span style="font-size:var(--small-size);color:var(--text-tertiary);">同比+12%</span>
       </div>
       <!-- 偶数位：蓝色 -->
-      <div style="display:flex;flex-direction:column;gap:0.2em;padding:clamp(0.6rem,1.2cqw,1.2rem);border-top:2px solid var(--accent-navy);">
+      <div style="display:flex;flex-direction:column;gap:0.2em;padding:clamp(0.6rem,1.2cqw,1.2rem);">
+        <div style="width:clamp(130px,15cqw,240px);height:2px;background:var(--accent-navy);"></div>
         <span style="font-size:clamp(1.2rem,2.3cqw,2.7rem);font-weight:800;color:var(--accent-navy);line-height:1;font-family:var(--font-num,Manrope,sans-serif);">5,678</span>
         <span style="font-size:var(--small-size);color:var(--text-secondary);">指标名称</span>
         <span style="font-size:var(--small-size);color:var(--text-tertiary);">环比+8%</span>
       </div>
       <!-- 奇数位：绿色 -->
-      <div style="display:flex;flex-direction:column;gap:0.2em;padding:clamp(0.6rem,1.2cqw,1.2rem);border-top:2px solid var(--brand-green);">
+      <div style="display:flex;flex-direction:column;gap:0.2em;padding:clamp(0.6rem,1.2cqw,1.2rem);">
+        <div style="width:clamp(130px,15cqw,240px);height:2px;background:var(--brand-green);"></div>
         <span style="font-size:clamp(1.2rem,2.3cqw,2.7rem);font-weight:800;color:var(--brand-green);line-height:1;font-family:var(--font-num,Manrope,sans-serif);">90%</span>
         <span style="font-size:var(--small-size);color:var(--text-secondary);">达标率</span>
         <span style="font-size:var(--small-size);color:var(--text-tertiary);">年度目标</span>
       </div>
       <!-- 偶数位：蓝色 -->
-      <div style="display:flex;flex-direction:column;gap:0.2em;padding:clamp(0.6rem,1.2cqw,1.2rem);border-top:2px solid var(--accent-navy);">
+      <div style="display:flex;flex-direction:column;gap:0.2em;padding:clamp(0.6rem,1.2cqw,1.2rem);">
+        <div style="width:clamp(130px,15cqw,240px);height:2px;background:var(--accent-navy);"></div>
         <span style="font-size:clamp(1.2rem,2.3cqw,2.7rem);font-weight:800;color:var(--accent-navy);line-height:1;font-family:var(--font-num,Manrope,sans-serif);">¥2.5M</span>
         <span style="font-size:var(--small-size);color:var(--text-secondary);">营收</span>
         <span style="font-size:var(--small-size);color:var(--text-tertiary);">季度累计</span>
@@ -906,16 +908,16 @@
 
 **Metric Row 视觉填充规则**：
 - 仅4个单行指标时，内容量约80-100字，页面高度填充率不足50%，禁止仅放4列数字
-- **装饰方向一致性规则（P1级）**：Metric Row 使用 `border-top` 横线装饰，底部填充物**必须使用横线装饰，禁止使用 `border-left` 竖线**。禁止同一页横竖线混用
+- **装饰方向一致性规则（P1级）**：Metric Row 使用短装饰线（`<div>` 元素），底部填充物**必须使用横线装饰，禁止使用 `border-left` 竖线**。禁止同一页横竖线混用
 - 必须选以下填充方案之一（三选一）：
-  **① 加底部横线色块**：在指标行下方增加2个横线趋势块，使用 `border-top` 横线替代竖线，如——
+  **① 加底部背景色块**：在指标行下方增加2个浅底色趋势块（无 border-top），如——
   ```html
   <div style="display:flex;gap:var(--section-gap);flex:1;">
-    <div style="flex:1;border-top:2px solid var(--brand-green);background:var(--brand-green-ultra);border-radius:var(--corner-radius);padding:clamp(0.6rem,1.2cqw,1.2rem);display:flex;flex-direction:column;justify-content:center;">
+    <div style="flex:1;background:var(--brand-green-ultra);border-radius:var(--corner-radius);padding:clamp(0.6rem,1.2cqw,1.2rem);display:flex;flex-direction:column;justify-content:center;">
       <p style="font-size:var(--body-l1);font-weight:600;color:var(--brand-green-dark);margin-bottom:clamp(0.1rem,0.2cqw,0.2rem);">趋势标题</p>
       <p style="font-size:var(--small-size);color:var(--text-secondary);line-height:1.5;">趋势说明文字≥20字</p>
     </div>
-    <div style="flex:1;border-top:2px solid var(--accent-navy);background:var(--accent-navy-ultra);border-radius:var(--corner-radius);padding:clamp(0.6rem,1.2cqw,1.2rem);display:flex;flex-direction:column;justify-content:center;">
+    <div style="flex:1;background:var(--accent-navy-ultra);border-radius:var(--corner-radius);padding:clamp(0.6rem,1.2cqw,1.2rem);display:flex;flex-direction:column;justify-content:center;">
       <p style="font-size:var(--body-l1);font-weight:600;color:var(--accent-navy-dark);margin-bottom:clamp(0.1rem,0.2cqw,0.2rem);">趋势标题</p>
       <p style="font-size:var(--small-size);color:var(--text-secondary);line-height:1.5;">趋势说明文字≥20字</p>
     </div>
@@ -1082,22 +1084,26 @@
   <div class="slide-body">
     <!-- 上区（约1/3）：Metric Row 4个指标 -->
     <div class="reveal" style="display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(0.5rem,1cqw,1.5rem);">
-      <div style="padding:clamp(0.6rem,1.2cqw,1.2rem);border-top:2px solid var(--brand-green);">
+      <div style="padding:clamp(0.6rem,1.2cqw,1.2rem);">
+        <div style="width:clamp(130px,15cqw,180px);height:2px;background:var(--brand-green);margin-bottom:0.3em;"></div>
         <span style="font-size:clamp(1.2rem,2.3cqw,2.7rem);font-weight:800;color:var(--brand-green);line-height:1;font-family:'Manrope',sans-serif;">指标1</span>
         <p style="font-size:var(--body-l1);color:var(--text-secondary);margin-top:0.2em;">指标说明</p>
         <p style="font-size:var(--small-size);color:var(--text-tertiary);">副说明</p>
       </div>
-      <div style="padding:clamp(0.6rem,1.2cqw,1.2rem);border-top:2px solid var(--accent-navy);">
+      <div style="padding:clamp(0.6rem,1.2cqw,1.2rem);">
+        <div style="width:clamp(130px,15cqw,180px);height:2px;background:var(--accent-navy);margin-bottom:0.3em;"></div>
         <span style="font-size:clamp(1.2rem,2.3cqw,2.7rem);font-weight:800;color:var(--accent-navy);line-height:1;font-family:'Manrope',sans-serif;">指标2</span>
         <p style="font-size:var(--body-l1);color:var(--text-secondary);margin-top:0.2em;">指标说明</p>
         <p style="font-size:var(--small-size);color:var(--text-tertiary);">副说明</p>
       </div>
-      <div style="padding:clamp(0.6rem,1.2cqw,1.2rem);border-top:2px solid var(--brand-green);">
+      <div style="padding:clamp(0.6rem,1.2cqw,1.2rem);">
+        <div style="width:clamp(130px,15cqw,180px);height:2px;background:var(--brand-green);margin-bottom:0.3em;"></div>
         <span style="font-size:clamp(1.2rem,2.3cqw,2.7rem);font-weight:800;color:var(--brand-green);line-height:1;font-family:'Manrope',sans-serif;">指标3</span>
         <p style="font-size:var(--body-l1);color:var(--text-secondary);margin-top:0.2em;">指标说明</p>
         <p style="font-size:var(--small-size);color:var(--text-tertiary);">副说明</p>
       </div>
-      <div style="padding:clamp(0.6rem,1.2cqw,1.2rem);border-top:2px solid var(--accent-navy);">
+      <div style="padding:clamp(0.6rem,1.2cqw,1.2rem);">
+        <div style="width:clamp(130px,15cqw,180px);height:2px;background:var(--accent-navy);margin-bottom:0.3em;"></div>
         <span style="font-size:clamp(1.2rem,2.3cqw,2.7rem);font-weight:800;color:var(--accent-navy);line-height:1;font-family:'Manrope',sans-serif;">指标4</span>
         <p style="font-size:var(--body-l1);color:var(--text-secondary);margin-top:0.2em;">指标说明</p>
         <p style="font-size:var(--small-size);color:var(--text-tertiary);">副说明</p>
@@ -1260,40 +1266,48 @@
   </div>
   <div class="slide-body" style="display:flex;flex-direction:column;gap:var(--content-gap);flex:1;">
     <p class="reveal hook-sentence" style="font-size:var(--body-l1);color:var(--text-secondary);line-height:var(--line-height-body);">从[痛点]到[解决方案]，具体内容...</p>
-    <div class="reveal" style="display:flex;align-items:flex-end;gap:clamp(1rem,2cqw,2rem);flex:1;padding:clamp(0.5rem,1cqw,1rem) 0;min-height:clamp(150px,28cqh,260px);">
+    <!-- ⚠️ 必须使用 align-items:stretch + flex wrapper（不可用 align-items:flex-end——flex-end 使柱列不拉伸，子元素 height:% 无法解析，柱条不可见） -->
+    <div class="reveal" style="display:flex;gap:clamp(1rem,2cqw,2rem);align-items:stretch;flex:1;min-height:clamp(150px,28cqh,260px);">
       <!-- 柱1：绿色 -->
-      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:clamp(0.3rem,0.6cqw,0.6rem);">
-        <span style="font-size:var(--body-l2);font-weight:700;color:var(--brand-green);">85%</span>
-        <div style="width:100%;max-width:clamp(40px,6cqw,80px);height:70%;background:var(--brand-green);border-radius:var(--corner-radius) var(--corner-radius) 0 0;
-          style="transition:height 0.3s ease;"></div>
-        <span style="font-size:var(--small-size);color:var(--text-secondary);">Q1</span>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;">
+        <span style="font-size:var(--h3-size);font-weight:700;color:var(--brand-green);">85%</span>
+        <div style="flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;">
+          <div style="width:100%;max-width:clamp(40px,6cqw,80px);height:70%;background:var(--brand-green);border-radius:var(--corner-radius) var(--corner-radius) 0 0;"></div>
+        </div>
+        <span style="font-size:var(--body-l1);color:var(--text-secondary);">Q1</span>
       </div>
       <!-- 柱2：蓝色 -->
-      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:clamp(0.3rem,0.6cqw,0.6rem);">
-        <span style="font-size:var(--body-l2);font-weight:700;color:var(--accent-navy);">67%</span>
-        <div style="width:100%;max-width:clamp(40px,6cqw,80px);height:55%;background:var(--accent-navy);border-radius:var(--corner-radius) var(--corner-radius) 0 0;"></div>
-        <span style="font-size:var(--small-size);color:var(--text-secondary);">Q2</span>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;">
+        <span style="font-size:var(--h3-size);font-weight:700;color:var(--accent-navy);">67%</span>
+        <div style="flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;">
+          <div style="width:100%;max-width:clamp(40px,6cqw,80px);height:55%;background:var(--accent-navy);border-radius:var(--corner-radius) var(--corner-radius) 0 0;"></div>
+        </div>
+        <span style="font-size:var(--body-l1);color:var(--text-secondary);">Q2</span>
       </div>
       <!-- 柱3：绿色 -->
-      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:clamp(0.3rem,0.6cqw,0.6rem);">
-        <span style="font-size:var(--body-l2);font-weight:700;color:var(--brand-green);">92%</span>
-        <div style="width:100%;max-width:clamp(40px,6cqw,80px);height:80%;background:var(--brand-green);border-radius:var(--corner-radius) var(--corner-radius) 0 0;"></div>
-        <span style="font-size:var(--small-size);color:var(--text-secondary);">Q3</span>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;">
+        <span style="font-size:var(--h3-size);font-weight:700;color:var(--brand-green);">92%</span>
+        <div style="flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;">
+          <div style="width:100%;max-width:clamp(40px,6cqw,80px);height:80%;background:var(--brand-green);border-radius:var(--corner-radius) var(--corner-radius) 0 0;"></div>
+        </div>
+        <span style="font-size:var(--body-l1);color:var(--text-secondary);">Q3</span>
       </div>
       <!-- 柱4：蓝色 -->
-      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:clamp(0.3rem,0.6cqw,0.6rem);">
-        <span style="font-size:var(--body-l2);font-weight:700;color:var(--accent-navy);">78%</span>
-        <div style="width:100%;max-width:clamp(40px,6cqw,80px);height:65%;background:var(--accent-navy);border-radius:var(--corner-radius) var(--corner-radius) 0 0;"></div>
-        <span style="font-size:var(--small-size);color:var(--text-secondary);">Q4</span>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;">
+        <span style="font-size:var(--h3-size);font-weight:700;color:var(--accent-navy);">78%</span>
+        <div style="flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;">
+          <div style="width:100%;max-width:clamp(40px,6cqw,80px);height:65%;background:var(--accent-navy);border-radius:var(--corner-radius) var(--corner-radius) 0 0;"></div>
+        </div>
+        <span style="font-size:var(--body-l1);color:var(--text-secondary);">Q4</span>
       </div>
     </div>
-    <!-- 底部趋势色块（装饰方向一致性：仅用横线，禁止border-left竖线） -->
+    <!-- 底部趋势色块（Chart Bar 无横竖线装饰，底部用竖线色块补充，与竖向柱体方向一致） -->
     <div class="reveal" style="display:flex;gap:var(--section-gap);">
-      <div style="flex:1;border-top:2px solid var(--brand-green);background:var(--brand-green-ultra);border-radius:var(--corner-radius);padding:clamp(0.6rem,1.2cqw,1.2rem);">
+      <div style="flex:1;border-left:3px solid var(--brand-green);background:var(--brand-green-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.6rem,1.2cqw,1.2rem);">
         <p style="font-size:var(--body-l1);font-weight:600;color:var(--brand-green-dark);margin-bottom:clamp(0.1rem,0.2cqw,0.2rem);">趋势标题</p>
         <p style="font-size:var(--small-size);color:var(--text-secondary);line-height:1.5;">趋势说明文字≥20字</p>
       </div>
-      <div style="flex:1;border-top:2px solid var(--accent-navy);background:var(--accent-navy-ultra);border-radius:var(--corner-radius);padding:clamp(0.6rem,1.2cqw,1.2rem);">
+      <div style="flex:1;border-left:3px solid var(--accent-navy);background:var(--accent-navy-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.6rem,1.2cqw,1.2rem);">
         <p style="font-size:var(--body-l1);font-weight:600;color:var(--accent-navy-dark);margin-bottom:clamp(0.1rem,0.2cqw,0.2rem);">对比标题</p>
         <p style="font-size:var(--small-size);color:var(--text-secondary);line-height:1.5;">对比说明文字≥20字</p>
       </div>
