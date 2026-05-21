@@ -10,9 +10,10 @@
 
 | 页面类型 | 底板样式 | 布局 | 说明 |
 |---------|---------|------|------|
-| 封面页 | 左白右绿 | `grid-template-columns:7fr 4fr;grid-row:1/-1;height:100%` | 左侧白色区放标题，右侧品牌绿(#00A758)放关键词/要点 |
-| 章节分隔页 | 纯白底板 | `slide-header` 居中，`grid-row:1/-1;height:100%;padding:0;margin:auto` | 品牌绿色标题 + brand-rule + 副标题，纯白底无装饰 |
-| 结尾页 | 左白右绿 | `grid-template-columns:7fr 4fr;grid-row:1/-1;height:100%` | 左侧白色区放感谢语，右侧品牌绿放核心价值总结 |
+| 封面页(右绿版式) | 左白右绿 | `grid-template-columns:7fr 4fr;grid-row:1/-1;height:100%;overflow:hidden` | 左侧白色区放标题，右侧品牌绿(#00A758)放关键词/要点。不可设 padding:0，右侧绿色块使用负边距接顶接底 |
+| 章节分隔页(纯白) | 纯白底板 | `slide-header` 居中，`grid-row:1/-1;height:100%;padding:0;overflow:hidden;margin:auto` | 品牌绿色标题 + brand-rule + 副标题，纯白底无装饰，无绿色块 |
+| 章节分隔页(左右版式) | 左白右绿 | `grid-template-columns:7fr 4fr;grid-row:1/-1;height:100%;overflow:hidden` | 左侧文字区，右侧品牌绿色块。不可设 padding:0，右侧绿色块使用负边距接顶接底 |
+| 结尾页(右绿版式) | 左白右绿 | `grid-template-columns:7fr 4fr;grid-row:1/-1;height:100%;overflow:hidden` | 左侧白色区放感谢语，右侧品牌绿放核心价值总结。不可设 padding:0 |
 | 内容页 | 纯白底板 | 标准 slide-body 布局 | — |
 
 ### 绿色色块实现规范

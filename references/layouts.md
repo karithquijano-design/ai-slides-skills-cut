@@ -106,7 +106,7 @@
 6. **右栏模块质量要求**：每个模块必须含 h3-size 标题 + body-size 正文描述（≥30字），禁止单句短文字。格式：`<p style="font-size:var(--h3-size);...">标题</p><p style="font-size:var(--body-size);...">描述...</p>`
 7. **右栏模块交替背景色+竖线色**：3个竖排模块交替——第1个透明背景+绿竖线、第2个 `background: var(--accent-navy-ultra)`（浅蓝底）+蓝竖线、第3个透明背景+绿竖线，形成"绿→蓝→绿"视觉节奏。>3个模块继续交替。禁止全绿竖线或全蓝竖线。
 8. **色块对侧文字垂直居中**：左栏侧边块与右栏文字模块，两侧内容均需 `justify-content:center` 垂直居中，使文字与色块垂直中轴对齐
-9. **多排模块行间距增大+末行贴近底部**：≥2排模块时 `row-gap:var(--section-gap); column-gap:var(--content-gap);`，容器用 `flex;column;justify-content:space-between` 使末行贴近底部
+9. **多排模块行间距增大+末行贴近底部**【不适用于右栏竖排3框】：≥2排模块时 `row-gap:var(--section-gap); column-gap:var(--content-gap);`，容器用 `flex;column;justify-content:space-between` 使末行贴近底部。**此规则仅适用于 grid 多行（2+行）布局，不适用于右栏3框竖向堆叠的单列布局**——单列竖排必须用 `justify-content:center` 居中（见规则#8）
 10. **竖线对齐+等长+行间颜色交替**：同行竖线必须 `align-items:stretch` 等高对齐，行内统一色，行间交替——奇数行 `var(--brand-green)`，偶数行 `var(--accent-navy)`（绿蓝对比更鲜明）
 11. **混合展示方式间距增大**：同一页≥2种展示方式时，不同样式区域间距用 `var(--section-gap)`，同样式内间距用 `var(--content-gap)`
 12. 封面/章节分隔/结尾页豁免
@@ -486,18 +486,18 @@
     <!-- 流程组1 -->
     <div class="reveal">
       <p style="font-size:var(--small-size);color:var(--brand-green);margin-bottom:clamp(0.5rem,1cqw,1rem);">阶段一 · Phase 1</p>
-      <div style="display:flex;gap:clamp(0.8rem,1.5cqw,1.5rem);">
-        <div class="reveal" data-anim="step" style="flex:1;display:flex;flex-direction:column;gap:clamp(0.3rem,0.5cqw,0.5rem);padding:clamp(0.8rem,1.5cqw,1.5rem);background:var(--card-bg);border:var(--card-border);border-radius:var(--corner-radius);">
+      <div style="display:flex;gap:clamp(0.8rem,1.5cqw,1.5rem);flex:1;">
+        <div class="reveal" data-anim="step" style="flex:1;display:flex;flex-direction:column;gap:clamp(0.3rem,0.5cqw,0.5rem);padding:clamp(0.8rem,1.5cqw,1.5rem);background:var(--card-bg);border:var(--card-border);border-radius:var(--corner-radius);justify-content:center;">
           <span class="tag" style="align-self:flex-start;">01</span>
           <p style="font-size:var(--subtitle-size);font-weight:600;color:var(--text-primary);">步骤名称</p>
           <p style="font-size:var(--body-size);color:var(--text-secondary);">步骤说明</p>
         </div>
-        <div class="reveal" data-anim="step" style="flex:1;display:flex;flex-direction:column;gap:clamp(0.3rem,0.5cqw,0.5rem);padding:clamp(0.8rem,1.5cqw,1.5rem);background:var(--card-bg);border:var(--card-border);border-radius:var(--corner-radius);">
+        <div class="reveal" data-anim="step" style="flex:1;display:flex;flex-direction:column;gap:clamp(0.3rem,0.5cqw,0.5rem);padding:clamp(0.8rem,1.5cqw,1.5rem);background:var(--card-bg);border:var(--card-border);border-radius:var(--corner-radius);justify-content:center;">
           <span class="tag" style="align-self:flex-start;">02</span>
           <p style="font-size:var(--subtitle-size);font-weight:600;color:var(--text-primary);">步骤名称</p>
           <p style="font-size:var(--body-size);color:var(--text-secondary);">步骤说明</p>
         </div>
-        <div class="reveal" data-anim="step" style="flex:1;display:flex;flex-direction:column;gap:clamp(0.3rem,0.5cqw,0.5rem);padding:clamp(0.8rem,1.5cqw,1.5rem);background:var(--card-bg);border:var(--card-border);border-radius:var(--corner-radius);">
+        <div class="reveal" data-anim="step" style="flex:1;display:flex;flex-direction:column;gap:clamp(0.3rem,0.5cqw,0.5rem);padding:clamp(0.8rem,1.5cqw,1.5rem);background:var(--card-bg);border:var(--card-border);border-radius:var(--corner-radius);justify-content:center;">
           <span class="tag" style="align-self:flex-start;">03</span>
           <p style="font-size:var(--subtitle-size);font-weight:600;color:var(--text-primary);">步骤名称</p>
           <p style="font-size:var(--body-size);color:var(--text-secondary);">步骤说明</p>
@@ -788,8 +788,8 @@
       </ul>
     </div>
     <!-- 右栏：3个竖线高亮框竖向堆叠（交替背景色+竖线色） -->
-    <div style="display:flex;flex-direction:column;gap:var(--content-gap);justify-content:space-between;">
-      <p class="reveal" style="font-size:var(--body-l1);color:var(--text-secondary);line-height:1.6;margin-bottom:clamp(0.2rem,0.5cqw,0.5rem);">Anchor钩子句：从[痛点]到[解决方案]，具体内容...</p>
+    <div style="display:flex;flex-direction:column;gap:clamp(0.3rem,0.6cqw,0.8rem);justify-content:center;">
+      <p class="reveal" style="font-size:var(--body-l1);color:var(--text-secondary);line-height:1.5;margin-bottom:0;">Anchor钩子句：从[痛点]到[解决方案]，具体内容...</p>
       <!-- 模块1：透明背景+绿竖线 -->
       <div class="reveal" style="border-left:3px solid var(--brand-green);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.7rem,1.2cqw,1.4rem) clamp(0.9rem,1.4cqw,1.6rem);">
         <p style="font-size:var(--h3-size);color:var(--brand-green-dark);font-weight:600;line-height:1.6;margin-bottom:clamp(0.2rem,0.4cqw,0.4rem);">模块标题一</p>
@@ -814,8 +814,21 @@
 - 左侧边块内必须有 h3-size 小标题 + ul>li 列表（≥3条），禁止纯色块
 - 右侧每个模块必须含 h3-size 标题 + body-size 正文描述段（≥30字），禁止单句短文字
 - 右侧模块竖线颜色和背景色交替：奇数位透明+绿竖线，偶数位浅蓝底(`accent-navy-ultra`)+蓝竖线
-- 右栏容器使用 `justify-content:space-between` 使内容均匀分布，末行贴近底部
+- 右栏容器使用 `justify-content:center` 使内容垂直居中（与左侧色块中轴对齐），禁止 `space-between`（会导致钩子句与模块拉开、整体无法居中）
 - 左右两侧内容均需 `justify-content:center` 垂直居中，使文字与色块垂直中轴对齐
+
+**侧边块溢出优化规则**（P0级强制，内容溢出时启用）：
+
+当右栏模块标题/描述超出容器高度导致溢出时，按以下顺序降级字号与间距：
+
+1. **模块标题降级**：`font-size:var(--body-size)`（从原 h3-size 降1.5级），`line-height:1.5`
+2. **模块描述降级**：`font-size:var(--body-l1)`（从原 body-size 降1级），`line-height:1.5`
+3. **侧边栏列表降级**：`font-size:var(--body-l2)`（从原 body-l1 降1级）
+4. **侧边栏标题降级**：`font-size:var(--body-size)`（从原 h3-size 降1.5级）
+5. **模块内距收窄**：padding 改用 `clamp(0.5rem,0.8cqw,1rem) clamp(0.7rem,1.2cqw,1.4rem)`（原值收窄约28%）
+6. **模块内 gap 收窄**：标题与描述间距 `clamp(0.1rem,0.2cqw,0.3rem)`
+
+注意：此6条规则仅在内容溢出判定成立时启用（文字总高超过容器可用高度90%），正常内容使用标准字号。钩子句字号固定为 `var(--body-l1)` 不参与降级。
 
 **2模块变体**：仅2个要点时，禁止并排放置（必导致底部大面积空白）。应选用以下方案之一：
 - **凑3框（推荐）**：补第3个完整模块（h3标题 + p描述段）凑成3框，使用标准纵向3框模板。补的内容必须与主题相关，可选择：①数据型callout（含关键数字/指标）②引用型总结（共性提炼）③增值说明（主题下第三维信息）。禁止纯色块或单句短文字
@@ -846,6 +859,8 @@
 ---
 
 ## Layout 14：Metric Row（无框大数字横排）
+
+> **⚠️ 新规范（2025-05更新）**：Metric Row **禁止 border-top 全宽横线**，改用短装饰线（`<div>` 元素）+ 浅底色通铺 + 卡片内多行填充。详见 [references/module-styles.md](module-styles.md) Metric Row 节。以下模板代码仍使用旧版 border-top 样式，待更新。
 
 比 KPI Hero 更轻量的数字展示，无卡片边框，仅顶部色线+大数字。
 
@@ -1047,6 +1062,8 @@
 - 结论卡片文字左对齐，标题颜色跟随顶线颜色
 - 下方结论区与上方感谢语之间保持 `margin-top: clamp(1rem,2cqw,2rem)` 间距
 - 结论条数固定3条；若结论为2条，改用 `repeat(2,1fr)` 并加宽卡片
+- **左白区域文字居中**：使用 `display:grid; place-items:center; height:100%;` 确保内容水平垂直居中，内层容器加 `text-align:center;`
+- **右绿区域延伸至底部**：使用 `margin-bottom: calc(-1 * var(--footer-height))` 突破页脚区域
 
 ---
 
@@ -1160,7 +1177,7 @@
 
 ```html
 <div style="display:flex;align-items:center;gap:8px;position:absolute;left:var(--slide-padding);bottom:var(--slide-padding);">
-  <img src="data:image/png;base64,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" alt="中宏保险" style="max-height:clamp(28px,4cqh,44px);width:auto;">
+  <img src="data:image/png;base64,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" alt="中宏保险" style="max-height:clamp(28px,4cqh,44px);width:auto;">
   <b style="display:inline-block;vertical-align:middle;">
     <span style="display:block;font-size:clamp(12px,1.6cqw,18px);color:#00A758;font-weight:bold;letter-spacing:2px;">中宏保险</span>
     <span style="display:block;font-size:clamp(6px,0.7cqw,8px);color:#00A758;font-weight:normal;">MANULIFE-SINOCHEM</span>
@@ -1442,7 +1459,7 @@
     <p class="reveal hook-sentence" style="font-size:var(--body-l1);color:var(--text-secondary);line-height:var(--line-height-body);">从[痛点]到[解决方案]，具体内容...</p>
     <!-- 中心节点 -->
     <div class="reveal" style="display:flex;flex-direction:column;align-items:center;gap:clamp(0.5rem,1cqw,1rem);">
-      <div style="min-width:clamp(60px,9cqw,120px);min-height:clamp(60px,9cqw,120px);padding:clamp(0.3rem,0.6cqw,1rem);aspect-ratio:1;border-radius:50%;background:var(--brand-green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:var(--h3-size);font-weight:700;text-align:center;">核心概念</div>
+      <div style="min-width:clamp(60px,9cqw,120px);min-height:clamp(60px,9cqw,120px);padding:clamp(0.3rem,0.6cqw,1rem);aspect-ratio:1;border-radius:50%;background:var(--brand-green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:min(var(--h3-size),clamp(1.4rem,1.8cqw,2.4rem));font-weight:700;text-align:center;overflow:hidden;">核心概念</div>
       <!-- 连线区（SVG） -->
       <svg width="200" height="40" style="overflow:visible;">
         <line x1="50" y1="0" x2="0" y2="40" stroke="var(--divider)" stroke-width="1"/>
@@ -1450,8 +1467,8 @@
       </svg>
       <!-- 下级节点 -->
       <div style="display:flex;gap:clamp(2rem,6cqw,6rem);">
-        <div style="min-width:clamp(44px,5cqw,60px);min-height:clamp(44px,5cqw,60px);padding:clamp(0.35em,0.6cqw,0.8em);aspect-ratio:1;border-radius:50%;background:var(--accent-navy-soft);border:2px solid var(--accent-navy);color:var(--accent-navy-dark);display:flex;align-items:center;justify-content:center;font-size:var(--body-l1);font-weight:600;text-align:center;">模块A</div>
-        <div style="min-width:clamp(44px,5cqw,60px);min-height:clamp(44px,5cqw,60px);padding:clamp(0.35em,0.6cqw,0.8em);aspect-ratio:1;border-radius:50%;background:var(--brand-green-soft);border:2px solid var(--brand-green);color:var(--brand-green-dark);display:flex;align-items:center;justify-content:center;font-size:var(--body-l1);font-weight:600;text-align:center;">模块B</div>
+        <div style="min-width:clamp(44px,5cqw,60px);min-height:clamp(44px,5cqw,60px);padding:clamp(0.35em,0.6cqw,0.8em);aspect-ratio:1;border-radius:50%;background:var(--accent-navy-soft);border:2px solid var(--accent-navy);color:var(--accent-navy-dark);display:flex;align-items:center;justify-content:center;font-size:min(var(--body-l1),clamp(1.0rem,1.2cqw,1.6rem));font-weight:600;text-align:center;overflow:hidden;">模块A</div>
+        <div style="min-width:clamp(44px,5cqw,60px);min-height:clamp(44px,5cqw,60px);padding:clamp(0.35em,0.6cqw,0.8em);aspect-ratio:1;border-radius:50%;background:var(--brand-green-soft);border:2px solid var(--brand-green);color:var(--brand-green-dark);display:flex;align-items:center;justify-content:center;font-size:min(var(--body-l1),clamp(1.0rem,1.2cqw,1.6rem));font-weight:600;text-align:center;overflow:hidden;">模块B</div>
       </div>
     </div>
   </div>

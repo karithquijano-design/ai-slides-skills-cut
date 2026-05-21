@@ -30,6 +30,10 @@
 
 **自检**：逐页目视确认LOGO存在且位置一致。在浏览器中打开HTML，逐页翻看，确认每页左下角都有LOGO。缺失=整页报废。
 
+**base64 数据完整性自检（P0）**：验证 HTML 中 LOGO 的 base64 解码后与 `assets/logo.png` 大小一致。
+- 命令行自检：`grep -oP 'data:image/png;base64,\K[^"]+' 输出.html | base64 -d | wc -c`，结果应与 `wc -c assets/logo.png` 一致
+- 如不一致，说明 base64 数据损坏或截断，必须修复后再交付
+
 ### 0-4. 非无衬线字体
 
 **现象**：使用了衬线字体、艺术字、手写体
@@ -214,6 +218,9 @@
   [ ] 门禁5-Anchor钩子句：所有内容页开头有"从...到..."钩子句，纯事实开头的页面≤30%
   [ ] 门禁6-版式计数注释：每页末尾有 `<!-- 当前版式: ... -->` 注释
   [ ] 门禁7-标题断行：单行优先（≤10字内容页标题禁止分行），无单字行，两行差≤3字，断点在语义边界
+  [ ] 门禁8-防溢出：所有 padding:0 的 slide 已加 overflow:hidden
+  [ ] 门禁9-圆形不溢出：圆形节点内文字实际宽度 ≤ 圆有效直径 × 0.9（以 cqw 为基准估算）
+  [ ] 门禁10-Flex填充：所有模块卡片内的描述段使用了 flex:1 填充剩余空间
 
 品牌VI
   [ ] 所有页面底色为纯白 #ffffff
@@ -327,5 +334,8 @@
   [ ] 所有内部尺寸用 cqw/cqh
   [ ] 图片有 max-height 限制
   [ ] prefers-reduced-motion 支持
+  [ ] CSS 顶部有 `* { margin:0; padding:0; box-sizing:border-box; }` 通用重置
+  [ ] `.deck` 已隐藏滚动条（scrollbar-width:none + ::-webkit-scrollbar { display:none }）
+  [ ] 1280×720 最小视口下无内容溢出
   [ ] 键盘导航可用
 ```

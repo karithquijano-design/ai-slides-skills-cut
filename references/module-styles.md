@@ -21,12 +21,17 @@
 
 比 KPI Hero 更轻量的数字展示——
 
-- 无卡片边框，仅顶部2px色线 + 大数字 + 标签 + 副标签
-- 色线绿蓝交替：奇数位 `border-top: 2px solid var(--brand-green)`，偶数位 `border-top: 2px solid var(--accent-navy)`
+- 浅底色通铺（奇数位 `background: var(--brand-green-ultra)`，偶数位 `background: var(--accent-navy-ultra)`），卡片内无色块隔断
+- 顶部**短装饰线**（`width: clamp(130px, 15cqw, 240px); height: 2px`），绿蓝交替
+- 短线长度匹配该卡片内最长文字行宽度
 - 数字颜色跟随色线：奇数 `color: var(--brand-green)`，偶数 `color: var(--accent-navy)`
 - 数字字号：`font-size: clamp(1.2rem, 2.3cqw, 2.7rem); font-weight: 800`
 - 布局：3列用 `repeat(3,1fr)`，4列**必须**用 `repeat(2,1fr)`（2×2），禁止 `repeat(4,1fr)` 单排横排
-- 4个指标的页面底部必须加填充区块（callout/数据表/趋势块），使总字数≥120字
+- **禁止 border-top 全宽横线**，禁止纯文字一行到底
+- **4指标填充规则（二选一）**：
+  a) 底部独立填充块 — 空间充裕时，在指标网格下方加 callout/数据块使总字数≥120字
+  b) 卡片内填充 — 每项指标卡片内嵌入≥2行填充文字（总字数≥120字），浅色底保持连续
+  优先方案 a，网格占满 slide-body 空间时改方案 b
 
 ### 3. Feature Grid（图标+文字卡片）
 
@@ -47,12 +52,55 @@
 
 ### 4. Chart Bar（纯CSS柱状图）— Layout 17
 
-垂直柱状图，用于3-6组数据对比——
+垂直柱状图，用于3-6组数据对比。**注意：容器不可用 `align-items:flex-end`**（flex-end 使柱列不拉伸 → 子元素 `height:%` 无法解析 → 柱条不可见），必须使用 `align-items:stretch` + flex wrapper 实现底部对齐。
 
-- 柱体绿蓝交替（奇绿偶蓝），高度用百分比表示数据比例
-- 容器：`display:flex; align-items:flex-end; gap:clamp(1rem,2cqw,2rem);`
-- 柱体：`max-width:clamp(40px,6cqw,80px); border-radius:var(--corner-radius) var(--corner-radius) 0 0;`
-- 柱顶数值标注 + 底部标签（`var(--small-size)`）+ 底部趋势色块（仅 `border-top` 横线，禁止竖线）
+**容器结构：**
+```html
+<div style="display:flex;gap:clamp(1rem,2cqw,2rem);align-items:stretch;flex:1;">
+  <!-- 每条柱 -->
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;">
+    <span style="font-size:var(--h3-size);font-weight:700;">数值</span>
+    <div style="flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;">
+      <div style="width:100%;max-width:clamp(40px,6cqw,80px);height:X%;border-radius:var(--corner-radius) var(--corner-radius) 0 0;"></div>
+    </div>
+    <span style="font-size:var(--body-size);">标签</span>
+  </div>
+</div>
+```
+`flex:1` 的内层容器使 `height:X%` 有确定父高度可正确解析，`justify-content:flex-end` 将柱条推到底部。
+
+**两组对比布局（Before/After 常见场景）：**
+```html
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(0.8rem,1.5cqw,1.8rem);flex:1;">
+  <!-- 左组 -->
+  <div style="display:flex;flex-direction:column;gap:clamp(0.3rem,0.5cqw,0.6rem);">
+    <p style="font-size:var(--h2-size);font-weight:600;">组标题A</p>
+    <div style="display:flex;gap:clamp(1rem,2cqw,2rem);align-items:stretch;flex:1;">
+      <!-- 柱列同上 -->
+    </div>
+  </div>
+  <!-- 右组 -->
+  <div style="display:flex;flex-direction:column;gap:clamp(0.3rem,0.5cqw,0.6rem);">
+    <p style="font-size:var(--h2-size);font-weight:600;">组标题B</p>
+    <div style="display:flex;gap:clamp(1rem,2cqw,2rem);align-items:stretch;flex:1;">
+      <!-- 柱列同上 -->
+    </div>
+  </div>
+</div>
+```
+
+**底部趋势色块**（柱状图下方附加说明）：`border-left:3px` + 极浅底色，绿蓝交替。禁止 `border-top` 横线（与模块装饰规则冲突时用竖线版替代）。
+
+**字号层级表：**
+
+| 层级 | 变量 | 用途 | 说明 |
+|------|------|------|------|
+| 组标题 | `--h2-size` ~ `--h3-size` | 普通审批 / 紧急审批 | 绿蓝交替 |
+| 柱顶数值 | `--body-size` ~ `--h3-size` | 72h, 4h, 24h, 2h | `font-weight:700`，颜色跟随柱色 |
+| 柱底标签 | `--body-l1` ~ `--body-size` | 优化前 / 优化后 | 优化前用 `--text-tertiary`，优化后用品牌色 |
+| 底部说明 | `--body-l2` | 趋势描述文字 | `border-left:3px` 色块内 |
+
+**规则：** 柱体绿蓝交替（奇绿偶蓝），高度用百分比表示数据比例。柱体 `border-radius:var(--corner-radius) var(--corner-radius) 0 0`。优化前柱条加 `opacity:0.3` 降低视觉权重。
 
 ### 5. Chart Horizontal Bar（水平条形图）— Layout 18
 
@@ -87,6 +135,7 @@
   - **横向**（左→右）：外层 `display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(0.5rem,1.2cqw,1.5rem)`，层间用右向箭头SVG连接（适合≤3层）
 - 变体：3节点(1+2)、4节点(1+3)、6节点(无中心2x3)
 - 节点内文字简短(≤4字为佳)，超过时通过自适应圆自动扩大容纳
+- **圆形文字溢出防护（P0）**：圆形节点必须加 `overflow:hidden` 防止文字溢出。文字字号需设上限：中心圆 `font-size:min(var(--h3-size),clamp(1.4rem,1.8cqw,2.4rem))`，下级圆 `font-size:min(var(--body-size),clamp(1.0rem,1.2cqw,1.6rem))`。文字总宽度（字数×字号）不得超过圆有效直径（`min-width - 2×padding`）的 90%
 
 ### Split Layout（分割布局）— Layout 21 & Comparison Dual（PART标签版双栏对比）— Layout 22
 

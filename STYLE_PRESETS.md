@@ -20,7 +20,7 @@
     --brand-green-dark:    #007a3e;       /* Hover/标题/强调 */
     --brand-green-soft:    #e6f5ed;       /* 浅绿底/callout背景 */
     --brand-green-ultra:   rgba(0,167,88,0.06);  /* 微光高亮底 */
-    --sidebar-bg:          #c8ebd8;              /* 左侧栏背景，比soft更明显 */
+    --sidebar-bg:          #e6f5ed;              /* 浅绿色侧边栏背景，与 brand-green-soft 同值 */
 
     /* 辅助色 — 企业蓝（双色交替用，严禁渐变） */
     --accent-navy:         #024097;       /* 辅助蓝主色 */

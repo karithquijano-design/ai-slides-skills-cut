@@ -30,7 +30,7 @@
         --brand-green-dark: #007a3e;
         --brand-green-soft: #e6f5ed;
         --brand-green-ultra: rgba(0,167,88,0.06);
-        --sidebar-bg: #c8ebd8;
+        --sidebar-bg: #e6f5ed;  /* 原 #c8ebd8 偏暗，调亮后视觉更干净 */
         --accent-navy: #024097;
         --accent-navy-soft: #e8edf6;
         --accent-navy-ultra: rgba(2,64,151,0.06);
@@ -72,6 +72,9 @@
 
       /* ===========================================
            BASE STYLES
+           ⚠️ 以下通用重置不可省略
+           省略会导致：16:9画布溢出（缺box-sizing）、
+           标题间距异常（缺margin重置）
            =========================================== */
       * {
         margin: 0;
@@ -290,7 +293,7 @@
     <div class="deck-shell">
       <div class="deck" id="deck">
         <!-- 封面页 -->
-        <section class="slide title-slide" data-density="normal">
+        <section class="slide title-slide" data-density="normal" style="overflow:hidden;">
           <div class="slide-header">
             <h1 class="reveal" style="font-size: var(--title-size); color: var(--brand-green);">演示文稿标题</h1>
             <div class="brand-rule reveal" aria-hidden="true"></div>
@@ -382,14 +385,15 @@
               z-index: 10;
             `;
 
-            // LOGO水印
+            // LOGO水印 — 标准组合：LOGO图片 + 中宏保险 + MANULIFE-SINOCHEM + 页码
+            // 如替换 assets/logo.png，需同步更新下方 base64 数据，并在浏览器中确认渲染
             footer.innerHTML = `
-              <div style="display:flex;align-items:center;gap:8px;">
-                <img src="data:image/png;base64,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" alt="中宏保险" style="max-height:clamp(28px,4cqh,44px);width:auto;" />
-                <b style="display:inline-block;vertical-align:middle;">
-                  <span style="display:block;font-size:clamp(12px,1.6cqw,18px);color:#00A758;font-weight:bold;letter-spacing:2px;">中宏保险</span>
-                  <span style="display:block;font-size:clamp(6px,0.7cqw,8px);color:#00A758;font-weight:normal;">MANULIFE-SINOCHEM</span>
-                </b>
+              <div style="display:flex;align-items:center;gap:clamp(8px,0.8cqw,14px);">
+                <img src="data:image/png;base64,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" alt="中宏保险" style="height:clamp(24px,3.2cqw,38px);width:auto;display:block;" />
+                <div style="display:flex;flex-direction:column;line-height:1.2;">
+                  <span style="font-size:clamp(11px,1.4cqw,16px);color:var(--brand-green);font-weight:700;letter-spacing:1px;">中宏保险</span>
+                  <span style="font-size:clamp(7px,0.7cqw,9px);color:var(--brand-green);font-weight:400;letter-spacing:0.5px;opacity:0.85;">MANULIFE-SINOCHEM</span>
+                </div>
               </div>
               <div style="font-family:'Manrope',monospace;font-size:var(--small-size);color:var(--text-tertiary);">
                 ${String(i + 1).padStart(2, '0')} / ${String(this.totalSlides).padStart(2, '0')}
@@ -797,6 +801,7 @@ If user chose "No images" in Phase 1, skip entirely. If images were provided:
 - 章节分隔页：纯白底板，标题居中，品牌绿色标题 + brand-rule
 - 内容页：纯白底板，标准 slide-body 布局
 - 右侧绿色色块负边距：`margin-top:calc(-1 * var(--slide-padding));margin-right:calc(-1 * var(--slide-padding));margin-bottom:calc(-1 * var(--footer-height))`
+  - **前置条件**：负边距仅当 slide 有标准 padding（`var(--slide-padding)`）时使用。若 slide 已设 `padding:0`，**不得使用负边距**，绿色块改用 `padding` 对齐右侧边缘。所有使用左右布局的 `padding:0` slide 必须加 `overflow:hidden`
 - 绿色色块内文字白色(#ffffff)，行距 1.5，色块内必须包含可阅读文字
 
 **Mixed Module Spacing Rule（上下混合模块间距规则，P1级强制）：**

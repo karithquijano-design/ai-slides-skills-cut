@@ -18,7 +18,18 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 5. **字号行距布局自适应** — 标题字号、正文字号、行间距、段间距、页面边距与模块布局不设置固定数值，需根据每页文案内容多少智能自适应调节，做到层级分明、不拥挤、不空洞
 6. **四风格仅差异于细节** — 严肃/商业办公/温柔/活泼四种风格仅在圆角弧度、装饰元素、留白松紧、版式细节做差异化区分，不得更改底色、主色、LOGO规范
 7. **文字配色规范** — 大标题可用品牌绿，小标题、正文统一用深灰或黑色，禁止彩色文字杂乱堆砌
-8. **装饰方向一致性** — 同一页面禁止同时出现横线（border-top）和竖线（border-left）模块样式。Metric Row 等横线版式底部填充仅可使用横线装饰或纯色背景块；竖线版式（Highlight Box / Two Column）底部填充仅可使用竖线装饰。违反即不合格，不得交付。
+8. **装饰方向一致性** — 同一页面禁止同时出现横线（border-top）和竖线（border-left）模块样式。Metric Row 使用短装饰线（`<div>` 元素，非 border-top），页面内仍禁止混入竖线模块；竖线版式（Highlight Box / Two Column）底部填充仅可使用竖线装饰。违反即不合格，不得交付。
+
+### 装饰替代方案速查（装饰被禁或超额时使用）
+
+| 被禁装饰 | 替代方案 | 适用场景 |
+|---------|---------|---------|
+| border-top（内容页） | 浅纯色背景块（`background: var(--brand-green-ultra)`） | 统计/摘要卡 |
+| border-top（内容页） | Feature Grid 卡片式 | 功能/技术展示 |
+| border-left（超出配额≤3页） | Feature Grid 卡片式 | 功能/列表 |
+| border-left（超出配额） | 纯文字双栏（colored PART label） | 对比/说明 |
+| border-left（超出配额） | 左绿侧边栏 + 右栏竖向堆叠（3fr:8fr） | ≤3模块内容 |
+| 纯文字列表目录页 | Feature Grid 卡片式 | 目录页 |
 
 ---
 
@@ -32,6 +43,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
    - **禁止AI典型装饰**：渐变背景块、半透明毛玻璃、圆角阴影卡片、彩色图标堆砌、emoji作图标
    - **禁止过度对齐的均匀卡片**：所有卡片等高等宽等间距、像Excel表格一样排列=AI味；应使用大小对比、留白呼吸、层级差异打破均匀感
 5. **视口锁定** — 每张幻灯片必须精确适配16:9画布，不可滚动、不可溢出
+   - **防溢出兜底规则（P0）**：所有 `padding:0` 的 slide（封面/章节分隔/结尾）必须在 `<section>` 上添加 `overflow:hidden`，这是防止内容越界的最后防线
 6. **版式多样** — 禁止连续3页使用同种版式，每3-4页插入呼吸页
 7. **模块排布硬约束** — 内容模块≥3时禁止排为单行，必须分为≥2行（如 2×2、3×2 网格）。_例外_：Feature Grid 3横排、图表类（Chart Bar/Donut/H-Bar）维持单行排列。单列内容溢出时（文字总高超过容器可用高度90%），必须切换为多列布局释放垂直空间。
 
@@ -80,8 +92,34 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - 图片：`max-height: min(50cqh, 400px)`
 - 必须包含 `prefers-reduced-motion` 支持
 - 禁止直接否定CSS函数（如 `-clamp()`），需用 `calc(-1 * clamp(...))`
+- **滚动条隐藏** — `.deck` 容器必须隐藏滚动条（保留滚动翻页功能）：
+  ```css
+  .deck { scrollbar-width: none; -ms-overflow-style: none; }
+  .deck::-webkit-scrollbar { display: none; }
+  ```
 
 **当生成或编辑时，审计所有 `clamp()`、`min()`、`max()` 和裸长度值，将 `vw`/`vh` 替换为 `cqw`/`cqh`。唯一例外是 `.deck-shell` 自身正确使用 `vw`/`vh`。**
+
+### 间距层级（Spacing Scale）
+
+所有间距使用 `cqw` + `clamp()`，配合 `margin:0` 重置（见 BASE STYLES），防止浏览器默认 margin + flex gap 叠加导致间距翻倍。
+
+| Token | 值 | 用途 |
+|-------|-----|------|
+| `--header-body-gap` | `clamp(0.4rem, 1cqw, 1rem)` | 标题行与正文区间距 |
+| `--content-gap` | `clamp(1rem, 2cqw, 2rem)` | 模块与模块之间间距 |
+| `--element-gap` | `clamp(0.5rem, 1cqw, 1.2rem)` | 模块内元素间距 |
+| `--section-gap` | `clamp(1.2rem, 2.5cqw, 2.5rem)` | 章节/大板块间间距 |
+
+### Compact 密度规格（内容密集时使用）
+
+当内容量超过标准容量时（如 Highlight Box ≥3框、Feature Grid ≥6卡片），使用 `data-density="compact"`，配合以下字号/间距：
+
+| 场景 | padding | 标题字号 | 描述字号 | line-height |
+|------|---------|---------|---------|-------------|
+| Highlight Box (≥3框) | `clamp(0.8rem, 1.2cqw, 1.4rem)` | `--body-size` | `--body-l1` | 1.5 |
+| Feature Grid (6卡片) | `clamp(0.8rem, 1.2cqw, 1.2rem)` | `--h3-size` | `--body-l2` | 1.5 |
+| Metric Row (2×3) | `clamp(0.6rem, 1cqw, 1rem)` | `--stat-size` | `--small-size` | 1.4 |
 
 ### 内容密度上限
 
@@ -210,6 +248,8 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - 字体：Noto Sans SC + Manrope（Google Fonts），**严禁**系统字体
 - 所有尺寸使用cqw/cqh + clamp()，**严禁裸固定** px/rem（允许在 `clamp()`/`min()`/`max()` 中作为上下限边界值）
 - 每个section需要清晰的 `/* === 段落名称 === */` 注释
+- **LOGO 使用 base64 图片 + 中英文文字组合**（html-template.md 已内置），禁止纯文字无图版
+- **Metric Row 数字展示**：禁止 border-top 全宽横线，使用短装饰线 + 卡内多行填充，详见 [references/module-styles.md](references/module-styles.md)
 
 ### 自适应字号策略（速查）
 
@@ -328,7 +368,19 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
    - 第3个模块：透明背景（默认）
    - 交替规则：奇数位透明，偶数位极浅绿底；如果模块数>3，继续交替（4=浅绿底，5=透明……）
    - 实施方式：在偶数位模块的 `style` 中添加 `background: var(--brand-green-ultra); border-radius: var(--corner-radius);`
-8. **封面页/结尾页豁免**：仅封面页和结尾页可豁免此规则
+8. **右栏容器居中 + 紧凑间距**：右栏容器使用 `display:flex;flex-direction:column;justify-content:center;gap:clamp(0.3rem,0.6cqw,0.8rem);`，与左栏同步垂直居中。禁止使用 `justify-content:space-between`（会导致钩子句与模块拉开、整体无法居中）
+9. **封面页/结尾页豁免**：仅封面页和结尾页可豁免此规则
+
+**侧边块溢出优化规则**（内容溢出时启用）：
+
+当右栏模块内容溢出时，按以下顺序降级字号与间距：
+
+- **模块标题** → `font-size:var(--body-size)`（从 h3-size 降1.5级），`line-height:1.5`
+- **模块描述** → `font-size:var(--body-l1)`（从 body-size 降1级），`line-height:1.5`
+- **侧边栏标题** → `font-size:var(--body-size)`（从 h3-size 降1.5级）
+- **侧边栏列表** → `font-size:var(--body-l2)`（从 body-l1 降1级）
+- **模块内距** → 收窄28%：`padding:clamp(0.5rem,0.8cqw,1rem) clamp(0.7rem,1.2cqw,1.4rem)`
+- **模块内 gap** → 标题与描述间距 `clamp(0.1rem,0.2cqw,0.3rem)`
 
 **章节分隔页右侧绿色色块填充规则**：
 
@@ -342,6 +394,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 
 2. **左右布局（色块在右侧）**：
    - 采用左右两栏布局（比例 7fr 4fr 或 8fr 3fr）
+   - **前置条件**：本布局仅适用于 slide 有标准 padding（`var(--slide-padding)`）时。若 slide 已设 `padding:0`，则必须改用纯白居中版式（无绿色块），或移除 slide 的 `padding:0`、改用标准 padding + 负边距方案
    - **内部容器必须跨满 slide 全高**：`.slide` 的 CSS grid 为 `auto 1fr auto`（三行），章节分隔页的唯一子容器默认只占第一行——必须加 `grid-row:1/-1; height:100%` 强制跨满三行，否则负边距无法接底
    - **右侧色块必须从页面顶部边缘延伸到底部边缘**：由于 `.slide` 自带 `padding`，仅靠 `height: 100%` 无法填满色块上下空白——必须使用**负边距突破 slide padding**。`margin-bottom` 与 `.slide` 的 `padding-bottom`（即 `var(--footer-height)`）一致：
      ```
@@ -385,7 +438,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 | ≤3模块竖排竖线 | `3px solid var(--brand-green)` | `3px solid var(--accent-navy)` + `background: var(--brand-green-ultra)` | 横排 |
 | Feature Grid 图标圆背景 | `var(--brand-green-soft)` / `var(--brand-green-dark)` 字 | `var(--accent-navy-soft)` / `var(--accent-navy-dark)` 字 | 全绿 |
 | Highlight Box 版本 | 绿版：客户/产品类信息 | 蓝版：数据/合规/监管类信息 | 全绿 |
-| Metric Row 顶线+数字 | `border-top: 2px solid var(--brand-green)` | `border-top: 2px solid var(--accent-navy)` | 全绿 |
+| Metric Row 短装饰线+数字 | 浅绿底(`brand-green-ultra`) + 绿短线(`brand-green`) + 绿数字 | 浅蓝底(`accent-navy-ultra`) + 蓝短线(`accent-navy`) + 蓝数字 | 全绿/禁止border-top |
 | Pill Tag | `--brand-green-soft` 底 + `--brand-green-dark` 字 | `--accent-navy-soft` 底 + `--accent-navy-dark` 字 | 彩色 |
 
 **生成后自检**：搜索所有 KPI/数字/Tag 中的 `color: var(--text-primary)` 或 `text-secondary`，如有则替换为 `accent-navy`。
@@ -655,22 +708,23 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 
 **LOGO是品牌VI的硬性要求，缺失LOGO的页面等同于品牌违规。** 以下三种方式必须全部执行：
 
-1. **JS自动添加**：`SlidePresentation.addSlideFooters()` 方法会在每页底部自动添加LOGO(base64)+公司名+页码
+1. **JS自动添加**：`SlidePresentation.addSlideFooters()` 方法会在每页底部自动添加LOGO（base64图片）+ 页码
 2. **生成后强制验证**：生成完成后，必须逐页目视确认LOGO存在且位置一致；缺失则必须在交付前修复
 3. **备选手动嵌入**：如果JS方案失效，必须在每个 `<section class="slide">` 内手动嵌入完整LOGO HTML，完整代码见 [references/layouts.md](references/layouts.md) "页脚与LOGO"节。
 
 **LOGO品牌标识规则（NON-NEGOTIABLE）**：
 - 不使用通用图标/占位图（如绿叶、地球、抽象图形等）作为LOGO
-- 使用公司全称的品牌化 styled text 标识
-- **中宏保险 LOGO标准实现**（text-based，无图片依赖）：
-  ```html
-  <b style="display:inline-block;vertical-align:middle;">
-    <span style="display:block;font-size:clamp(12px,1.6cqw,18px);color:#00A758;font-weight:bold;letter-spacing:2px;">中宏保险</span>
-    <span style="display:block;font-size:clamp(6px,0.7cqw,8px);color:#00A758;font-weight:normal;">MANULIFE-SINOCHEM</span>
-  </b>
-  ```
-- 禁止在LOGO区域使用任意外部图片引用或通用base64占位图
-- 此 text-based 品牌标识为最终标准实现，不因项目不同而改变
+- 必须使用 `assets/logo.png` 的 base64 图片 + 中英文文字组合（详见 html-template.md 的 `addSlideFooters()`）
+- **标准组合格式**：`[LOGO图片] [中宏保险 / MANULIFE-SINOCHEM] [页码]`
+- 禁止在LOGO区域使用任意外部图片引用
+- 此标准实现已内置在 html-template.md 模板中，无需手动编写
+
+> **验证 base64 有效性（每次修改 assets/logo.png 后必须执行）**：
+> 1. 检查 base64 是否以 `iVBORw0KGgo` 开头（PNG 正确文件头）
+> 2. 检查 base64 是否以 `JRU5ErkJggg==` 或 `L5CYII=` 等 IEND 标记结尾
+> 3. 将 base64 解码后与原始 PNG 文件对比大小（`base64 -d | wc -c`）
+> 4. 嵌入后在浏览器中逐页确认图片渲染正常
+> 5. **图片显示异常时，检查 base64 数据是否损坏或截断**
 
 ### 页码（每页底部右侧）
 
@@ -709,7 +763,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 
 | 门禁 | 验证内容 | 失败处理 |
 |------|---------|---------|
-| **门禁1 LOGO** | 每页底部左下角均有LOGO（base64 PNG + "中宏保险" + "MANULIFE-SINOCHEM"），位置统一无偏移 | JS失效时手动嵌入，详见 layouts.md 页脚节 |
+| **门禁1 LOGO** | 每页底部左下角均有 LOGO（base64 图片 + "中宏保险" + "MANULIFE-SINOCHEM" 图文组合），位置统一无偏移 | JS失效时手动嵌入，详见 layouts.md 页脚节 |
 | **门禁2 色值** | 底板 `#ffffff`，主色 `#00A758`，无非品牌色板色值 | 搜索所有硬编码色值逐个替换 |
 | **门禁3 反AI** | 卡片式布局 ≤ 总页数40%，无连续3页同结构，穿插无框页 | 调整版式分配后重新生成 |
 | **门禁4 无重叠** | 1280x720视口下无文字/图片/LOGO重叠，无元素溢出边界 | 拆分内容到新页，禁止靠缩小字号硬塞 |
@@ -743,6 +797,33 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - 标题超过两行必须精简（≤2行）
 - 通过条件：100% 标题满足上述规则
 - 失败处理：如果标题≤10字但被强制分两行，移除 `<br>` 恢复单行；如果≥11字确实需要分两行，在语义边界插入 `<br>` 手动断行
+
+### 生成后自检清单（15项快速验证）
+
+在提交前逐项核查，全部通过方可交付：
+
+**CSS 正确性**
+- □ 1. CSS 顶部有 `* { margin:0; padding:0; box-sizing:border-box; }` 通用重置
+- □ 2. 所有字号使用 `cqw + clamp()`，无裸 px/rem
+- □ 3. `.deck` 已隐藏滚动条（`scrollbar-width: none` + `::-webkit-scrollbar { display: none }`）
+- □ 4. 内容页无 `border-top`（仅封面/章节分隔/结尾可用）
+- □ 5. 竖线模块 ≤3页（超出的已替换为 Feature Grid / 纯文字 / 左绿侧边栏）
+
+**布局正确性**
+- □ 6. 1280×720 最小视口下无内容溢出
+- □ 7. 相邻页无重复版式
+- □ 8. 内容页模块数 ≥2（封面/过渡/结尾除外）
+- □ 9. 卡片式布局 ≤ 总页数 × 40%
+- □ 10. 有框/无框页交替排布
+
+**品牌规范**
+- □ 11. LOGO 显示正常（文字版 或 经验证的 base64 PNG）
+- □ 12. 颜色奇绿偶蓝交替
+- □ 13. 左白右绿结尾页文字居中
+
+**功能完整性**
+- □ 14. 键盘翻页（↑↓/PageUp/PageDown）、触摸翻页、导航点均可用
+- □ 15. 每页末尾有版式计数注释
 
 ### 常见质量缺陷与修复（Troubleshooting）
 

@@ -270,6 +270,27 @@ COLLECT_JS = r"""
     }
 
     for (const c of slide.children) visitShape(c);
+
+    // ─── Clip to slide bounds when slide has overflow:hidden ──────────
+    const slideOverflow = getComputedStyle(slide).overflow;
+    if (slideOverflow === 'hidden') {
+        for (const item of items) {
+            if (item.rect) {
+                const r = item.rect;
+                const clippedX = Math.max(0, r.x);
+                const clippedY = Math.max(0, r.y);
+                const clippedW = Math.min(sRect.width - clippedX, Math.max(0, r.w));
+                const clippedH = Math.min(sRect.height - clippedY, Math.max(0, r.h));
+                if (clippedW < 1 || clippedH < 1) {
+                    item._skip = true;
+                } else {
+                    r.x = clippedX; r.y = clippedY;
+                    r.w = clippedW; r.h = clippedH;
+                }
+            }
+        }
+    }
+
     return { slide: { w: sRect.width, h: sRect.height }, items };
 }
 """
@@ -883,6 +904,8 @@ def export_pptx(html_path: Path, output: Path,
                 )
                 ok = skip = 0
                 for item in items:
+                    if item.get("_skip"):
+                        continue
                     builder = _BUILDERS.get(item["kind"])
                     if not builder:
                         continue

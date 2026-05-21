@@ -59,6 +59,8 @@
 .reveal:nth-child(4) { transition-delay: calc(var(--stagger, 75ms) * 3); }
 .reveal:nth-child(5) { transition-delay: calc(var(--stagger, 75ms) * 4); }
 .reveal:nth-child(6) { transition-delay: calc(var(--stagger, 75ms) * 5); }
+
+> **注意**：`nth-child` 计数基于父容器的**所有子元素**（而非仅 `.reveal` 元素）。当 flex/grid 容器内有额外包装层 `<div>` 时，索引会错位。如需精确控制 stagger，使用内联 `style="transition-delay: calc(var(--stagger, 75ms) * N)"` 手动指定。
 ```
 
 ---
