@@ -250,7 +250,7 @@
 自适应排版（全局字号已上移2级写死，中文行距标准写死）
   [ ] 所有字号使用预定义CSS变量（--title-size/--body-size/--small-size等）
   [ ] 无直接写clamp()或固定px值的字号
-  [ ] 字号符合新基准：title=2.5cqw, h2=2.35cqw, h3=2.15cqw, subtitle=2.0cqw, body=1.75cqw, body-l1=1.40cqw, body-l2=1.05cqw, small=0.90cqw, stat=2.85cqw, hero=6.4cqw, section=5.2cqw
+  [ ] 字号符合新基准：title=2.5cqw, h2=2.35cqw, h3=2.15cqw, subtitle=2.0cqw, body=1.75cqw, body-l1=1.40cqw, body-l2=1.05cqw, small=1.45cqw, stat=2.85cqw, hero=6.4cqw, section=5.2cqw
   [ ] 行距符合中文标准：title=1.5, body=1.7, tight=1.6。严禁使用2.5以上行距
   [ ] 中文大标题按页面类型分档（封面页=`var(--hero-size)` 6.4cqw，内容页=`var(--content-title-size)` 2.6cqw，章节/结尾=`var(--section-title-size)` 5.2cqw）
   [ ] 相邻字号层级cqw差值≤1.0，无断崖式跳跃
@@ -321,7 +321,7 @@
   [ ] 竖线2列模块结构整份PPT≤3页
   [ ] 同一结构整份PPT≤3页（主体区域布局相同=同结构）
   [ ] KPI Hero整份PPT≤3页
-  [ ] Pipeline整份PPT≤3页
+  [ ] Pipeline整份PPT≤2页
   [ ] Table/Data整份PPT≤3页
   [ ] ≥8页PPT已使用Highlight Box/Metric Row/Feature Grid中的≥2种
   [ ] ≥12页PPT已使用全部3种新版式（Highlight Box+Metric Row+Feature Grid）

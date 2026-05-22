@@ -831,7 +831,7 @@ If user chose "No images" in Phase 1, skip entirely. If images were provided:
 - **结构去重**：同一种结构整份PPT≤3页。主体区域布局相同=同结构，不受版式名称限制
 - **竖线2列模块配额**：Text-Heavy/Two Column 的 border-left 版整份PPT≤3页（最常见的AI重复模式）
 - **KPI Hero配额**：整份PPT≤3页，超出用 Metric Row 替代
-- **Pipeline配额**：整份PPT≤3页
+- **Pipeline配额**：整份PPT≤2页
 - **Table/Data配额**：整份PPT≤3页
 - **新3种版式强制配额**：≥8页PPT至少使用 Highlight Box/Metric Row/Feature Grid 中的2种；≥12页PPT全部3种必须使用
 - **替换策略**：竖线模块→Feature Grid，竖线模块→Highlight Box，KPI Hero→Metric Row

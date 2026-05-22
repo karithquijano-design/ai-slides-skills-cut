@@ -161,7 +161,8 @@
 
 **规则说明**：
 - 当竖线2列模块计数已达3页上限时，**必须**使用触发器映射的替代版式
-- 当 KPI Hero 计数已达2页上限时，**必须**使用 Metric Row 替代
+- 当 KPI Hero 计数已达3页上限时，**必须**使用 Metric Row 替代
+- 当 Pipeline 计数已达2页上限时，**必须**使用 Timeline / Feature Grid 替代
 - ≥8页PPT必须使用≥3种新版式，≥12页PPT必须≥5种新版式都使用
 - **5模块页面必须使用 Split Layout（Layout 21），不得强行塞入 Feature Grid 或竖线模块**
 
