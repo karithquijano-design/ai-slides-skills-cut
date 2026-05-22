@@ -44,11 +44,11 @@
 
 **新版式强制配额**：
 
-| PPT页数 | Highlight Box | Metric Row | Feature Grid | Chart/Node/Split | Timeline/ColorBlock/IconDash/Progress | 合计最低 |
-|--------|-------------|-----------|-------------|-----------------|--------------------------------------|----------|
-| 5-7页 | 可选 | 可选 | 可选 | 可选 | 可选 | ≥1种 |
-| 8-11页 | 至少1页 | 至少1页 | 可选 | 至少1种 | 可选 | ≥3种 |
-| 12页+ | 至少1页 | 至少1页 | 至少1页 | 至少2种 | 至少1种 | ≥5种 |
+| PPT页数 | Highlight Box | Metric Row | Feature Grid | Chart/Node/Split | Timeline/ColorBlock/IconDash/Progress | DuoStripe/TierStack/TopRibbon/BottomCallout/NestedFrame | 合计最低 |
+|--------|-------------|-----------|-------------|-----------------|--------------------------------------|----------------------------------------------------|----------|
+| 5-7页 | 可选 | 可选 | 可选 | 可选 | 可选 | 可选 | ≥1种 |
+| 8-11页 | 至少1页 | 至少1页 | 可选 | 至少1种 | 可选 | **至少1种** | ≥3种 |
+| 12页+ | 至少1页 | 至少1页 | 至少1页 | 至少2种 | 至少1种 | **至少2种** | ≥5种 |
 
 ### 规则2：版式最低多样性
 
@@ -59,7 +59,7 @@
 | 13-20页 | ≥8种 | 长篇 |
 | 20页+ | ≥10种 | 超长篇 |
 
-| 版式种类指 layouts.md 中定义的26种版式（Hero Cover、Section Divider、KPI Hero、Highlight Box、Metric Row、Feature Grid、Chart Bar、Chart H-Bar、Chart Donut、Node Diagram、Split Layout、Comparison Dual、Timeline、Color Block、Icon Dashboard、Progress Track、Table of Contents等）。
+| 版式种类指 layouts.md 中定义的31种版式（Hero Cover、Section Divider、KPI Hero、Highlight Box、Metric Row、Feature Grid、Chart Bar、Chart H-Bar、Chart Donut、Node Diagram、Split Layout、Comparison Dual、Timeline、Color Block、Icon Dashboard、Progress Track、Duo-Stripe、Tier Stack、Top Ribbon、Bottom Callout、Nested Frame、Table of Contents等）。
 
 ### 规则3：呼吸页间隔
 
@@ -201,7 +201,7 @@
 
 ---
 
-## 26种版式用途速查
+## 31种版式用途速查
 
 | 版式 | 用途 | 信息密度 | 是否呼吸页 | 同结构上限 |
 |------|------|---------|-----------|------------|
@@ -230,6 +230,11 @@
 | **Color Block** | **核心结论** | **低** | **否** | **≤2** |
 | **Icon Dashboard** | **平台能力** | **中** | **否** | **≤2** |
 | **Progress Track** | **达标率/进度** | **中** | **否** | **≤2** |
+| **Duo-Stripe** | **分类+内容** | **中** | **否** | **≤2** |
+| **Tier Stack** | **层级递进** | **中** | **否** | **≤2** |
+| **Top Ribbon** | **分类标识卡片** | **中** | **否** | **≤2** |
+| **Bottom Callout** | **内容+底数据** | **中** | **否** | **≤2** |
+| **Nested Frame** | **资质/荣誉/证书** | **低** | **否** | **≤2** |
 | **Table of Contents** | **目录导航** | **低** | **否** | **≤1** |
 
 ---

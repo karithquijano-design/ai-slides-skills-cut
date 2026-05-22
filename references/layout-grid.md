@@ -22,6 +22,11 @@
 | 色块强调（Color Block） | **3个** | 超出改 Highlight Box |
 | 图标仪表盘（Icon Dashboard） | **6个** | 2×3 网格 |
 | 进度追踪（Progress Track） | **5个** | 超出改 Chart H-Bar |
+| 双色横条（Duo-Stripe） | **6个** | 2×3 网格 |
+| 阶梯层级（Tier Stack） | **1组**（3层） | 多组拆页 |
+| 顶栏色带（Top Ribbon） | **6个** | 2×3 网格 |
+| 底部引出条（Bottom Callout） | **6个** | 2×3 网格 |
+| 嵌套方框（Nested Frame） | **6个** | 2×3 网格 |
 | **内容页总模块数硬上限** | **8个** | 必须拆页 |
 
 **规则**：

@@ -350,7 +350,15 @@
   [ ] Timeline仅用于有日期锚点的时间标记，不用于流程步骤
   [ ] Color Block仅用于核心结论/关键摘要，单页≤3个
   [ ] Icon Dashboard仅用于描述≤15字的平台能力/技术栈
-  [ ] Progress Track仅用于单项进度适踪+目标线，≤5条
+  [ ] Progress Track仅用于单项进度追踪+目标线，≤5条
+  [ ] 新展示风格(Duo-Stripe/Tier Stack/Top Ribbon/Bottom Callout/Nested Frame)每deck必须使用≥3种（P0强制）
+  [ ] 每种新展示风格每deck最多2页
+  [ ] 同一页面只能用一种展示风格
+  [ ] Duo-Stripe左色带绿蓝交替+右内容
+  [ ] Tier Stack 3层递进(全色→绿竖线→蓝竖线)+逐层偏移
+  [ ] Top Ribbon顶栏色带绿蓝交替+下方内容
+  [ ] Bottom Callout底部色带绿蓝交替+关键数据(▲/▼+数值)
+  [ ] Nested Frame外框+内芯(奇绿浅底/偶蓝浅底)
   [ ] ≥8页有≥6种不同版式
   [ ] 每3-4页有1个呼吸页
   [ ] 已画版式规划表对齐
@@ -375,6 +383,11 @@
   [ ] Color Block深色块内文字行距1.5，无border
   [ ] Icon Dashboard无框无卡片无线，图标绿蓝交替
   [ ] Progress Track进度条绿蓝交替，目标虚线（有目标值时）
+  [ ] Duo-Stripe左色带绿蓝交替+右内容，色带内编号+分类
+  [ ] Tier Stack 3层递进+逐层偏移，顶层全色块白字
+  [ ] Top Ribbon顶栏色带绿蓝交替+分类标签+下方浅色内容
+  [ ] Bottom Callout底部色带绿蓝交替+关键数据(含▲/▼)
+  [ ] Nested Frame外框1px细边+内芯浅色面板(奇绿偶蓝)
 
 技术
   [ ] .slide 有 overflow:hidden

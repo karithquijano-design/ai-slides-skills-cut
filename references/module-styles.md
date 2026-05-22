@@ -1,12 +1,12 @@
-# 十一种模块样式与场景触发器
+# 十六种模块样式与场景触发器
 
-> 本文档为 SKILL.md Phase 3 的扩展参考。定义除原有12种版式外的11种模块样式（Layout 13-26），以及内容类型→版式的自动触发规则。
+> 本文档为 SKILL.md Phase 3 的扩展参考。定义除原有12种版式外的16种模块样式（Layout 13-31），以及内容类型→版式的自动触发规则。
 
 ---
 
-## 十一种模块样式
+## 十六种模块样式
 
-除原有12种版式外，共11种模块样式（Layout 13-26），其中 Layout 13-16 已有骨架，Layout 17-22 为图表/关系/分割/对比样式，Layout 23-26 为新增视觉多样性样式，共计26种版式变体。
+除原有12种版式外，共16种模块样式（Layout 13-31），其中 Layout 13-16 已有骨架，Layout 17-22 为图表/关系/分割/对比样式，Layout 23-26 为第一轮新增视觉多样性样式，Layout 27-31 为第二轮新增展示风格，共计31种版式变体。
 
 ### 1. Highlight Box（高亮框）
 
@@ -132,6 +132,18 @@
 - 环形孔中心显示总计数字
 - 图例：色块(16px方) + 标签 + 百分比（`font-weight:600`）
 - **特别注意**：conic-gradient 用于扇区颜色分区（纯色块），不是渐变效果。每个扇区是独立纯色，相邻扇区颜色不同——这**不违反**"严禁渐变色"规则
+
+**单指标环形进度变体**——用于1-4个达标率/完成度展示：
+
+- 使用 SVG `<circle>` + `stroke-dasharray` / `stroke-dashoffset` 实现单弧填充
+- 环形尺寸：`width/height: clamp(80px,12cqw,140px)`
+- 线宽：`stroke-width: clamp(6px,1cqw,12px)`
+- 填充色：奇数 `stroke:var(--brand-green)`，偶数 `stroke:var(--accent-navy)`
+- 轨道色：`stroke:var(--bg-secondary)`
+- 中心：百分比大数字 `font-size:var(--h2-size);font-weight:700` + 标签 `font-size:var(--body-l1)`
+- 下方说明：`font-size:var(--body-l2);color:var(--text-secondary)`
+- SVG圆周长计算：`circumference = 2 × π × r`，`dashoffset = circumference × (1 - percentage/100)`
+- 1-2个用横排 `1fr 1fr`，3-4个用 `repeat(4,1fr)` 或 2×2
 
 ### 7. Node Diagram（节点关系图）— Layout 20
 
@@ -371,6 +383,12 @@
 | **核心结论/关键摘要** | **Color Block** | Highlight Box | 需要强视觉冲击的1-2条结论 |
 | **平台能力/技术栈一览** | **Icon Dashboard** | Feature Grid | 无框图标驱动，描述极短(≤15字) |
 | **KPI达标率/完成度** | **Progress Track** | Chart H-Bar | 单项进度追踪+目标线 |
+| **分类+内容说明** | **Duo-Stripe** | Highlight Box | 左色带分类+右内容说明，有明确分类标签 |
+| **战略→执行→操作层级** | **Tier Stack** | Feature Grid + 竖线 | 3层递进结构，有层级偏移 |
+| **分类标识卡片** | **Top Ribbon** | Feature Grid | 顶部色带标识类型+下方内容 |
+| **内容+底部关键数据** | **Bottom Callout** | Highlight Box | 上方说明+底部色带拉出关键数据 |
+| **资质/荣誉/证书** | **Nested Frame** | Feature Grid | 框中框双层结构，证书式展示 |
+| **单指标达标率** | **Chart Donut 单指标变体** | Progress Track | SVG环形进度+中心百分比，2-4个指标 |
 
 **规则说明**：
 - 当竖线2列模块计数已达3页上限时，**必须**使用触发器映射的替代版式
@@ -380,5 +398,211 @@
 - **5模块页面必须使用 Split Layout（Layout 21），不得强行塞入 Feature Grid 或竖线模块**
 - **里程碑/历程类内容必须使用 Timeline，不得用 Pipeline 替代**（Pipeline 是流程步骤，Timeline 是时间标记）
 - **核心结论类内容优先使用 Color Block**（比 Highlight Box 视觉冲击力更强）
+
+### 12. Duo-Stripe（双色横条）— Layout 27
+
+左侧20-25%宽色带（绿/蓝）+ 右侧75-80%内容区，用于分类标注+内容说明——
+
+- 左色带宽度：`flex:0 0 clamp(60px,8cqw,100px)`
+- 左色带背景：奇数 `background:var(--brand-green)`，偶数 `background:var(--accent-navy)`
+- 左色带文字：白色，编号 `font-size:var(--h3-size);font-weight:700` + 分类名 `font-size:var(--body-l1);font-weight:600`
+- 右内容区：`flex:1;background:var(--bg-secondary);padding:clamp(0.8rem,1.4cqw,1.6rem)`
+- 右内容区标题：`font-size:var(--body-desc);font-weight:600`
+- 右内容区描述：`font-size:var(--body-l1);color:var(--text-secondary);line-height:var(--line-height-tight)`
+- 整体圆角：左色带 `border-radius:var(--corner-radius) 0 0 var(--corner-radius)`，右区 `border-radius:0 var(--corner-radius) var(--corner-radius) 0`
+
+**容器结构：**
+```html
+<div style="display:flex;border-radius:var(--corner-radius);overflow:hidden;">
+  <!-- 左色带 -->
+  <div style="flex:0 0 clamp(60px,8cqw,100px);background:var(--brand-green);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(0.2rem,0.4cqw,0.4rem);padding:clamp(0.5rem,0.8cqw,1rem);">
+    <span style="font-size:var(--h3-size);font-weight:700;">01</span>
+    <span style="font-size:var(--body-l1);font-weight:600;">分类</span>
+  </div>
+  <!-- 右内容 -->
+  <div style="flex:1;background:var(--bg-secondary);padding:clamp(0.8rem,1.4cqw,1.6rem);display:flex;flex-direction:column;justify-content:center;gap:clamp(0.2rem,0.4cqw,0.4rem);">
+    <p style="font-size:var(--body-desc);font-weight:600;">标题文字</p>
+    <p style="font-size:var(--body-l1);color:var(--text-secondary);line-height:var(--line-height-tight);">说明描述</p>
+  </div>
+</div>
+```
+
+**布局变体：**
+
+| 横条数 | grid布局 | 左色带宽度 | density |
+|-------|---------|-----------|----------|
+| 2个 | `1fr 1fr` 竖排 | `clamp(60px,8cqw,100px)` | 标准 |
+| 3个 | `1fr 1fr 1fr` 竖排 | `clamp(60px,8cqw,100px)` | 标准 |
+| 4个 | `1fr 1fr` (2×2) | `clamp(50px,7cqw,80px)` | 标准 |
+| 5-6个 | `1fr 1fr` (2×3) | `clamp(45px,6cqw,70px)` | compact |
+
+**规则**：
+- 属于**有框版式**（有背景色区隔），计入卡片式占比
+- 每deck最多2页
+- 同一页面只能用一种展示风格
+
+### 13. Tier Stack（阶梯层级）— Layout 28
+
+3层递进结构，用于战略→执行→操作的层级展示、成熟度模型、能力分级——
+
+- **顶层（战略层）**：`background:var(--brand-green);color:#fff;padding:clamp(0.6rem,1cqw,1.2rem) clamp(0.8rem,1.5cqw,1.5rem);`
+  - 标题：`font-size:var(--body-desc);font-weight:700`
+  - 描述：`font-size:var(--body-l1);opacity:0.85`
+- **中层（执行层）**：`background:var(--brand-green-ultra);border-left:3px solid var(--brand-green);padding:clamp(0.5rem,0.8cqw,1rem) clamp(0.8rem,1.5cqw,1.5rem);margin-left:clamp(0.8rem,1.5cqw,1.5rem);`
+  - 标题：`font-size:var(--body-desc);font-weight:600;color:var(--brand-green-dark)`
+  - 描述：`font-size:var(--body-l1);color:var(--text-secondary)`
+- **底层（操作层）**：`background:var(--accent-navy-ultra);border-left:3px solid var(--accent-navy);padding:clamp(0.4rem,0.6cqw,0.8rem) clamp(0.8rem,1.5cqw,1.5rem);margin-left:clamp(1.6rem,3cqw,3rem);`
+  - 标题：`font-size:var(--body-desc);font-weight:600;color:var(--accent-navy-dark)`
+  - 描述：`font-size:var(--body-l1);color:var(--text-secondary)`
+- 行距：深色块内 1.5，浅色块内 `var(--line-height-tight)`
+
+**容器结构：**
+```html
+<div style="display:flex;flex-direction:column;gap:clamp(0.3rem,0.6cqw,0.6rem);flex:1;justify-content:center;">
+  <!-- 顶层 -->
+  <div style="background:var(--brand-green);color:#fff;border-radius:var(--corner-radius);padding:clamp(0.6rem,1cqw,1.2rem) clamp(0.8rem,1.5cqw,1.5rem);line-height:1.5;">
+    <p style="font-size:var(--body-desc);font-weight:700;">战略层标题</p>
+    <p style="font-size:var(--body-l1);opacity:0.85;">战略层描述</p>
+  </div>
+  <!-- 中层 -->
+  <div style="background:var(--brand-green-ultra);border-left:3px solid var(--brand-green);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.5rem,0.8cqw,1rem) clamp(0.8rem,1.5cqw,1.5rem);margin-left:clamp(0.8rem,1.5cqw,1.5rem);">
+    <p style="font-size:var(--body-desc);font-weight:600;color:var(--brand-green-dark);">执行层标题</p>
+    <p style="font-size:var(--body-l1);color:var(--text-secondary);">执行层描述</p>
+  </div>
+  <!-- 底层 -->
+  <div style="background:var(--accent-navy-ultra);border-left:3px solid var(--accent-navy);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.4rem,0.6cqw,0.8rem) clamp(0.8rem,1.5cqw,1.5rem);margin-left:clamp(1.6rem,3cqw,3rem);">
+    <p style="font-size:var(--body-desc);font-weight:600;color:var(--accent-navy-dark);">操作层标题</p>
+    <p style="font-size:var(--body-l1);color:var(--text-secondary);">操作层描述</p>
+  </div>
+</div>
+```
+
+**2层变体**（只有战略+执行）：省略底层，中层偏移量减半。
+
+**规则**：
+- 属于**无框版式**，不计入卡片式占比
+- 每deck最多2页
+- 同一页面只能用一种展示风格
+
+### 14. Top Ribbon（顶栏色带）— Layout 29
+
+顶部3-4cqh高色带横贯模块 + 下方浅色内容区，用于分类标识卡片——
+
+- 顶栏高度：`flex:0 0 clamp(20px,3.5cqh,40px)`
+- 顶栏背景：奇数 `background:var(--brand-green)`，偶数 `background:var(--accent-navy)`
+- 顶栏文字：白色，`font-size:var(--small-size);font-weight:600;letter-spacing:0.08em`（分类标签）
+- 顶栏圆角：上方两角 `border-radius:var(--corner-radius) var(--corner-radius) 0 0`
+- 下方内容区：`flex:1;background:var(--bg-secondary);padding:clamp(0.6rem,1cqw,1.2rem)`
+- 下方内容圆角：下方两角 `border-radius:0 0 var(--corner-radius) var(--corner-radius)`
+- 内容标题：`font-size:var(--body-desc);font-weight:600`
+- 内容描述：`font-size:var(--body-l1);color:var(--text-secondary)`
+
+**容器结构：**
+```html
+<div style="display:flex;flex-direction:column;border-radius:var(--corner-radius);overflow:hidden;">
+  <!-- 顶栏色带 -->
+  <div style="flex:0 0 clamp(20px,3.5cqh,40px);background:var(--brand-green);color:#fff;display:flex;align-items:center;padding:0 clamp(0.5rem,0.8cqw,1rem);gap:clamp(0.3rem,0.5cqw,0.5rem);">
+    <i data-lucide="icon" style="width:clamp(14px,1.5cqw,20px);height:clamp(14px,1.5cqw,20px);"></i>
+    <span style="font-size:var(--small-size);font-weight:600;letter-spacing:0.08em;">分类标签</span>
+  </div>
+  <!-- 下方内容 -->
+  <div style="flex:1;background:var(--bg-secondary);padding:clamp(0.6rem,1cqw,1.2rem);display:flex;flex-direction:column;justify-content:center;gap:clamp(0.2rem,0.3cqw,0.3rem);">
+    <p style="font-size:var(--body-desc);font-weight:600;">标题文字</p>
+    <p style="font-size:var(--body-l1);color:var(--text-secondary);">说明描述</p>
+  </div>
+</div>
+```
+
+**布局变体：**
+
+| 卡片数 | grid布局 | 顶栏高度 | density |
+|-------|---------|---------|----------|
+| 2个 | `1fr 1fr` | `clamp(20px,3.5cqh,40px)` | 标准 |
+| 3个 | `repeat(3,1fr)` | `clamp(20px,3.5cqh,40px)` | 标准 |
+| 4个 | `1fr 1fr` (2×2) | `clamp(18px,3cqh,36px)` | 标准 |
+| 6个 | `1fr 1fr` (2×3) | `clamp(16px,2.5cqh,30px)` | compact |
+
+**规则**：
+- 属于**有框版式**（有背景色区隔），计入卡片式占比
+- 每deck最多2页
+- 同一页面只能用一种展示风格
+
+### 15. Bottom Callout（底部引出条）— Layout 30
+
+上方标题+说明内容，底部色带拉出关键数据，色带 `margin-top:auto` 自动贴底——
+
+- 上方内容区：`flex:1;background:var(--bg-secondary);padding:clamp(0.8rem,1.4cqw,1.6rem)`
+- 底部色带高度：`flex:0 0 clamp(20px,3cqh,36px)`
+- 底部色带背景：奇数 `background:var(--brand-green)`，偶数 `background:var(--accent-navy)`
+- 底部色带文字：白色，标签 `font-size:var(--small-size);font-weight:500` + 数据 `font-size:var(--body-desc);font-weight:700`
+- 底部色带圆角：下方两角 `border-radius:0 0 var(--corner-radius) var(--corner-radius)`
+
+**容器结构：**
+```html
+<div style="display:flex;flex-direction:column;border-radius:var(--corner-radius);overflow:hidden;background:var(--bg-secondary);">
+  <!-- 上方内容 -->
+  <div style="flex:1;padding:clamp(0.8rem,1.4cqw,1.6rem);display:flex;flex-direction:column;gap:clamp(0.2rem,0.4cqw,0.4rem);">
+    <p style="font-size:var(--body-desc);font-weight:600;">标题文字</p>
+    <p style="font-size:var(--body-l1);color:var(--text-secondary);">说明描述</p>
+  </div>
+  <!-- 底部引出条 -->
+  <div style="margin-top:auto;background:var(--brand-green);color:#fff;padding:clamp(0.3rem,0.6cqw,0.6rem) clamp(0.6rem,1cqw,1rem);display:flex;align-items:center;gap:clamp(0.3rem,0.5cqw,0.5rem);">
+    <span style="font-size:var(--small-size);font-weight:500;opacity:0.85;">同比变化</span>
+    <span style="font-size:var(--body-desc);font-weight:700;">▲ +32%</span>
+  </div>
+</div>
+```
+
+**布局变体：** 同 Duo-Stripe 布局表
+
+**规则**：
+- 属于**有框版式**，计入卡片式占比
+- 底部色带数据必须包含方向标识（▲/▼）+ 数值 + 单位
+- 每deck最多2页
+- 同一页面只能用一种展示风格
+
+### 16. Nested Frame（嵌套方框）— Layout 31
+
+外层1-2px细边框 + 内层浅色面板（绿柔光底/蓝柔光底），形成"框中框"双层结构——
+
+- 外框：`border:1px solid var(--divider);border-radius:var(--corner-radius);padding:clamp(0.4rem,0.8cqw,0.8rem);`
+- 内芯背景：奇数 `background:var(--brand-green-ultra)`，偶数 `background:var(--accent-navy-ultra)`
+- 内芯圆角：`border-radius:calc(var(--corner-radius) - 2px)`
+- 内芯内距：`padding:clamp(0.8rem,1.2cqw,1.4rem)`
+- 内芯标题：奇数 `color:var(--brand-green-dark)`，偶数 `color:var(--accent-navy-dark)`，`font-size:var(--body-desc);font-weight:600`
+- 内芯描述：`font-size:var(--body-l1);color:var(--text-secondary)`
+
+**容器结构：**
+```html
+<!-- 外框 -->
+<div style="border:1px solid var(--divider);border-radius:var(--corner-radius);padding:clamp(0.4rem,0.8cqw,0.8rem);">
+  <!-- 内芯 -->
+  <div style="background:var(--brand-green-ultra);border-radius:calc(var(--corner-radius) - 2px);padding:clamp(0.8rem,1.2cqw,1.4rem);">
+    <p style="font-size:var(--body-desc);font-weight:600;color:var(--brand-green-dark);">标题文字</p>
+    <p style="font-size:var(--body-l1);color:var(--text-secondary);">说明描述</p>
+  </div>
+</div>
+```
+
+**布局变体：** 同 Duo-Stripe 布局表
+
+**规则**：
+- 属于**有框版式**，计入卡片式占比
+- 外框与内芯间距固定为 `clamp(0.4rem,0.8cqw,0.8rem)`，不可调节
+- 每deck最多2页
+- 同一页面只能用一种展示风格
+
+---
+
+## 新展示风格共性规则（Layout 27-31 专属）
+
+- 全部遵循绿蓝双色交替（奇数位绿色，偶数位蓝色）
+- 纯色无渐变（SVG描边除外）
+- **每种风格每deck最多2页**
+- **同一页面只能用一种展示风格**（Duo-Stripe/Tier Stack/Top Ribbon/Bottom Callout/Nested Frame 不可同页混用）
+- **每deck必须使用≥3种展示风格**（P0级强制，含 Duo-Stripe/Tier Stack/Top Ribbon/Bottom Callout/Nested Frame/Color Block/Icon Dashboard/Progress Track/Timeline 中至少3种）
+- 展示风格与模块样式可同页混排（如上方 Timeline + 下方 Duo-Stripe），但展示风格之间不可同页
+
+---
 
 > 统一规则（避免重复）：深色块内文字行距固定 1.5；brand-rule 在深色背景必须加 `.on-dark`；同行同色、行间按绿蓝交替。

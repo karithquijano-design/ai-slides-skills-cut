@@ -622,3 +622,178 @@ img, .image-container {
     width: 2px;
     border-left: 2px dashed var(--text-tertiary);
 }
+
+/* ===========================================
+   DUO-STRIPE COMPONENT BASE STYLES
+   双色横条组件基础样式（Layout 27）
+   =========================================== */
+
+.duo-stripe {
+    display: flex;
+    border-radius: var(--corner-radius);
+    overflow: hidden;
+}
+
+.duo-stripe-band {
+    flex: 0 0 clamp(60px, 8cqw, 100px);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.2rem, 0.4cqw, 0.4rem);
+    padding: clamp(0.5rem, 0.8cqw, 1rem);
+}
+
+.duo-stripe-band-green {
+    background: var(--brand-green);
+}
+
+.duo-stripe-band-navy {
+    background: var(--accent-navy);
+}
+
+.duo-stripe-content {
+    flex: 1;
+    background: var(--bg-secondary);
+    padding: clamp(0.8rem, 1.4cqw, 1.6rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ===========================================
+   TIER STACK COMPONENT BASE STYLES
+   阶梯层级组件基础样式（Layout 28）
+   =========================================== */
+
+.tier-stack {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.3rem, 0.6cqw, 0.6rem);
+    flex: 1;
+    justify-content: center;
+}
+
+.tier-top {
+    background: var(--brand-green);
+    color: #fff;
+    border-radius: var(--corner-radius);
+    padding: clamp(0.6rem, 1cqw, 1.2rem) clamp(0.8rem, 1.5cqw, 1.5rem);
+    line-height: 1.5;
+}
+
+.tier-mid {
+    background: var(--brand-green-ultra);
+    border-left: 3px solid var(--brand-green);
+    border-radius: 0 var(--corner-radius) var(--corner-radius) 0;
+    padding: clamp(0.5rem, 0.8cqw, 1rem) clamp(0.8rem, 1.5cqw, 1.5rem);
+    margin-left: clamp(0.8rem, 1.5cqw, 1.5rem);
+}
+
+.tier-bottom {
+    background: var(--accent-navy-ultra);
+    border-left: 3px solid var(--accent-navy);
+    border-radius: 0 var(--corner-radius) var(--corner-radius) 0;
+    padding: clamp(0.4rem, 0.6cqw, 0.8rem) clamp(0.8rem, 1.5cqw, 1.5rem);
+    margin-left: clamp(1.6rem, 3cqw, 3rem);
+}
+
+/* ===========================================
+   TOP RIBBON COMPONENT BASE STYLES
+   顶栏色带组件基础样式（Layout 29）
+   =========================================== */
+
+.top-ribbon {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--corner-radius);
+    overflow: hidden;
+}
+
+.top-ribbon-band {
+    flex: 0 0 clamp(20px, 3.5cqh, 40px);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 clamp(0.5rem, 0.8cqw, 1rem);
+    gap: clamp(0.3rem, 0.5cqw, 0.5rem);
+}
+
+.top-ribbon-band-green {
+    background: var(--brand-green);
+}
+
+.top-ribbon-band-navy {
+    background: var(--accent-navy);
+}
+
+.top-ribbon-content {
+    flex: 1;
+    background: var(--bg-secondary);
+    padding: clamp(0.6rem, 1cqw, 1.2rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ===========================================
+   BOTTOM CALLOUT COMPONENT BASE STYLES
+   底部引出条组件基础样式（Layout 30）
+   =========================================== */
+
+.bottom-callout {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--corner-radius);
+    overflow: hidden;
+    background: var(--bg-secondary);
+}
+
+.bottom-callout-content {
+    flex: 1;
+    padding: clamp(0.8rem, 1.4cqw, 1.6rem);
+    display: flex;
+    flex-direction: column;
+}
+
+.bottom-callout-strip {
+    margin-top: auto;
+    color: #fff;
+    padding: clamp(0.3rem, 0.6cqw, 0.6rem) clamp(0.6rem, 1cqw, 1rem);
+    display: flex;
+    align-items: center;
+    gap: clamp(0.3rem, 0.5cqw, 0.5rem);
+}
+
+.bottom-callout-strip-green {
+    background: var(--brand-green);
+}
+
+.bottom-callout-strip-navy {
+    background: var(--accent-navy);
+}
+
+/* ===========================================
+   NESTED FRAME COMPONENT BASE STYLES
+   嵌套方框组件基础样式（Layout 31）
+   =========================================== */
+
+.nested-frame {
+    border: 1px solid var(--divider);
+    border-radius: var(--corner-radius);
+    padding: clamp(0.4rem, 0.8cqw, 0.8rem);
+}
+
+.nested-frame-inner {
+    border-radius: calc(var(--corner-radius) - 2px);
+    padding: clamp(0.8rem, 1.2cqw, 1.4rem);
+}
+
+.nested-frame-inner-green {
+    background: var(--brand-green-ultra);
+}
+
+.nested-frame-inner-navy {
+    background: var(--accent-navy-ultra);
+}

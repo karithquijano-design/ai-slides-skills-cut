@@ -1,6 +1,6 @@
 # 版式骨架库（Layouts）
 
-26种白绿品牌专用版式骨架。每种都是完整可粘贴的 `<section>` 代码块，直接替换文案即可。
+31种白绿品牌专用版式骨架。每种都是完整可粘贴的 `<section>` 代码块，直接替换文案即可。
 
 ---
 
@@ -1662,6 +1662,11 @@
 | 任意 | 架构/关系 | L20 Node Diagram | — | 按节点数选变体 |
 | 任意 | 里程碑/历程 | L23 Timeline | — | 有日期锚点的时间标记，不用Pipeline |
 | 任意 | 核心结论/摘要 | L24 Color Block | L13 Highlight Box | 需强视觉冲击时用色块 |
+| 任意 | 分类+内容说明 | L27 Duo-Stripe | L13 Highlight Box | 左色带分类+右内容，有明确分类标签 |
+| 任意 | 战略→执行→操作 | L28 Tier Stack | L15 Feature Grid + 竖线 | 3层递进结构，逐层偏移 |
+| 任意 | 分类标识卡片 | L29 Top Ribbon | L15 Feature Grid | 顶部色带标识类型+下方内容 |
+| 任意 | 内容+底部关键数据 | L30 Bottom Callout | L13 Highlight Box | 上说明+底色带拉出关键数据 |
+| 任意 | 资质/荣誉/证书 | L31 Nested Frame | L15 Feature Grid | 框中框双层，证书式展示 |
 
 **决策规则**：
 - 5模块页面**必须**使用 Split Layout（1+4/2+3/左大右4），不得强行塞入 Feature Grid 或竖线模块
