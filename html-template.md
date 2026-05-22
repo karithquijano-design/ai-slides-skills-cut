@@ -722,7 +722,7 @@ If user chose "No images" in Phase 1, skip entirely. If images were provided:
 
 **Font Size Ratio Rules（字号比例规则，写死，必须遵守）：**
 - 全局字号使用 clamp() + cqw 体系，以 viewport-base.css 定义的CSS变量为准
-- 中文行距标准：title=1.5, body=1.7, tight=1.6。严禁使用2.5以上行距
+- 中文行距标准：title=1.5, body=1.9, tight=1.8。严禁使用2.5以上行距
 - 相邻字号层级cqw差值不超过1.0，确保平滑过渡无断崖
 - 标题/正文字号比例必须在1.5~2.5倍之间，禁止3倍以上悬殊差距
 - 正文最小不得小于0.9rem（~14.4px），禁止难以阅读的细小文字

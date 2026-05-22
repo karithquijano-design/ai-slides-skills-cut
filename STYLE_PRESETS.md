@@ -76,19 +76,20 @@
     /* 自适应字号（页面标题冻结，非标题+2.5级） */
     --title-size:          clamp(2.1rem, 2.5cqw, 4.2rem);
     --content-title-size:  clamp(2.2rem, 2.6cqw, 4.5rem);  /* 内容页标题 冻结 */
-    --h2-size:             clamp(1.9rem, 2.35cqw, 3.7rem);
+    --h2-size:             clamp(2.0rem, 2.55cqw, 4.0rem);
     --h3-size:             clamp(1.75rem, 2.15cqw, 3.4rem);
     --subtitle-size:       clamp(1.6rem, 2.0cqw, 3.2rem);
     --body-size:           clamp(1.4rem, 1.75cqw, 2.8rem);
-    --body-l1:             clamp(1.1rem, 1.40cqw, 2.2rem);
-    --body-l2:             clamp(0.95rem, 1.05cqw, 1.6rem);
+    --body-l1:             clamp(1.1rem, 1.40cqw, 2.2rem);    /* 注释/次要文字 */
+    --body-desc:           clamp(1.2rem, 1.65cqw, 2.4rem);    /* 模块描述/解释专用 */
+    --body-l2:             clamp(1.1rem, 1.35cqw, 2.0rem);
     --small-size:          clamp(1.1rem, 1.45cqw, 2.2rem);
     --stat-size:           clamp(2.5rem, 2.85cqw, 5.5rem);
 
     /* 行距 — 中文紧凑排版（compact密度下 viewport-base.css 会进一步收紧 body 到 1.55） */
     --line-height-title:   1.5;
-    --line-height-body:    1.7;
-    --line-height-tight:   1.6;
+    --line-height-body:    1.9;
+    --line-height-tight:   1.8;
 
     /* 动画 — 极简 */
     --anim-duration:       0.3s;
@@ -138,19 +139,20 @@
     /* 自适应字号（页面标题冻结，非标题+2.5级） */
     --title-size:          clamp(2.1rem, 2.5cqw, 4.2rem);
     --content-title-size:  clamp(2.2rem, 2.6cqw, 4.5rem);  /* 内容页标题 冻结 */
-    --h2-size:             clamp(1.9rem, 2.35cqw, 3.7rem);
+    --h2-size:             clamp(2.0rem, 2.55cqw, 4.0rem);
     --h3-size:             clamp(1.75rem, 2.15cqw, 3.4rem);
     --subtitle-size:       clamp(1.6rem, 2.0cqw, 3.2rem);
     --body-size:           clamp(1.4rem, 1.75cqw, 2.8rem);
-    --body-l1:             clamp(1.1rem, 1.40cqw, 2.2rem);
-    --body-l2:             clamp(0.95rem, 1.05cqw, 1.6rem);
+    --body-l1:             clamp(1.1rem, 1.40cqw, 2.2rem);    /* 注释/次要文字 */
+    --body-desc:           clamp(1.2rem, 1.65cqw, 2.4rem);    /* 模块描述/解释专用 */
+    --body-l2:             clamp(1.1rem, 1.35cqw, 2.0rem);
     --small-size:          clamp(1.1rem, 1.45cqw, 2.2rem);
     --stat-size:           clamp(2.5rem, 2.85cqw, 5.5rem);
 
     /* 行距 — 中文标准排版 */
     --line-height-title:   1.5;
-    --line-height-body:    1.7;
-    --line-height-tight:   1.6;
+    --line-height-body:    1.9;
+    --line-height-tight:   1.8;
 
     /* 动画 — 标准fade-up */
     --anim-duration:       0.45s;
@@ -221,19 +223,20 @@
     /* 自适应字号（页面标题冻结，非标题+2.5级） */
     --title-size:          clamp(2.1rem, 2.5cqw, 4.2rem);
     --content-title-size:  clamp(2.2rem, 2.6cqw, 4.5rem);  /* 内容页标题 冻结 */
-    --h2-size:             clamp(1.9rem, 2.35cqw, 3.7rem);
+    --h2-size:             clamp(2.0rem, 2.55cqw, 4.0rem);
     --h3-size:             clamp(1.75rem, 2.15cqw, 3.4rem);
     --subtitle-size:       clamp(1.6rem, 2.0cqw, 3.0rem);
     --body-size:           clamp(1.5rem, 1.85cqw, 3.0rem);
-    --body-l1:             clamp(1.2rem, 1.50cqw, 2.4rem);
-    --body-l2:             clamp(1.05rem, 1.25cqw, 1.9rem);
+    --body-l1:             clamp(1.2rem, 1.50cqw, 2.4rem);    /* 注释/次要文字 */
+    --body-desc:           clamp(1.3rem, 1.75cqw, 2.5rem);    /* 模块描述/解释专用 */
+    --body-l2:             clamp(1.2rem, 1.55cqw, 2.2rem);
     --small-size:          clamp(1.2rem, 1.60cqw, 2.4rem);
     --stat-size:           clamp(2.5rem, 2.85cqw, 5.5rem);
 
     /* 行距 — 中文宽松排版 */
     --line-height-title:   1.6;
-    --line-height-body:    1.85;
-    --line-height-tight:   1.7;
+    --line-height-body:    2.05;
+    --line-height-tight:   1.9;
 
     /* 动画 — 柔和 */
     --anim-duration:       0.6s;
@@ -283,19 +286,20 @@
     /* 自适应字号（页面标题冻结，非标题+2.5级） */
     --title-size:          clamp(2.1rem, 2.5cqw, 4.2rem);
     --content-title-size:  clamp(2.2rem, 2.6cqw, 4.5rem);  /* 内容页标题 冻结 */
-    --h2-size:             clamp(1.9rem, 2.35cqw, 3.7rem);
+    --h2-size:             clamp(2.0rem, 2.55cqw, 4.0rem);
     --h3-size:             clamp(1.75rem, 2.15cqw, 3.4rem);
     --subtitle-size:       clamp(1.6rem, 2.0cqw, 3.2rem);
     --body-size:           clamp(1.4rem, 1.75cqw, 2.8rem);
-    --body-l1:             clamp(1.1rem, 1.40cqw, 2.2rem);
-    --body-l2:             clamp(0.95rem, 1.05cqw, 1.6rem);
+    --body-l1:             clamp(1.1rem, 1.40cqw, 2.2rem);    /* 注释/次要文字 */
+    --body-desc:           clamp(1.2rem, 1.65cqw, 2.4rem);    /* 模块描述/解释专用 */
+    --body-l2:             clamp(1.1rem, 1.35cqw, 2.0rem);
     --small-size:          clamp(1.1rem, 1.45cqw, 2.2rem);
     --stat-size:           clamp(2.5rem, 2.85cqw, 5.5rem);
 
     /* 行距 — 中文标准排版 */
     --line-height-title:   1.5;
-    --line-height-body:    1.7;
-    --line-height-tight:   1.6;
+    --line-height-body:    1.9;
+    --line-height-tight:   1.8;
 
     /* 动画 — 弹入 */
     --anim-duration:       0.5s;

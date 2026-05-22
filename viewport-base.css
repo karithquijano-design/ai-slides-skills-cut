@@ -67,12 +67,13 @@ html {
     /* 字号仅使用cqw（16:9容器内cqw/cqh等比例） */
     /* 冻结项：--content-title-size(2.6cqw)=内容页标题，--hero-size(6.4cqw)=封面，--section-title-size(5.2cqw)=章节/结尾 */
     --title-size: clamp(2.1rem, 2.5cqw, 4.2rem);       /* ≈69px 基础标题参考值（+2.5级） */
-    --h2-size:    clamp(1.9rem, 2.35cqw, 3.7rem);       /* ≈65px 二级标题（+2.5级） */
+    --h2-size:    clamp(2.0rem, 2.55cqw, 4.0rem);       /* ≈69px 二级标题/模块标题（+2.5级） */
     --h3-size:    clamp(1.75rem, 2.15cqw, 3.4rem);      /* ≈59px 三级标题/卡片标题（+2.5级） */
     --subtitle-size: clamp(1.6rem, 2.0cqw, 3.2rem);    /* ≈55px 副标题/强调（+2.5级） */
     --body-size:  clamp(1.4rem, 1.75cqw, 2.8rem);       /* ≈48px 正文（+2.5级） */
     --body-l1:    clamp(1.1rem, 1.40cqw, 2.2rem);       /* ≈39px 一级正文（+2.5级） */
-    --body-l2:    clamp(0.95rem, 1.05cqw, 1.6rem);      /* ≈29px 二级正文（+2.5级） */
+    --body-desc:  clamp(1.2rem, 1.65cqw, 2.4rem);       /* ≈45px 模块描述/解释专用（+2.5级） */
+    --body-l2:    clamp(1.1rem, 1.35cqw, 2.0rem);       /* ≈35px 二级正文（+2.5级） */
     --small-size: clamp(1.1rem, 1.45cqw, 2.2rem);     /* ≈28px 注释/标签（+2.5级） */
     --stat-size:  clamp(2.5rem, 2.85cqw, 5.5rem);       /* ≈79px 大数字/KPI（+2.5级） */
 
@@ -85,8 +86,8 @@ html {
 
     /* 行距 — 中文标准排版 */
     --line-height-title: 1.5;
-    --line-height-body: 1.7;
-    --line-height-tight: 1.6;
+    --line-height-body: 1.9;
+    --line-height-tight: 1.8;
 
     /* 间距按视口缩放 */
     --slide-padding: clamp(1.8rem, 5cqw, 5rem);
@@ -178,7 +179,7 @@ img, .image-container {
     --section-gap: clamp(1.5rem, 3cqw, 3rem);
     --body-size: clamp(1.1rem, 1.25cqw, 1.95rem);
     --small-size: clamp(1.0rem, 1.35cqw, 2.0rem);
-    --line-height-body: 1.55;
+    --line-height-body: 1.75;
 }
 
 /* 宽松密度 — 培训/宣讲类（字号+2.5级后的宽松覆盖） */
@@ -188,13 +189,13 @@ img, .image-container {
     --section-gap: clamp(2rem, 4cqw, 4rem);
     --body-size: clamp(1.35rem, 1.65cqw, 2.6rem);
     --small-size: clamp(1.1rem, 1.50cqw, 2.3rem);
-    --line-height-body: 1.8;
+    --line-height-body: 2.0;
 }
 
 /* 弹性密度 — 活泼风 */
 .slide[data-density="flexible"] {
     --content-gap: clamp(0.8rem, 2cqw, 1.75rem);
-    --line-height-body: 1.7;
+    --line-height-body: 1.9;
 }
 
 /* ===========================================

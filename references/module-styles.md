@@ -28,10 +28,14 @@
 - 数字字号：`font-size: clamp(1.2rem, 2.3cqw, 2.7rem); font-weight: 800`
 - 布局：3列用 `repeat(3,1fr)`，4列**必须**用 `repeat(2,1fr)`（2×2），禁止 `repeat(4,1fr)` 单排横排
 - **禁止 border-top 全宽横线**，禁止纯文字一行到底
-- **4指标填充规则（二选一）**：
-  a) 底部独立填充块 — 空间充裕时，在指标网格下方加 callout/数据块使总字数≥120字
-  b) 卡片内填充 — 每项指标卡片内嵌入≥2行填充文字（总字数≥120字），浅色底保持连续
-  优先方案 a，网格占满 slide-body 空间时改方案 b
+- **底部填充物标配（P0级强制）**：指标网格下方必须追加2栏深色总结条，使总字数≥120字
+  - 左栏 `background:var(--brand-green)`，标签（`--body-desc`，白色，600 weight）+ 数据值（`--body-l1`，白色，85% opacity）
+  - 右栏 `background:var(--accent-navy)`，内容格式同上
+  - 标签示例："覆盖规模" / "运营效能"，数据值示例："3大业务域 · 500+用户 · 95%自动化率"
+  - 布局：`display:flex;gap:clamp(0.8rem,1.5cqw,1.8rem)`，每栏 `flex:1;display:flex;align-items:center;gap:clamp(0.5rem,0.8cqw,1rem);padding:clamp(0.5rem,0.8cqw,1rem);border-radius:var(--corner-radius)`
+  - **禁止浅色底+border-left替代方案**（深色块自带视觉区隔，不需额外线装饰）
+  - 当指标网格已占满 slide-body 垂直空间时，填充物移至 slide-body 外部（footer上方）
+- **兼容**：单行4指标或双行6-8指标均适用上述填充物，标签内容根据数据特征调整
 
 ### 3. Feature Grid（图标+文字卡片）
 
@@ -49,6 +53,14 @@
 | **5个** | **`repeat(5,1fr)` 横排（`data-density="compact"`）** | **`clamp(28px,2.8cqw,40px)`** | **`clamp(0.6rem,1cqw,1.2rem)`** | **`var(--body-l2)`** |
 | 6个 | `1fr 1fr`（2x3，`data-density="compact"`）**禁止6横排** | `clamp(32px,3.2cqw,46px)` | `clamp(0.7rem,1.2cqw,1.4rem)` | `var(--body-l2)` |
 | 8个 | `1fr 1fr`（2x4，`data-density="compact" data-content-amount="dense"`）| `clamp(28px,2.8cqw,40px)` | `clamp(0.6rem,1cqw,1.2rem)` | `var(--body-l2)` |
+
+
+**Feature Grid compact强制触发器（NON-NEGOTIABLE）**：生成前必须遍历所有卡片描述，**任一描述 ≥25 个中文字符时，无论卡片数量多少，必须使用 `data-density="compact"` 紧凑参数**：
+- 描述字号从 `--body-desc` 降至 `--body-l2`，行距从 `--line-height-body` 收紧至 `--line-height-tight`
+- 卡片内距从 `clamp(0.9rem,1.6cqw,1.8rem)` 收窄至 `clamp(0.6rem,1cqw,1.2rem)`
+- 图标尺寸从 `clamp(36px,3.6cqw,52px)` 缩小至 `clamp(28px,2.8cqw,38px)`
+- 卡片标题从 `--h2-size` 降至 `--h3-size`
+- 此规则优先级高于按卡片数量的布局变体表（即5/6/8卡本就紧凑的，描述≥25字时进一步收紧各项参数）
 
 ### 4. Chart Bar（纯CSS柱状图）— Layout 17
 

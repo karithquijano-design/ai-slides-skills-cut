@@ -190,7 +190,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - 所有尺寸使用cqw/cqh + clamp()，**严禁裸固定** px/rem（允许在 `clamp()`/`min()`/`max()` 中作为上下限边界值）
 - 每个section需要清晰的 `/* === 段落名称 === */` 注释
 - **LOGO 使用 base64 图片 + 中英文文字组合**（html-template.md 已内置），禁止纯文字无图版
-- **Metric Row 数字展示**：禁止 border-top 全宽横线，使用短装饰线 + 卡内多行填充，详见 [references/module-styles.md](references/module-styles.md)
+- **Metric Row 数字展示**：禁止 border-top 全宽横线，使用短装饰线 + 底部2栏深色总结条填充物（详见 [references/module-styles.md](references/module-styles.md)「底部填充物标配」）
 
 ### 自适应字号策略（速查）
 
@@ -435,6 +435,17 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - Pipeline步卡标题字号 ≥ `--subtitle-size`（2.0cqw），描述字号 ≥ `--body-size`（compact下1.25cqw），行距 ≥ 1.6
 - **Pipeline编号圆圈自适应（P0级）**：圆圈使用 `min-width/min-height: 2.2em`（em相对单位，随字号等比缩放），`border-radius: 50%` 正圆形，`font-size: var(--body-size)`，数字颜色白色，**必须加 `overflow:hidden`** 防止字体增大时数字溢出。使用 `.step-circle` 类或等效内联样式，绿蓝交替规则同 Pipeline Tag。
 
+**长文本生成时强制自检规则（NON-NEGOTIABLE，P0级）**：
+生成 Highlight Box / 竖线模块时，必须在粘贴文案后**立即检查描述字数**，不得等到内容溢出才修复：
+
+| 触发条件 | 强制操作 |
+|---------|---------|
+| Highlight Box / 竖线模块 描述 ≥30字 | 立即应用降级参数：标题→`--body-size`，行距→1.5，padding收窄28%，标题-描述间距→`clamp(0.1rem,0.2cqw,0.3rem)` |
+| Feature Grid 卡片 描述 ≥25字 | 立即应用 `data-density="compact"`：描述→`--body-l2`，行距→`--line-height-tight`，图标→`clamp(28px,2.8cqw,38px)`，标题→`--h3-size` |
+| 竖线双栏模块 任意列 items×desc_lines ≥5 | 立即应用紧凑参数或缩短描述文字（详见 layout-rules.md "竖线双栏页容量公式"） |
+
+**固化规则**：不再区分"先正常生成、溢出再修复"，所有模块在生成代码时**同步检查**描述字数，达阈值的立即应用降级。降级参数详见 [references/checklist.md](references/checklist.md)「长文本溢出专项检查」和 [references/layout-rules.md](references/layout-rules.md)「侧边块溢出优化规则」。
+
 **模块容器弹性填充规则（通用）**：
 所有内容模块容器（不限竖线/非竖线）必须遵守以下弹性规则：
 - 在 flex 行/列中的模块：加 `flex:1;display:flex;flex-direction:column;justify-content:center;`
@@ -580,6 +591,13 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - 通过条件：100% 页面（含封面/过渡/结尾）都有注释
 
 **门禁7 — 标题断行美观** → 见 [references/checklist.md](references/checklist.md) 1-7
+
+**门禁8 — 渲染验证**：
+- 生成完成后，**必须在1280×720浏览器中逐页目视验证（不可仅依赖代码审查）**
+- 逐页检查：无内容溢出/重叠，无滚动条，LOGO位置一致，文字无截断
+- 发现溢出/重叠 → 先应用降级参数（行距收紧→字号降级→padding收窄），仍溢出则拆分内容
+- 通过条件：全部页面无溢出、无重叠、无截断
+- 失败处理：修复后重新逐页验证
 
 ### 生成后自检清单（15项快速验证）
 
