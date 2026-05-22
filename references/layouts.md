@@ -488,17 +488,17 @@
       <p style="font-size:var(--small-size);color:var(--brand-green);margin-bottom:clamp(0.5rem,1cqw,1rem);">阶段一 · Phase 1</p>
       <div style="display:flex;gap:clamp(0.8rem,1.5cqw,1.5rem);flex:1;">
         <div class="reveal" data-anim="step" style="flex:1;display:flex;flex-direction:column;gap:clamp(0.3rem,0.5cqw,0.5rem);padding:clamp(0.8rem,1.5cqw,1.5rem);background:var(--card-bg);border:var(--card-border);border-radius:var(--corner-radius);justify-content:center;">
-          <span class="tag" style="align-self:flex-start;">01</span>
+          <span style="display:inline-flex;align-items:center;justify-content:center;min-width:2.2em;min-height:2.2em;border-radius:50%;background:var(--brand-green);color:#fff;font-size:var(--body-size);font-weight:600;overflow:hidden;flex-shrink:0;">01</span>
           <p style="font-size:var(--subtitle-size);font-weight:600;color:var(--text-primary);">步骤名称</p>
           <p style="font-size:var(--body-size);color:var(--text-secondary);">步骤说明</p>
         </div>
         <div class="reveal" data-anim="step" style="flex:1;display:flex;flex-direction:column;gap:clamp(0.3rem,0.5cqw,0.5rem);padding:clamp(0.8rem,1.5cqw,1.5rem);background:var(--card-bg);border:var(--card-border);border-radius:var(--corner-radius);justify-content:center;">
-          <span class="tag" style="align-self:flex-start;">02</span>
+          <span style="display:inline-flex;align-items:center;justify-content:center;min-width:2.2em;min-height:2.2em;border-radius:50%;background:var(--accent-navy);color:#fff;font-size:var(--body-size);font-weight:600;overflow:hidden;flex-shrink:0;">02</span>
           <p style="font-size:var(--subtitle-size);font-weight:600;color:var(--text-primary);">步骤名称</p>
           <p style="font-size:var(--body-size);color:var(--text-secondary);">步骤说明</p>
         </div>
         <div class="reveal" data-anim="step" style="flex:1;display:flex;flex-direction:column;gap:clamp(0.3rem,0.5cqw,0.5rem);padding:clamp(0.8rem,1.5cqw,1.5rem);background:var(--card-bg);border:var(--card-border);border-radius:var(--corner-radius);justify-content:center;">
-          <span class="tag" style="align-self:flex-start;">03</span>
+          <span style="display:inline-flex;align-items:center;justify-content:center;min-width:2.2em;min-height:2.2em;border-radius:50%;background:var(--brand-green);color:#fff;font-size:var(--body-size);font-weight:600;overflow:hidden;flex-shrink:0;">03</span>
           <p style="font-size:var(--subtitle-size);font-weight:600;color:var(--text-primary);">步骤名称</p>
           <p style="font-size:var(--body-size);color:var(--text-secondary);">步骤说明</p>
         </div>
@@ -751,15 +751,15 @@
   <div class="slide-body" style="display:flex;flex-direction:column;gap:var(--content-gap);margin-top:clamp(1rem,2cqw,2rem);">
     <!-- 绿色高亮框（客户/产品类信息） -->
     <div class="reveal" style="border-left:3px solid var(--brand-green);background:var(--brand-green-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.7rem,1.2cqw,1.4rem) clamp(0.9rem,1.4cqw,1.6rem);">
-      <p style="font-size:var(--body-size);color:var(--brand-green-dark);font-weight:500;line-height:1.6;">客户/产品类关键信息</p>
+      <p style="font-size:var(--body-size);color:var(--brand-green-dark);font-weight:500;line-height:1.8;">客户/产品类关键信息</p>
     </div>
     <!-- 蓝色高亮框（数据/合规/监管类信息） -->
     <div class="reveal" style="border-left:3px solid var(--accent-navy);background:var(--accent-navy-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.7rem,1.2cqw,1.4rem) clamp(0.9rem,1.4cqw,1.6rem);">
-      <p style="font-size:var(--body-size);color:var(--accent-navy-dark);font-weight:500;line-height:1.6;">数据/合规/监管类关键信息</p>
+      <p style="font-size:var(--body-size);color:var(--accent-navy-dark);font-weight:500;line-height:1.8;">数据/合规/监管类关键信息</p>
     </div>
     <!-- 绿色高亮框 -->
     <div class="reveal" style="border-left:3px solid var(--brand-green);background:var(--brand-green-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.7rem,1.2cqw,1.4rem) clamp(0.9rem,1.4cqw,1.6rem);">
-      <p style="font-size:var(--body-size);color:var(--brand-green-dark);font-weight:500;line-height:1.6;">另一条客户/产品类关键信息</p>
+      <p style="font-size:var(--body-size);color:var(--brand-green-dark);font-weight:500;line-height:1.8;">另一条客户/产品类关键信息</p>
     </div>
   </div>
 </section>
@@ -780,7 +780,7 @@
     <!-- 左栏：绿色侧边块（小标题+要点列表，必须有文字） -->
     <div class="reveal" style="background:var(--sidebar-bg);padding:clamp(1rem,2cqw,2rem);display:flex;flex-direction:column;justify-content:center;border-radius:var(--corner-radius);">
       <p style="font-size:var(--h3-size);font-weight:600;color:var(--brand-green-dark);line-height:1.5;margin-bottom:clamp(0.5rem,1cqw,1rem);">侧边标题</p>
-      <ul style="font-size:var(--body-l1);color:var(--text-secondary);line-height:1.6;padding-left:1em;display:flex;flex-direction:column;gap:clamp(0.4rem,0.6cqw,0.8rem);">
+      <ul style="font-size:var(--body-l1);color:var(--text-secondary);line-height:1.8;padding-left:1em;display:flex;flex-direction:column;gap:clamp(0.4rem,0.6cqw,0.8rem);">
         <li>要点一（含数据更佳）</li>
         <li>要点二</li>
         <li>要点三</li>
@@ -792,18 +792,18 @@
       <p class="reveal" style="font-size:var(--body-l1);color:var(--text-secondary);line-height:1.5;margin-bottom:0;">Anchor钩子句：从[痛点]到[解决方案]，具体内容...</p>
       <!-- 模块1：透明背景+绿竖线 -->
       <div class="reveal" style="border-left:3px solid var(--brand-green);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.7rem,1.2cqw,1.4rem) clamp(0.9rem,1.4cqw,1.6rem);">
-        <p style="font-size:var(--h3-size);color:var(--brand-green-dark);font-weight:600;line-height:1.6;margin-bottom:clamp(0.2rem,0.4cqw,0.4rem);">模块标题一</p>
-        <p style="font-size:var(--body-size);color:var(--text-primary);line-height:1.6;">模块详细描述文字，至少2行≥30字。</p>
+        <p style="font-size:var(--h3-size);color:var(--brand-green-dark);font-weight:600;line-height:1.8;margin-bottom:clamp(0.2rem,0.4cqw,0.4rem);">模块标题一</p>
+        <p style="font-size:var(--body-size);color:var(--text-primary);line-height:1.8;">模块详细描述文字，至少2行≥30字。</p>
       </div>
       <!-- 模块2：浅蓝底+蓝竖线（偶数位） -->
       <div class="reveal" style="border-left:3px solid var(--accent-navy);background:var(--accent-navy-ultra);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.7rem,1.2cqw,1.4rem) clamp(0.9rem,1.4cqw,1.6rem);">
-        <p style="font-size:var(--h3-size);color:var(--accent-navy-dark);font-weight:600;line-height:1.6;margin-bottom:clamp(0.2rem,0.4cqw,0.4rem);">模块标题二</p>
-        <p style="font-size:var(--body-size);color:var(--text-primary);line-height:1.6;">模块详细描述文字，至少2行≥30字。</p>
+        <p style="font-size:var(--h3-size);color:var(--accent-navy-dark);font-weight:600;line-height:1.8;margin-bottom:clamp(0.2rem,0.4cqw,0.4rem);">模块标题二</p>
+        <p style="font-size:var(--body-size);color:var(--text-primary);line-height:1.8;">模块详细描述文字，至少2行≥30字。</p>
       </div>
       <!-- 模块3：透明背景+绿竖线（奇数位） -->
       <div class="reveal" style="border-left:3px solid var(--brand-green);border-radius:0 var(--corner-radius) var(--corner-radius) 0;padding:clamp(0.7rem,1.2cqw,1.4rem) clamp(0.9rem,1.4cqw,1.6rem);">
-        <p style="font-size:var(--h3-size);color:var(--brand-green-dark);font-weight:600;line-height:1.6;margin-bottom:clamp(0.2rem,0.4cqw,0.4rem);">模块标题三</p>
-        <p style="font-size:var(--body-size);color:var(--text-primary);line-height:1.6;">模块详细描述文字，至少2行≥30字。</p>
+        <p style="font-size:var(--h3-size);color:var(--brand-green-dark);font-weight:600;line-height:1.8;margin-bottom:clamp(0.2rem,0.4cqw,0.4rem);">模块标题三</p>
+        <p style="font-size:var(--body-size);color:var(--text-primary);line-height:1.8;">模块详细描述文字，至少2行≥30字。</p>
       </div>
     </div>
   </div>
@@ -947,7 +947,7 @@
         <div style="flex-shrink:0;width:clamp(36px,3.6cqw,52px);height:clamp(36px,3.6cqw,52px);border-radius:10px;background:var(--brand-green-soft);color:var(--brand-green-dark);display:flex;align-items:center;justify-content:center;font-size:var(--h3-size);font-weight:700;">01</div>
         <div style="display:flex;flex-direction:column;gap:clamp(0.2rem,0.4cqw,0.4rem);">
           <h3 style="font-size:var(--h3-size);margin-bottom:0.2em;">功能名称</h3>
-          <p style="font-size:var(--body-l1);line-height:1.55;color:var(--text-secondary);">功能说明文字</p>
+          <p style="font-size:var(--body-l1);line-height:1.75;color:var(--text-secondary);">功能说明文字</p>
         </div>
       </div>
       <!-- 卡片2：蓝色图标 -->
@@ -955,7 +955,7 @@
         <div style="flex-shrink:0;width:clamp(36px,3.6cqw,52px);height:clamp(36px,3.6cqw,52px);border-radius:10px;background:var(--accent-navy-soft);color:var(--accent-navy-dark);display:flex;align-items:center;justify-content:center;font-size:var(--h3-size);font-weight:700;">02</div>
         <div style="display:flex;flex-direction:column;gap:clamp(0.2rem,0.4cqw,0.4rem);">
           <h3 style="font-size:var(--h3-size);margin-bottom:0.2em;">功能名称</h3>
-          <p style="font-size:var(--body-l1);line-height:1.55;color:var(--text-secondary);">功能说明文字</p>
+          <p style="font-size:var(--body-l1);line-height:1.75;color:var(--text-secondary);">功能说明文字</p>
         </div>
       </div>
       <!-- 卡片3：绿色图标 -->
@@ -963,7 +963,7 @@
         <div style="flex-shrink:0;width:clamp(36px,3.6cqw,52px);height:clamp(36px,3.6cqw,52px);border-radius:10px;background:var(--brand-green-soft);color:var(--brand-green-dark);display:flex;align-items:center;justify-content:center;font-size:var(--h3-size);font-weight:700;">03</div>
         <div style="display:flex;flex-direction:column;gap:clamp(0.2rem,0.4cqw,0.4rem);">
           <h3 style="font-size:var(--h3-size);margin-bottom:0.2em;">功能名称</h3>
-          <p style="font-size:var(--body-l1);line-height:1.55;color:var(--text-secondary);">功能说明文字</p>
+          <p style="font-size:var(--body-l1);line-height:1.75;color:var(--text-secondary);">功能说明文字</p>
         </div>
       </div>
       <!-- 卡片4：蓝色图标 -->
@@ -971,7 +971,7 @@
         <div style="flex-shrink:0;width:clamp(36px,3.6cqw,52px);height:clamp(36px,3.6cqw,52px);border-radius:10px;background:var(--accent-navy-soft);color:var(--accent-navy-dark);display:flex;align-items:center;justify-content:center;font-size:var(--h3-size);font-weight:700;">04</div>
         <div style="display:flex;flex-direction:column;gap:clamp(0.2rem,0.4cqw,0.4rem);">
           <h3 style="font-size:var(--h3-size);margin-bottom:0.2em;">功能名称</h3>
-          <p style="font-size:var(--body-l1);line-height:1.55;color:var(--text-secondary);">功能说明文字</p>
+          <p style="font-size:var(--body-l1);line-height:1.75;color:var(--text-secondary);">功能说明文字</p>
         </div>
       </div>
     </div>
@@ -1654,3 +1654,18 @@
 | 6 | 占比/构成 | L19 Chart Donut 6段 | — | 6色循环色板 |
 | 7+ | 密集功能 | L15 Feature Grid 2×4(dense) | Text-Heavy 双栏 | dense密度 |
 | 任意 | 架构/关系 | L20 Node Diagram | — | 按节点数选变体 |
+
+**决策规则**：
+- 5模块页面**必须**使用 Split Layout（1+4/2+3/左大右4），不得强行塞入 Feature Grid 或竖线模块
+- 4模块有多种排布选择时，优先选与前后页不同结构的变体
+- 3模块首选 Feature Grid 3横排（功能类）或 Node Diagram（关系类），避免与相邻页同结构
+
+**模块数量与版式匹配规则（NON-NEGOTIABLE）**：
+- Highlight Box **仅2个独立要点**时：禁止使用标准并排2模块；必须选其一——
+  - 改用 **Two Column（竖线双栏）+ 左绿侧边块（3fr:8fr）** 布局
+  - 或**补第3个完整模块凑成3框** → 使用标准 Highlight Box 纵向3框模板。补的模块必须满足（三选一）：①数据型callout（含关键数字/指标）②引用型总结（共性提炼）③增值说明（主题下第三维信息）。格式：h3标题 + p描述段，禁止纯色块或单句短文字
+  - 或使用纵向2框变体：容器 `display:flex;flex-direction:column;flex:1;`，每框 `flex:1;justify-content:center;` 平分垂直空间（仅当总字数≥200字时可用，字数不足时纵向拉伸无效，必须改用前两种方案）
+- Feature Grid **仅2个卡片**时：禁止使用卡片页（2个卡片必导致底部大面积空白）；必须改用竖线双栏模块（Two Column 双文字栏变体）
+- Two Column 双文字栏 **左右各仅2个模块**时：每个模块内的 `<p>` 描述段必须加 `flex:1;display:flex;align-items:center;`，使文字块纵向拉伸填充，禁止顶部对齐后留出底部空白
+- **Metric Row 页（仅4列无框数字）**：若仅有 1 行 anchor 句 + 4 列数字指标且无底部填充区块，判定为底部空白超标。必须在指标行下方补充 callout/数据表/趋势块，使其内容总字数≥120字
+- **所有内容页**（封面/结尾除外）：任意模块数≤3且非竖向堆叠的页，必须检查底部空白；超标则执行垂直拉伸填充；模块数≤2且字数<200字时按"内容量不足直接重构"处理

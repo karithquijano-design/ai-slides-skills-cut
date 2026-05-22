@@ -78,12 +78,12 @@
 - **主动触发器规则**：任何 Highlight Box / 竖线模块的描述文字 ≥30 个中文字符时，必须在生成代码时直接应用降级参数，无需等待内容溢出
 - **降级清单**（描述≥30字时强制执行）：
   - 模块标题：`font-size:var(--body-size)`（从 `--h2-size` 降1.5级），`line-height:1.5`
-  - 模块描述：`font-size:var(--body-l1)`（从 `--body-size` 降1级），`line-height:1.5`
+  - 模块描述：`font-size:var(--body-desc)`（从 `--body-size` 降1级），`line-height:1.5`
   - 模块内距：收窄28%（`padding:clamp(0.5rem,0.8cqw,1rem) clamp(0.7rem,1.2cqw,1.4rem)`）
   - 模块内标题与描述间距：`clamp(0.1rem,0.2cqw,0.3rem)`
 - **Feature Grid 长文本处理**：卡片描述 ≥25字时：
   - 使用 `data-density="compact"`
-  - 描述字号从 `--body-l1` 降至 `--body-l2`，行距从 `--line-height-body` 收紧至 `--line-height-tight`
+  - 描述字号从 `--body-desc` 降至 `--body-l2`，行距从 `--line-height-body` 收紧至 `--line-height-tight`
   - 卡片内距收窄，标题从 `--h2-size` 降至 `--h3-size`
   - 卡片图标尺寸缩小（`width/height: clamp(28px,2.8cqw,38px)`）
 
@@ -142,6 +142,27 @@
 **现象**：大标题字号过大，每行只能放1-2个字
 
 **做法**：中文标题≤5字且 `nowrap`；长标题按分档表降字号；必要时 `<br>` 手工断行。
+
+### 1-7. 标题断行不美观
+
+**现象**：短标题被强制分两行；单字行；两行字数差异过大
+
+**单行优先原则（最高优先级）**：
+- ≤10个中文字符的内容页标题，**禁止**手动加 `<br>` 强制分两行。如"平台核心功能模块"（7字）、"平台建设里程碑"（7字）等，保持单行
+- 封面页标题（`var(--hero-size)` 6.4cqw）仅当 ≥12字时才分两行
+- 中英混排标题如 "三级审批与SLA保障"（9字）——一行排得下，禁止 `<br>`
+- 仅当标题 ≥11字且行宽确实不够时，才在语义边界插入 `<br>`
+- 中文标题字数包括标点
+
+**断行规则**：
+- 禁止任何标题出现单字行（如"审计与合规体"+"系"→单字"系"行为不合格）
+- 两行标题字数差必须≤3字（禁止一行满一行空的不均匀断行）
+- 断点必须在语义边界（中文短语边界 / 中英混排边界 / 标点后），禁止在词中断裂
+- 标题超过两行必须精简（≤2行）
+
+**做法**：如果标题≤10字但被强制分两行，移除 `<br>` 恢复单行；如果≥11字确实需要分两行，在语义边界插入 `<br>` 手动断行
+
+**通过条件**：100% 标题满足上述规则
 
 ---
 
@@ -250,8 +271,8 @@
 自适应排版（全局字号已上移2级写死，中文行距标准写死）
   [ ] 所有字号使用预定义CSS变量（--title-size/--body-size/--small-size等）
   [ ] 无直接写clamp()或固定px值的字号
-  [ ] 字号符合新基准：title=2.5cqw, h2=2.35cqw, h3=2.15cqw, subtitle=2.0cqw, body=1.75cqw, body-l1=1.40cqw, body-l2=1.05cqw, small=1.45cqw, stat=2.85cqw, hero=6.4cqw, section=5.2cqw
-  [ ] 行距符合中文标准：title=1.5, body=1.7, tight=1.6。严禁使用2.5以上行距
+  [ ] 字号符合新基准：title=2.5cqw, h2=2.55cqw, h3=2.15cqw, subtitle=2.0cqw, body=1.75cqw, body-desc=1.65cqw, body-l1=1.40cqw, body-l2=1.35cqw, small=1.45cqw, stat=2.85cqw, hero=6.4cqw, section=5.2cqw
+  [ ] 行距符合中文标准：title=1.5, body=1.9, tight=1.8。严禁使用2.5以上行距
   [ ] 中文大标题按页面类型分档（封面页=`var(--hero-size)` 6.4cqw，内容页=`var(--content-title-size)` 2.6cqw，章节/结尾=`var(--section-title-size)` 5.2cqw）
   [ ] 相邻字号层级cqw差值≤1.0，无断崖式跳跃
   [ ] 标题/正文字号比例在1.5~2.5倍之间（禁止3倍以上悬殊差距）

@@ -192,7 +192,7 @@
       }
       .callout-text {
         font-size: var(--body-size);
-        line-height: var(--line-height-body, 1.6);
+        line-height: var(--line-height-body, 1.8);
         color: var(--text-primary);
       }
       .callout-src {
@@ -201,7 +201,7 @@
         margin-top: clamp(0.3rem, 0.5cqw, 0.5rem);
       }
 
-      /* Tag — 活泼风专用 */
+      /* Tag — 活泼风/Pipeline 步骤标签 */
       .tag {
         display: inline-block;
         padding: 0.2em 0.8em;
@@ -210,6 +210,21 @@
         border-radius: var(--corner-radius);
         font-size: var(--small-size);
         font-weight: 600;
+        overflow: hidden; /* 防字号增大时数字溢出 */
+      }
+
+      /* Pipeline 步骤编号圆圈 — 随字号自适应缩放（em相对单位+overflow兜底） */
+      .step-circle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 2.2em;
+        min-height: 2.2em;
+        border-radius: 50%;
+        font-size: var(--body-size);
+        font-weight: 600;
+        overflow: hidden;
+        flex-shrink: 0;
       }
 
       /* Stat Grid */
@@ -721,17 +736,17 @@ If user chose "No images" in Phase 1, skip entirely. If images were provided:
 **Content Page Title Upgrade（内容页标题升级，NON-NEGOTIABLE）：**
 - 所有非封面页标题（内容页/章节分隔页/结尾页）使用 `--content-title-size`（2.6cqw）替代 `--title-size`（2.1cqw）
 - 章节分隔页标题保持 5.2cqw，结尾页标题保持 5.2cqw，封面页标题保持 6.4cqw
-- h3标题升级为 `--h2-size`（2.35cqw），与原h3拉开层级
+- h3标题升级为 `--h2-size`（2.55cqw），与原h3拉开层级
 
 **Module Content Font Rule（模块内容字号规则，NON-NEGOTIABLE）：**
-- 模块标题(h3)：`--h2-size`（2.35cqw）
-- 模块描述/解释：`--body-l1`（1.40cqw），**严禁使用 `--subtitle-size` 作为描述字号**（`--subtitle-size` 仅用于模块标题/大号强调）
-- 模块注释：`--body-l1`（1.40cqw），与描述同字号，颜色不变
+- 模块标题(h3)：`--h2-size`（2.55cqw）
+- 模块描述/解释：`--body-desc`（1.65cqw），**严禁使用 `--subtitle-size` 作为描述字号**（`--subtitle-size` 仅用于模块标题/大号强调）
+- 模块注释：`--body-l1`（1.40cqw），颜色不变
 - 钩子句：`--body-l1`（1.40cqw）不变，标签栏：`--small-size` 不变
 - 图标适量变大
 - **≤3模块和4+模块统一使用上述字号**
 - Pipeline步卡例外：标题 ≥ `--subtitle-size`（2.0cqw），描述 ≥ `--body-size`（1.75cqw / compact下1.25cqw），行距 ≥ 1.6
-- 无左侧栏2模块页面例外（Text-Heavy、Highlight Box、Comparison Dual等）：描述/列表字号 ≥ `--body-l1`（1.40cqw），行距 ≥ 2.0
+- 无左侧栏2模块页面例外（Text-Heavy、Highlight Box、Comparison Dual等）：描述/列表字号 ≥ `--body-desc`（1.65cqw），行距 ≥ 2.0
 - 解释文字每行≤30字，段落不超过一行，拆分为短句
 - ≤3模块解释≤5句，4+模块解释≤3句
 
@@ -741,7 +756,7 @@ If user chose "No images" in Phase 1, skip entirely. If images were provided:
 
 **Cover/Closing/Section Font Rule（封面/结尾/分隔页字号）：**
 - 标题：6.4cqw（封面）/ 5.2cqw（章节分隔/结尾）
-- 非标题：`--h2-size`（2.35cqw）
+- 非标题：`--h2-size`（2.55cqw）
 - 章节分隔页标题在左侧白板居中
 
 **Line Fill Rule（线条布局浅色填充，P1级强制）：**
@@ -861,7 +876,7 @@ If user chose "No images" in Phase 1, skip entirely. If images were provided:
 **Whitespace Fix Rules（空白修复规则，强制执行）：**
 - 空白定义：没有文字的区域就是空白。色块无文字=空白，装饰线=空白，只有可阅读文字不算空白
 - 只加色块不加文字=无效修复，空白仍然存在
-- 下方空白超页面1/3 → 第1步:line-height+0.1 → 第2步:再+0.1(上限1.8) → 第3步:加**带文字的**浅绿底色块 → 第4步:合并页
+- 下方空白超页面1/3 → 第1步:line-height+0.1 → 第2步:再+0.1(上限2.0) → 第3步:加**带文字的**浅绿底色块 → 第4步:合并页
 - 右边空白超页面1/3 → 第1步:gap+2 → 第2步:加**带文字的**绿色填充块 → 第3步:改左文右文(两侧都有文字) → 第4步:通栏布局+带文字总结
 - 任何方向空白超40% = 该页不合格，必须修复后才能继续生成
 

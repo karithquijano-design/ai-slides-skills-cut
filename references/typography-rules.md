@@ -15,12 +15,12 @@
 | --stat-size | clamp(2.5rem, 2.85cqw, 5.5rem) | ≈79px 大数字/KPI |
 | --content-title-size | clamp(2.2rem, 2.6cqw, 4.5rem) | ≈72px 内容页标题（冻结） |
 | --title-size | clamp(2.1rem, 2.5cqw, 4.2rem) | ≈69px 基础标题参考值 |
-| --h2-size | clamp(1.9rem, 2.35cqw, 3.7rem) | ≈65px 二级标题 |
+| --h2-size | clamp(2.0rem, 2.55cqw, 4.0rem) | ≈69px 二级标题 |
 | --h3-size | clamp(1.75rem, 2.15cqw, 3.4rem) | ≈59px 三级标题（模块标题改用--h2-size） |
 | --subtitle-size | clamp(1.6rem, 2.0cqw, 3.2rem) | ≈55px 副标题/强调 |
 | --body-size | clamp(1.4rem, 1.75cqw, 2.8rem) | ≈48px 正文 |
 | --body-l1 | clamp(1.1rem, 1.40cqw, 2.2rem) | ≈39px 一级正文 |
-| --body-l2 | clamp(0.95rem, 1.05cqw, 1.6rem) | ≈29px 二级正文 |
+| --body-l2 | clamp(1.1rem, 1.35cqw, 2.0rem) | ≈35px 二级正文 |
 | --small-size | clamp(1.1rem, 1.45cqw, 2.2rem) | ≈28px 注释/标签 |
 
 ---
@@ -28,10 +28,10 @@
 ## 中文行距标准（NON-NEGOTIABLE）
 
 - --line-height-title: **1.5**（标题紧凑，中文方块字视觉面积大，不宜过松）
-- --line-height-body: **1.7**（正文标准，中文排版黄金区间1.6-1.8）
-- --line-height-tight: **1.6**（紧凑排版，列表/表格内使用）
-- 严肃风(紧凑): body=1.6, tight=1.5
-- 温柔风(宽松): body=1.85, tight=1.7
+- --line-height-body: **1.9**（正文标准，中文排版黄金区间）
+- --line-height-tight: **1.8**（紧凑排版，列表/表格内使用）
+- 严肃风(紧凑): body=1.8, tight=1.7
+- 温柔风(宽松): body=2.0, tight=1.9
 - 严禁使用2.5以上的行距，中文2.5+会导致行间空白过大、页面溢出
 
 ---
@@ -66,18 +66,18 @@
 | 元素 | 字号变量 | cqw值 | 说明 |
 |------|---------|------|------|
 | 页面标题 | `--content-title-size` | 2.6cqw | 冻结不变 |
-| 模块标题(h3) | `--h2-size` | 2.35cqw | 比原h3大1级 |
-| 模块描述/解释 | `--body-l1` | 1.40cqw | 注释同字号，标准描述字号 |
-| 模块注释 | `--body-l1` | 1.40cqw | 与描述同字号，颜色不变 |
+| 模块标题(h3) | `--h2-size` | 2.55cqw | 比原h3大1级 |
+| 模块描述/解释 | `--body-desc` | 1.65cqw | 描述专用，比注释大1级 |
+| 模块注释 | `--body-l1` | 1.40cqw | 注释保持原色不变 |
 | 钩子句 | `--body-l1` | 1.40cqw | 不变 |
 | 模块图标 | 适量变大 | — | 比默认大1-2cqw |
 
-- **模块注释字号 = 描述字号**（`--body-l1`），颜色不变（注释保持 `var(--text-secondary)` 或 `var(--brand-green-dark)` 等原色）
+- **模块描述/解释使用 `--body-desc`（1.65cqw）**，注释使用 `--body-l1`（1.40cqw）**两者不再同字号**，注释颜色保持 `var(--text-secondary)` 或 `var(--brand-green-dark)` 等原色
 - **≤3模块页面**和**4+模块页面**统一使用上述字号，不再区分模块数量的字号策略
 - **例外**：hook句子保持 `--body-l1` 不变，标签栏文字保持 `--small-size` 不变
 - **Pipeline步卡例外**：步卡标题 ≥ `--subtitle-size`（2.0cqw），描述 ≥ `--body-size`（1.75cqw / compact下1.25cqw）
-- **无左侧栏2模块页面例外**（Text-Heavy、Highlight Box、Comparison Dual等）：描述/列表字号 ≥ `--body-l1`（1.40cqw），行距 ≥ 2.0
-- h3标题本身升级为 `--h2-size`（2.35cqw），与原h3拉开层级
+- **无左侧栏2模块页面例外**（Text-Heavy、Highlight Box、Comparison Dual等）：描述/列表字号 ≥ `--body-desc`（1.65cqw），行距 ≥ 2.0
+- h3标题本身升级为 `--h2-size`（2.55cqw），与原h3拉开层级
 - 仅模块内的 `p`/`span`/`li` 等描述性文字受此规则影响
 
 ### 目录页字号规则
@@ -88,7 +88,7 @@
 ### 封面/结尾/章节分隔页字号规则
 
 - 标题：`var(--hero-size)` 6.4cqw（封面）/ `var(--section-title-size)` 5.2cqw（章节分隔/结尾）
-- 非标题文字：`--h2-size`（2.35cqw，=内容页注释+2级）
+- 非标题文字：`--h2-size`（2.55cqw，=内容页注释+2级）
 - 章节分隔页标题在左侧白板区域内垂直居中
 
 ---
@@ -163,4 +163,46 @@
 
 ## 行间距
 
-标题 `line-height: 1.5`，正文 `line-height: 1.6-1.85`，根据内容密度微调。中文方块字视觉面积大于英文同字号，行距超过1.9会导致行间空白失控、内容溢出。
+标题 `line-height: 1.5`，正文 `line-height: 1.8-2.0`，根据内容密度微调。中文方块字视觉面积大于英文同字号，行距超过2.2会导致行间空白失控、内容溢出。
+
+---
+
+## 间距层级（Spacing Scale）
+
+所有间距使用 `cqw` + `clamp()`，配合 `margin:0` 重置（见 BASE STYLES），防止浏览器默认 margin + flex gap 叠加导致间距翻倍。
+
+| Token | 值 | 用途 |
+|-------|-----|------|
+| `--header-body-gap` | `clamp(0.4rem, 1cqw, 1rem)` | 标题行与正文区间距 |
+| `--content-gap` | `clamp(1rem, 2cqw, 2rem)` | 模块与模块之间间距 |
+| `--element-gap` | `clamp(0.5rem, 1cqw, 1.2rem)` | 模块内元素间距 |
+| `--section-gap` | `clamp(1.2rem, 2.5cqw, 2.5rem)` | 章节/大板块间间距 |
+
+---
+
+## Compact 密度规格（内容密集时使用）
+
+当内容量超过标准容量时（如 Highlight Box ≥3框、Feature Grid ≥6卡片），使用 `data-density="compact"`，配合以下字号/间距：
+
+| 场景 | padding | 标题字号 | 描述字号 | line-height |
+|------|---------|---------|---------|-------------|
+| Highlight Box (≥3框) | `clamp(0.8rem, 1.2cqw, 1.4rem)` | `--body-size` | `--body-l1` | 1.5 |
+| Feature Grid (6卡片) | `clamp(0.8rem, 1.2cqw, 1.2rem)` | `--h3-size` | `--body-l2` | 1.5 |
+| Metric Row (2×3) | `clamp(0.6rem, 1cqw, 1rem)` | `--stat-size` | `--small-size` | 1.4 |
+
+---
+
+## 内容密度上限
+
+| 幻灯片类型 | 推荐内容量 | 最大内容量（不得超出） |
+|-----------|-----------|-------------------|
+| 封面页 | 1主标题 + 1副标题 + 标签语 | 1主标题 + 1副标题 + 标签语 + 1行日期/部门 |
+| 内容页 | 1标题 + 5-8要点 或 1标题 + 3-4段落 | 1标题 + 10要点（必须分2栏） 或 1标题 + 5段落 |
+| 数据页 | 1标题 + 4-6 KPI卡片 | 1标题 + 8 KPI卡片（必须2x4网格） |
+| 对比页 | 1标题 + 左右各4-6要点 | 1标题 + 左右各7要点 |
+| 流程页 | 1标题 + 4-6步骤（2×2/2×3网格） | 1标题 + 8步骤（必须2行排列） |
+| 引用页 | 1引用（≤4行）+ 出处 | 1引用（≤5行）+ 出处 + 1行解读 |
+| 表格页 | 1标题 + 6-10行表格 | 1标题 + ≤12行表格 |
+| 文字密集页 | 1标题 + 6-10条要点（分2栏） | 1标题 + ≤14条要点（必须2栏或3栏） |
+
+**原则**：优先填满页面再拆分。视觉填充率55%-80%是目标区间，宁多勿少。内容略多可通过分栏、收紧行距、缩小字号适配，不必急于拆分。只有当内容确实无法通过排版适配且视觉填充率超85%时才拆分。

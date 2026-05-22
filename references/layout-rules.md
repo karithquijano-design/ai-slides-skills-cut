@@ -179,6 +179,7 @@ Pipeline 步卡因天然结构（编号tag + 步名 + 1行描述）无法达到�
 - 步卡标题字号 ≥ `--subtitle-size`（2.0cqw），描述字号 ≥ `--body-size`（compact下1.25cqw）
 - 步卡行距 ≥ 1.6
 - 步卡容器必须包含 `flex:1;display:flex;flex-direction:column;justify-content:center;`
+- **步卡编号圆圈自适应**：圆圈使用 `min-width/min-height:2.2em`（em相对单位，随字号等比缩放），`border-radius:50%`，`overflow:hidden` 防数字溢出，`font-size:var(--body-size)`。使用 `.step-circle` 类或等效内联样式，绿蓝交替
 - 此规则替代上述行数要求中的行数/字数限制（Pipeline不按常规行数判定）
 
 ### 解释文字格式规则
@@ -193,7 +194,7 @@ Pipeline 步卡因天然结构（编号tag + 步名 + 1行描述）无法达到�
 
 无左侧栏（grid双栏或flex并排）的2模块页面（如 Text-Heavy、Highlight Box、Comparison Dual 等）必须遵守：
 
-- 描述/列表字号 ≥ `--body-l1`（1.40cqw）
+- 描述/列表字号 ≥ `--body-desc`（1.65cqw）
 - 行距 ≥ 2.0（宽松排版提升紧凑密度下的阅读舒适度）
 - 每个模块容器必须加 `flex:1;display:flex;flex-direction:column;justify-content:center;` 实现自适应填充与内容垂直居中
 - 双列 grid 布局下，两列宽度用 `1fr 1fr`，禁止固定宽度差
@@ -215,7 +216,7 @@ Pipeline 步卡因天然结构（编号tag + 步名 + 1行描述）无法达到�
 
 - 禁止将短标签（"灵活高效"、"集成便捷"等4字短语）作为完整描述
 - 每个模块的第一个 `<p>` 必须是完整句，不得以项目符号/图标开头
-- 描述性文字字号标准为 `--body-l1`（1.40cqw），注释同字号。**严禁使用 `--subtitle-size` 作为描述字号**（`--subtitle-size` 仅用于模块标题或大号强调）
+- 描述性文字字号标准为 `--body-desc`（1.65cqw），注释为 `--body-l1`（1.40cqw）。**严禁使用 `--subtitle-size` 作为描述字号**（`--subtitle-size` 仅用于模块标题或大号强调）
 
 ---
 
@@ -289,16 +290,16 @@ Pipeline 步卡因天然结构（编号tag + 步名 + 1行描述）无法达到�
 
 | 模块数量 | 每模块行数 | 每模块最少字数 | 解释句数 | 字号策略 |
 |---------|-----------|--------------|---------|---------|
-| 1 个模块 | ≥8 行 | ≥120 字 | ≤5 句 | 模块标题 `--h2-size`，描述/注释 `--body-l1` |
-| 2 个模块（+左侧栏） | 3-5 行 | ≥60 字 | ≤5 句 | 模块标题 `--h2-size`，描述/注释 `--body-l1` |
-| 3 个模块（+左侧栏） | ≥5 行 | ≥80 字 | ≤5 句 | 模块标题 `--h2-size`，描述/注释 `--body-l1` |
-| 4+ 个模块 | 3-5 行 | ≥50 字 | ≤3 句 | 模块标题 `--h2-size`，描述/注释 `--body-l1` |
+| 1 个模块 | ≥8 行 | ≥120 字 | ≤5 句 | 模块标题 `--h2-size`，描述 `--body-desc`，注释 `--body-l1` |
+| 2 个模块（+左侧栏） | 3-5 行 | ≥60 字 | ≤5 句 | 模块标题 `--h2-size`，描述 `--body-desc`，注释 `--body-l1` |
+| 3 个模块（+左侧栏） | ≥5 行 | ≥80 字 | ≤5 句 | 模块标题 `--h2-size`，描述 `--body-desc`，注释 `--body-l1` |
+| 4+ 个模块 | 3-5 行 | ≥50 字 | ≤3 句 | 模块标题 `--h2-size`，描述 `--body-desc`，注释 `--body-l1` |
 
 ### 缩减规则细节
 
 - 模块数量计算：页面内独立的内容卡片、竖线框、指标卡、步骤框等，每个算 1 个模块
 - 不计入模块的：页面标题、钩子句、图例区、底部补充块
-- 4+ 模块时，模块描述文字可使用 `font-size:var(--body-l1)` 替代升级字号
+- 4+ 模块时，模块描述文字可使用 `font-size:var(--body-desc)` 替代升级字号
 - 4+ 模块时，模块内部间距可缩减至 `gap:clamp(0.1rem,0.2cqw,0.3rem)`
 - 模块数目超过 4 个时优先使用 grid 多列布局（2 列或 3 列），减少单列堆叠高度
 
@@ -334,3 +335,97 @@ Pipeline 步卡因天然结构（编号tag + 步名 + 1行描述）无法达到�
 - 一种带边框，另一种纯背景
 
 > **例外**：Feature Grid 卡片网格之间、同排 Metric Row 卡片之间属于同种模块，不适用此规则。
+
+---
+
+## 空白治理快速流程（优先执行）
+
+当页面看起来"空"时，必须按以下顺序处理（不可跳步）：
+
+1. **先判定是否不合格**：
+   - 下方空白 > 1/3 或右侧空白 > 1/3
+   - 任一方向空白 > 40%
+2. **先调排版参数，不先拆页**：
+   - 正文 `line-height` 每次 +0.1（上限 2.0）
+   - 非章节分隔页优先从 `relaxed` 调为 `normal`，必要时 `compact`
+3. **垂直拉伸填充（优先于加内容）**：
+   - 底部空白 > 1/4 时，检查是否可做垂直拉伸——
+   - **容器级拉伸**：给模块的外层容器加 `display:flex;flex-direction:column;flex:1;` 或 `justify-content:space-between`，让模块组撑满 `.slide-body` 的 `1fr` 高度
+   - **模块内拉伸**：每个模块内的描述段 `<p>` 加 `flex:1` + `display:flex;align-items:center`，让文字块占满模块垂直空间
+   - **2模块纵向变体**：Highlight Box 仅2框时，容器改用 `display:flex;flex-direction:column;flex:1;`，每框加 `flex:1;display:flex;flex-direction:column;justify-content:center;` 平分垂直空间
+   - **2模块横向变体**：并排2模块时，容器加 `display:flex;flex:1;`，每模块加 `flex:1;display:flex;flex-direction:column;justify-content:center;` 等分水平空间 + 垂直撑满
+   - **Feature Grid/卡片页**：卡片数<4时，每张卡片内的描述段必须加 `flex:1;display:flex;align-items:center;`，使单行文字在卡片内垂直居中填充
+4. **内容量不足直接重构（NON-NEGOTIABLE）**：
+   - 内容页模块数≤2 且 总字数 < 200字 → 跳过柔性修复，直接重构版式（拉伸/补内容对内容量太少无效）
+   - 重构方案优先级：
+     ① 合并到相邻页（两页同主题时合并为1页）
+     ② 加第3个完整模块（带 h3 标题 + p 描述段，必须与被补页面主题相关）
+     ③ 切换为竖线双栏+左绿侧边块布局（3fr:8fr）
+5. **再补"有文字"的填充内容**：
+   - 补**带标题+描述的完整模块**：Highlight Box ≤2框时，强制补1个配套模块凑成3框
+   - 填充物标准：必须满足以下之一——
+     - **数据型callout**：包含1-2个关键数字/指标
+     - **引用型总结**：从已有2框内容中提炼的共同结论
+     - **增值说明**：该主题下未被前2框覆盖的第三维度信息
+   - 格式：与标准 Highlight Box 框一致（h3 标题 + p 描述段），禁止纯色块或单句短文字
+6. **仍不达标再重构**：
+   - 改为双栏/竖排结构，或与相邻页合并
+
+> 只加色块不加文字 = 无效修复。
+
+---
+
+## 侧边块溢出优化规则
+
+**主动触发器**：当模块描述文字 ≥30字 时，**必须**在生成代码时直接应用以下降级参数，无需等待内容溢出。此规则防止参考代码默认 padding/gap 值偏大导致长文本内容截断。
+
+当右栏模块内容溢出时（或触发主动触发器时），按以下顺序降级字号与间距：
+
+- **模块标题** → `font-size:var(--body-size)`（从 h3-size 降1.5级），`line-height:1.5`
+- **模块描述** → `font-size:var(--body-desc)`（从 body-size 降1级），`line-height:1.5`
+- **侧边栏标题** → `font-size:var(--body-size)`（从 h3-size 降1.5级）
+- **侧边栏列表** → `font-size:var(--body-l2)`（从 body-l1 降1级）
+- **模块内距** → 收窄28%：`padding:clamp(0.5rem,0.8cqw,1rem) clamp(0.7rem,1.2cqw,1.4rem)`
+- **模块内 gap** → 标题与描述间距 `clamp(0.1rem,0.2cqw,0.3rem)`
+
+---
+
+## 章节分隔页色块填充规则
+
+章节分隔页（Section Divider）虽不适用"≤3模块竖向排版"规则，但**必须遵守绿色色块填充规则**：
+
+### 色块位置自适应判断（关键规则）
+
+1. **判断左侧文字区域宽度**：
+   - 左侧文字版（标题+描述）宽度 < PPT宽度的50% → **色块放下方**（上下布局）
+   - 左侧文字版宽度 ≥ PPT宽度的50% → **色块放右侧**（左右布局）
+
+2. **左右布局（色块在右侧）**：
+   - 采用左右两栏布局（比例 7fr 4fr 或 8fr 3fr）
+   - **前置条件**：本布局仅适用于 slide 有标准 padding（`var(--slide-padding)`）时。若 slide 已设 `padding:0`，则必须改用纯白居中版式（无绿色块），或移除 slide 的 `padding:0`、改用标准 padding + 负边距方案
+   - **内部容器必须跨满 slide 全高**：`.slide` 的 CSS grid 为 `auto 1fr auto`（三行），章节分隔页的唯一子容器默认只占第一行——必须加 `grid-row:1/-1; height:100%` 强制跨满三行，否则负边距无法接底
+   - **右侧色块必须从页面顶部边缘延伸到底部边缘**：由于 `.slide` 自带 `padding`，仅靠 `height: 100%` 无法填满色块上下空白——必须使用**负边距突破 slide padding**。`margin-bottom` 与 `.slide` 的 `padding-bottom`（即 `var(--footer-height)`）一致：
+     ```
+     margin-top: calc(-1 * var(--slide-padding));
+     margin-right: calc(-1 * var(--slide-padding));
+     margin-bottom: calc(-1 * var(--footer-height));
+     ```
+   - 禁止右侧色块只占一小块高度（如只占50%高度=违规）
+   - 右侧色块样式：`background: var(--brand-green); margin-top: calc(-1 * var(--slide-padding)); margin-right: calc(-1 * var(--slide-padding)); margin-bottom: calc(-1 * var(--footer-height)); padding: clamp(1.5rem, 3cqw, 3rem); display: flex; flex-direction: column; justify-content: center;`
+   - **必须使用品牌绿色（#00A758）**，不得使用浅绿（var(--brand-green-soft)）
+   - **色块内文字行距**：固定为 `line-height: 1.5`
+   - **左栏文字必须垂直+水平居中**：左栏 `justify-content:center; align-items:center`，使文字视觉重心与右侧色块的垂直中轴对齐，brand-rule水平居中。严禁使用 `justify-content:flex-start` 或 `align-items:flex-start`
+
+3. **上下布局（色块在下方）**：
+   - 采用上下两栏布局（上方标题区 + 下方色块区）
+   - 下方色块全宽填充：`grid-template-rows: auto 1fr` 或 `flex: 1`
+   - 下方色块样式：`background: var(--brand-green); padding: clamp(1.5rem, 3cqw, 3rem); width: 100%;`
+   - **必须使用品牌绿色（#00A758）**
+
+4. **色块内容**：可包含章节要点预览（3-4条）、核心数据、引用金句、或章节关键词标签云
+5. **色块内必须有文字**：不得为空色块（空色块=空白）
+
+**HTML骨架**详见 [layouts.md](layouts.md) Layout 2。关键要点：
+- 左右布局：内部 grid 容器必须加 `grid-row:1/-1; height:100%`（跨满 slide 三行），否则负边距无法接底
+- 左栏 `justify-content:center` 垂直居中，右栏绿色块负边距接顶接底
+- 上下布局：内部 flex 容器加 `grid-row:1/-1`，下方色块 `flex:1` 全宽填充
