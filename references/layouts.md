@@ -1,6 +1,6 @@
 # 版式骨架库（Layouts）
 
-22种白绿品牌专用版式骨架。每种都是完整可粘贴的 `<section>` 代码块，直接替换文案即可。
+26种白绿品牌专用版式骨架。每种都是完整可粘贴的 `<section>` 代码块，直接替换文案即可。
 
 ---
 
@@ -80,9 +80,9 @@
    - 竖线2列模块结构（Text-Heavy/Two Column 的 border-left 版）整份PPT ≤ **3页**
    - 同结构检测：主体区域布局相同即计为同结构，不受版式名称限制
    - 任何一种结构在整个PPT中使用不得超过3页
-6. **新增7种版式强制配额**：
+6. **新版式强制配额**：
    - ≥8页PPT：Highlight Box / Metric Row / Feature Grid / Chart Bar / Chart Donut / Node Diagram / Split Layout 至少使用 **3种**
-   - ≥12页PPT：7种新版式至少使用 **5种**，且 Highlight Box + Metric Row + Feature Grid 三种基础版式每种至少1页
+   - ≥12页PPT：新版式至少使用 **5种**，且 Highlight Box + Metric Row + Feature Grid 三种基础版式每种至少1页，Timeline/Color Block/Icon Dashboard/Progress Track 中至少使用1种
 7. **版式替换策略**（竖线模块超额时）：
    - 竖线模块 → Feature Grid（同类内容用图标+文字卡片展示）
    - 竖线模块 → Highlight Box（要点强调用高亮框展示）
@@ -1633,27 +1633,35 @@
 | 2 | 要点强调 | L13 Highlight Box 2框横排 | L13 左绿侧边+2竖排 | ≤3模块侧边块优先 |
 | 2 | 数字指标 | L14 Metric Row 2列 | L3 KPI Hero 2卡 | Metric Row更轻量 |
 | 2 | 图文混排 | L4 Two Column 左文右图 | — | 7:5分栏 |
+| 2 | 核心结论 | L24 Color Block 绿蓝双栏 | L13 Highlight Box | 色块冲击力更强 |
 | 3 | 功能/特性 | L15 Feature Grid 3横排 | L13 Highlight Box 3竖排 | 横排更适合带图标的特性 |
 | 3 | 关系展示 | L20 Node Diagram 3节点 | — | 中心+2下级圆 |
 | 3 | 要点强调 | L13 Highlight Box 3竖排 | L13 左绿侧边+3竖排 | ≤3模块侧边块优先 |
 | 3 | 层级差异 | L21 Split 品字型(1上2下) | — | 上1大+下2小 |
 | 3 | 数字指标 | L14 Metric Row 3列 | — | 绿蓝绿交替顶线 |
+| 3 | 平台能力 | L25 Icon Dashboard 3列 | L15 Feature Grid 3横排 | 无框图标+短描述，描述≤15字 |
 | 4 | 编号/功能 | L15 Feature Grid 2×2编号 | L15 Feature Grid 2×2图标 | 编号圆01-04 vs 图标圆 |
 | 4 | 数字指标 | L14 Metric Row 2×2列 | L3 KPI Hero 2×2卡 | 无框色线 vs 卡片框 |
 | 4 | 混合内容 | L16 Metric+Highlight Mix | L21 Split 2+2上下 | 上数字下说明 |
 | 4 | 主次分明 | L21 Split 1+3(左大右小) | — | 5fr:4fr分栏 |
 | 4 | 数据对比 | L17 Chart Bar 4组 | L18 Chart H-Bar 4组 | 垂直柱 vs 水平条 |
-| 4 | 排名/进度 | L18 Chart H-Bar 4组 | — | 水平条形更适合排名 |
+| 4 | 排名/进度 | L18 Chart H-Bar 4组 | L26 Progress Track 4条 | 水平条形 vs 进度条 |
+| 4 | 达标率/完成度 | L26 Progress Track 4条 | L18 Chart H-Bar 4组 | 进度条+目标线更直观 |
+| 4 | 核心结论+辅助 | L24 Color Block 1+3 | L21 Split 1+3 | 上色块结论+下3要点 |
 | **5** | **有1个核心** | **L21 Split 1+4** | — | **上1大Highlight+下4小编号** |
 | **5** | **两层结构** | **L21 Split 2+3** | — | **上2大+下3小编号** |
 | **5** | **编号列表** | **L15 Feature Grid 5横排(compact)** | **L21 Split 1+4** | **5横排需compact密度** |
 | **5** | **占比/构成** | **L19 Chart Donut 5段** | — | **环形图+图例** |
 | **5** | **主次+网格** | **L21 Split 左大右4** | — | **左1大+右2×2小卡** |
+| **5** | **达标率/完成度** | **L26 Progress Track 5条** | — | **进度条+目标线** |
 | 6 | 功能/特性 | L15 Feature Grid 2×3 | L15 Feature Grid 3×2 | **禁止6横排**，必须2×3或3×2 |
 | 6 | 数字指标 | L14 Metric Row 2×3 | L3 KPI Hero 2×3 | 双行指标 |
 | 6 | 占比/构成 | L19 Chart Donut 6段 | — | 6色循环色板 |
+| 6 | 平台能力 | L25 Icon Dashboard 2×3 | L15 Feature Grid 2×3 | 无框图标 vs 有框卡片 |
 | 7+ | 密集功能 | L15 Feature Grid 2×4(dense) | Text-Heavy 双栏 | dense密度 |
 | 任意 | 架构/关系 | L20 Node Diagram | — | 按节点数选变体 |
+| 任意 | 里程碑/历程 | L23 Timeline | — | 有日期锚点的时间标记，不用Pipeline |
+| 任意 | 核心结论/摘要 | L24 Color Block | L13 Highlight Box | 需强视觉冲击时用色块 |
 
 **决策规则**：
 - 5模块页面**必须**使用 Split Layout（1+4/2+3/左大右4），不得强行塞入 Feature Grid 或竖线模块

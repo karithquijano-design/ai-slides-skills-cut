@@ -488,3 +488,137 @@ img, .image-container {
     vertical-align: middle;
     margin-right: clamp(4px, 0.4cqw, 8px);
 }
+
+/* ===========================================
+   TIMELINE COMPONENT BASE STYLES
+   时间轴组件基础样式（Layout 23）
+   =========================================== */
+
+/* 时间轴容器 */
+.timeline {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    flex: 1;
+    position: relative;
+}
+
+/* 时间轴连接线 */
+.timeline-line {
+    position: absolute;
+    top: clamp(16px, 2.2cqw, 28px);
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--divider);
+    z-index: 0;
+}
+
+/* 时间轴节点 */
+.timeline-node {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.4rem, 0.8cqw, 0.8rem);
+    position: relative;
+    z-index: 1;
+}
+
+/* 时间轴圆点 */
+.timeline-dot {
+    width: clamp(32px, 4cqw, 56px);
+    height: clamp(32px, 4cqw, 56px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--small-size);
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+/* ===========================================
+   COLOR BLOCK COMPONENT BASE STYLES
+   色块强调组件基础样式（Layout 24）
+   =========================================== */
+
+.color-block {
+    border-radius: var(--corner-radius);
+    padding: clamp(1rem, 2cqw, 2rem) clamp(1.2rem, 2.5cqw, 2.5rem);
+    display: flex;
+    align-items: center;
+    gap: clamp(0.8rem, 1.5cqw, 1.5rem);
+    line-height: 1.5; /* 深色块内文字行距固定 1.5 */
+}
+
+.color-block-green {
+    background: var(--brand-green);
+    color: #fff;
+}
+
+.color-block-navy {
+    background: var(--accent-navy);
+    color: #fff;
+}
+
+/* ===========================================
+   ICON DASHBOARD COMPONENT BASE STYLES
+   图标仪表盘组件基础样式（Layout 25）
+   =========================================== */
+
+.icon-dashboard {
+    display: grid;
+    gap: clamp(1rem, 2cqw, 2rem);
+    flex: 1;
+    align-content: center;
+}
+
+.icon-dashboard-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: clamp(0.3rem, 0.5cqw, 0.5rem);
+}
+
+/* ===========================================
+   PROGRESS TRACK COMPONENT BASE STYLES
+   进度追踪组件基础样式（Layout 26）
+   =========================================== */
+
+.progress-track {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.8rem, 1.5cqw, 1.5rem);
+    flex: 1;
+    justify-content: center;
+}
+
+.progress-item {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.2rem, 0.4cqw, 0.4rem);
+}
+
+.progress-bar-track {
+    position: relative;
+    height: clamp(16px, 2.5cqh, 28px);
+    background: var(--bg-secondary);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+}
+
+.progress-target-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    border-left: 2px dashed var(--text-tertiary);
+}

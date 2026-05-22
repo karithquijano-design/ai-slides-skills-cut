@@ -42,13 +42,13 @@
 | 标题+多步骤卡片 | Pipeline/Process | **≤2页** | Timeline / Feature Grid |
 | 标题+数据表格 | Table/Data | **≤3页** | Metric Row + Highlight Box |
 
-**新增7种版式强制配额**：
+**新版式强制配额**：
 
-| PPT页数 | Highlight Box | Metric Row | Feature Grid | Chart/Node/Split | 合计最低 |
-|--------|-------------|-----------|-------------|-----------------|----------|
-| 5-7页 | 可选 | 可选 | 可选 | 可选 | ≥1种 |
-| 8-11页 | 至少1页 | 至少1页 | 可选 | 至少1种 | ≥3种 |
-| 12页+ | 至少1页 | 至少1页 | 至少1页 | 至少2种 | ≥5种 |
+| PPT页数 | Highlight Box | Metric Row | Feature Grid | Chart/Node/Split | Timeline/ColorBlock/IconDash/Progress | 合计最低 |
+|--------|-------------|-----------|-------------|-----------------|--------------------------------------|----------|
+| 5-7页 | 可选 | 可选 | 可选 | 可选 | 可选 | ≥1种 |
+| 8-11页 | 至少1页 | 至少1页 | 可选 | 至少1种 | 可选 | ≥3种 |
+| 12页+ | 至少1页 | 至少1页 | 至少1页 | 至少2种 | 至少1种 | ≥5种 |
 
 ### 规则2：版式最低多样性
 
@@ -59,7 +59,7 @@
 | 13-20页 | ≥8种 | 长篇 |
 | 20页+ | ≥10种 | 超长篇 |
 
-| 版式种类指 layouts.md 中定义的22种版式（Hero Cover、Section Divider、KPI Hero、Highlight Box、Metric Row、Feature Grid、Chart Bar、Chart H-Bar、Chart Donut、Node Diagram、Split Layout、Comparison Dual、Table of Contents等）。
+| 版式种类指 layouts.md 中定义的26种版式（Hero Cover、Section Divider、KPI Hero、Highlight Box、Metric Row、Feature Grid、Chart Bar、Chart H-Bar、Chart Donut、Node Diagram、Split Layout、Comparison Dual、Timeline、Color Block、Icon Dashboard、Progress Track、Table of Contents等）。
 
 ### 规则3：呼吸页间隔
 
@@ -134,7 +134,9 @@
 7. Comparison（正确vs错误）
 8. Image Grid（案例展示）
 9. Timeline（发展脉络）
-10. Closing
+10. Color Block（核心结论）
+11. Icon Dashboard（能力一览）
+12. Closing
 
 **密度**：标准(normal)或宽松(relaxed)，留白充足便于理解
 
@@ -151,7 +153,9 @@
 6. Comparison（方案对比）
 7. Image Grid（成果展示）
 8. Timeline（发展路径）
-9. Closing（行动号召）
+9. Color Block（核心结论）
+10. Progress Track（达标进度）
+11. Closing（行动号召）
 
 **密度**：宽松(relaxed)，留白大，视觉冲击强
 
@@ -197,7 +201,7 @@
 
 ---
 
-## 22种版式用途速查
+## 26种版式用途速查
 
 | 版式 | 用途 | 信息密度 | 是否呼吸页 | 同结构上限 |
 |------|------|---------|-----------|------------|
@@ -209,7 +213,6 @@
 | Pipeline | 流程步骤 | 中 | 否 | **≤2** |
 | Comparison | 对比分析 | 中 | 否 | ≤2 |
 | Big Quote | 金句/观点 | 低 | **是** | ≤2 |
-| Timeline | 时间线 | 中 | 否 | ≤2 |
 | Table/Data | 表格数据 | 高 | 否 | **≤3** |
 | Closing | 结尾收束 | 低 | 是（结构上） | 1 |
 | Text-Heavy | 条款详述 | 极高 | 否 | ≤3 |
@@ -223,6 +226,10 @@
 | **Node Diagram** | **关系/架构** | **中** | **否** | **≤2** |
 | **Split Layout** | **5模块/1+N** | **中-高** | **否** | **≤2** |
 | **Comparison Dual** | **PART标签对比** | **中** | **否** | **≤2** |
+| **Timeline** | **里程碑/历程** | **中** | **否** | **≤2** |
+| **Color Block** | **核心结论** | **低** | **否** | **≤2** |
+| **Icon Dashboard** | **平台能力** | **中** | **否** | **≤2** |
+| **Progress Track** | **达标率/进度** | **中** | **否** | **≤2** |
 | **Table of Contents** | **目录导航** | **低** | **否** | **≤1** |
 
 ---

@@ -45,7 +45,8 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 5. **视口锁定** — 每张幻灯片必须精确适配16:9画布，不可滚动、不可溢出
    - **防溢出兜底规则（P0）**：所有 `padding:0` 的 slide（封面/章节分隔/结尾）必须在 `<section>` 上添加 `overflow:hidden`，这是防止内容越界的最后防线
 6. **版式多样** — 禁止连续3页使用同种版式，每3-4页插入呼吸页
-7. **模块排布硬约束** — 内容模块≥3时禁止排为单行，必须分为≥2行：3模块→品字型(上2下1)或3竖排+左侧栏，4模块→2×2网格，5模块→Split Layout(1+4/2+3)，6模块→2×3或3×2网格。_例外_：Feature Grid 3横排、图表类（Chart Bar/Donut/H-Bar）维持单行排列。单列内容溢出时（文字总高超过容器可用高度90%），必须切换为多列布局释放垂直空间。
+7. **模块排布硬约束** — 内容模块≥3时禁止排为单行，必须分为≥2行：3模块→品字型(上2下1)或3竖排+左侧栏，4模块→2×2网格，5模块→Split Layout(1+4/2+3)，6模块→2×3或3×2网格。_例外_：Feature Grid 3横排、图表类（Chart Bar/Donut/H-Bar）、Icon Dashboard 维持单行排列。单列内容溢出时（文字总高超过容器可用高度90%），必须切换为多列布局释放垂直空间。> 完整空间布局速查（模块数量→排列方式→CSS Grid定义） → [references/layout-grid.md](references/layout-grid.md)
+- **单页模块数硬上限**：有框卡片≤8个，竖线模块≤6个，图表≤6组，色块≤3个，Icon Dashboard≤6个，Progress Track≤5条，**总模块数≤8个**，超出必须拆页（详见 layout-grid.md）
 
 ---
 
@@ -177,7 +178,8 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - [animation-patterns.md](animation-patterns.md) — 四风格动效参考
 - [references/layouts.md](references/layouts.md) — 版式骨架库（直接粘贴使用）
 - [references/typography-rules.md](references/typography-rules.md) — 完整字号体系、行距标准、比例约束
-- [references/module-styles.md](references/module-styles.md) — 七种新模块样式CSS实现、场景触发器
+- [references/module-styles.md](references/module-styles.md) — 十一种模块样式CSS实现、场景触发器
+- [references/layout-grid.md](references/layout-grid.md) — 模块数量→空间布局速查表（纯几何排列，与样式正交组合）
 - [references/layout-rules.md](references/layout-rules.md) — 微调规则、行数格式、线条填充、竖线对齐、多模块缩减
 - [references/page-templates.md](references/page-templates.md) — 必备结构、10页/14页编排模板
 
@@ -249,7 +251,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
      - [ ] KPI Hero ≤ 3页
      - [ ] Pipeline ≤ 2页
      - [ ] Table/Data ≤ 3页
-     - [ ] 新7种版式使用种类：≥3种（≥8页）或 ≥5种（≥12页）
+     - [ ] 新版式使用种类：≥3种（≥8页）或 ≥5种（≥12页），含 Timeline/Color Block/Icon Dashboard/Progress Track 中至少1种（≥12页时）
      - [ ] 版式种类总数 ≥ 6种（8-12页）或 ≥ 8种（13-20页）
      - [ ] 无连续3页同版式
      - [ ] ≥3模块页均使用≥2行排布
@@ -260,8 +262,8 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
    - **同结构上限**：任何一种结构在整个PPT中使用不得超过3页
 6. **新版式强制配额+替换策略** → 见 [references/layouts.md](references/layouts.md) F.6-F.7
 8. **动态计数器机制**（生成时实时追踪）：
-   - 每页末用注释记录：`<!-- 当前版式: [版式名] / 竖线2列:N / KPI Hero:N / Pipeline:N / Table:N / Chart:N / Node:N / Split:N / 版式种类:N -->`
-   - 关键计数器：竖线2列、KPI Hero、Pipeline、Table/Data、Chart（Bar/H-Bar/Donut）、Node Diagram、Split Layout
+   - 每页末用注释记录：`<!-- 当前版式: [版式名] / 竖线2列:N / KPI Hero:N / Pipeline:N / Table:N / Chart:N / Node:N / Split:N / Timeline:N / ColorBlock:N / IconDash:N / Progress:N / 版式种类:N -->`
+   - 关键计数器：竖线2列、KPI Hero、Pipeline、Table/Data、Chart（Bar/H-Bar/Donut）、Node Diagram、Split Layout、Timeline、Color Block、Icon Dashboard、Progress Track
    - **任一计数器触顶时，必须在注释中给出警告，并在下一页强制切换版式**
    - **前5页不可省略此注释，每页末尾必须有版式计数注释**
 
@@ -308,24 +310,32 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 | Highlight Box 版本 | 绿版：客户/产品类信息 | 蓝版：数据/合规/监管类信息 | 全绿 |
 | Metric Row 短装饰线+数字 | 浅绿底(`brand-green-ultra`) + 绿短线(`brand-green`) + 绿数字 | 浅蓝底(`accent-navy-ultra`) + 蓝短线(`accent-navy`) + 蓝数字 | 全绿/禁止border-top |
 | Pill Tag | `--brand-green-soft` 底 + `--brand-green-dark` 字 | `--accent-navy-soft` 底 + `--accent-navy-dark` 字 | 彩色 |
+| Timeline 日期圆点 | `background:var(--brand-green)` | `background:var(--accent-navy)` | 全绿 |
+| Color Block | 绿版 `background:var(--brand-green);color:#fff` | 蓝版 `background:var(--accent-navy);color:#fff` | 渐变/全绿 |
+| Icon Dashboard 图标 | `color:var(--brand-green)` | `color:var(--accent-navy)` | 全绿 |
+| Progress Track 填充 | `background:var(--brand-green)` | `background:var(--accent-navy)` | 全绿 |
 
 **生成后自检**：搜索所有 KPI/数字/Tag 中的 `color: var(--text-primary)` 或 `text-secondary`，如有则替换为 `accent-navy`。
 
 **严禁渐变色（NON-NEGOTIABLE）**：禁止 `linear-gradient`/`radial-gradient`，禁止渐变字体（`background-clip:text + gradient`），禁止毛玻璃/阴影卡片/彩色渐变背景，所有颜色均为纯色。**唯一例外**：`conic-gradient` 用于 Chart Donut（环形图）扇区颜色分区——每个扇区是独立纯色块，相邻扇区颜色不同，这不是渐变效果。
 
-### 七种新模块样式（速查）
+### 十一种模块样式（速查）
 
 > 完整 CSS 实现、布局变体、图表参数 → [references/module-styles.md](references/module-styles.md)
 
-| # | 样式 | 核心特征 | 典型场景 |
-|---|------|---------|---------|
-| 1 | **Highlight Box** | border-left 3px + 浅底，绿蓝双版 | 要点强调 |
-| 2 | **Metric Row** | 无框，顶部短装饰线 + 大数字 | 轻量数字展示 |
-| 3 | **Feature Grid** | 图标圆 + 标题 + 描述，2x2/3横排/5横排 | 功能特性介绍 |
-| 4 | **Chart Bar** | 纯CSS柱状图，绿蓝交替 | 3-6组数据对比 |
-| 5 | **Chart H-Bar** | 水平条形图 | 4-6项排名对比 |
-| 6 | **Chart Donut** | conic-gradient 环形图 | 3-6段占比 |
-| 7 | **Node Diagram** | 自适应圆形节点(min-width+aspect-ratio:1) + SVG连线，支持横向/纵向双变体 | 组织架构/系统关系 |
+| # | 样式 | 核心特征 | 典型场景 | 有框/无框 |
+|---|------|---------|---------|----------|
+| 1 | **Highlight Box** | border-left 3px + 浅底，绿蓝双版 | 要点强调 | 无框 |
+| 2 | **Metric Row** | 无框，顶部短装饰线 + 大数字 | 轻量数字展示 | 无框 |
+| 3 | **Feature Grid** | 图标圆 + 标题 + 描述，2x2/3横排/5横排 | 功能特性介绍 | 有框 |
+| 4 | **Chart Bar** | 纯CSS柱状图，绿蓝交替 | 3-6组数据对比 | 无框 |
+| 5 | **Chart H-Bar** | 水平条形图 | 4-6项排名对比 | 无框 |
+| 6 | **Chart Donut** | conic-gradient 环形图 | 3-6段占比 | 无框 |
+| 7 | **Node Diagram** | 自适应圆形节点(min-width+aspect-ratio:1) + SVG连线，支持横向/纵向双变体 | 组织架构/系统关系 | 无框 |
+| 8 | **Timeline** | 水平时间线+圆形日期节点+事件描述，绿蓝交替 | 里程碑/历程/路线图 | 无框 |
+| 9 | **Color Block** | 品牌绿/蓝深色全宽色块+白色文字，无border | 核心结论/关键摘要 | 无框 |
+| 10 | **Icon Dashboard** | 大面积图标+名称+短描述，无框无卡片无线 | 平台能力/技术栈一览 | 无框 |
+| 11 | **Progress Track** | 品牌色进度条+百分比+目标虚线 | KPI达标率/完成度 | 无框 |
 
 **附加版式**：Split Layout（Layout 21，5模块分割）和 Comparison Dual（Layout 22，PART标签版双栏对比），详见 [references/layouts.md](references/layouts.md)。
 
@@ -342,8 +352,12 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 | 3-6段占比 | Chart Donut | 展示构成比例 |
 | 组织架构/关系 | Node Diagram | 有层级/连接关系 |
 | **5个模块** | **Split Layout** | 有主次层级差异 |
+| **里程碑/历程** | **Timeline** | 有日期锚点的时间标记 |
+| **核心结论/摘要** | **Color Block** | 需强视觉冲击的1-2条结论 |
+| **平台能力/技术栈** | **Icon Dashboard** | 无框图标驱动，描述≤15字 |
+| **达标率/完成度** | **Progress Track** | 单项进度追踪+目标线 |
 
-**规则**：竖线2列模块达3页上限 → 必须用触发器替代版式；KPI Hero 达3页 → 必须用 Metric Row 替代；Pipeline 达2页 → 必须用 Timeline / Feature Grid 替代。≥8页用≥3种新版式，≥12页用≥5种。5模块必须用 Split Layout。
+**规则**：竖线2列模块达3页上限 → 必须用触发器替代版式；KPI Hero 达3页 → 必须用 Metric Row 替代；Pipeline 达2页 → 必须用 Timeline / Feature Grid 替代。≥8页用≥3种新版式，≥12页用≥5种。5模块必须用 Split Layout。里程碑/历程类内容必须用 Timeline，不得用 Pipeline 替代。核心结论优先用 Color Block。
 
 ### 通用版式微调规则（速查）
 
@@ -427,6 +441,10 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 | Comparison对比 | 方案标签 + 方案标题 + ≥3个要点 | 4行（标签+标题+3条） |
 | **竖线模块（提升，P1级）** | 左侧竖线 + h3标题(≥4字) + ≥3行正文(≥50字) | **≥4行（标题+≥3行正文）** |
 | 表格每行 | 指标名 + ≥2个数据列 | 1行表头+≥2行数据 |
+| Timeline节点 | 日期圆点(奇绿偶蓝) + 事件标题 + 事件描述(≥10字) | 3行（日期+标题+描述） |
+| Color Block | 深色块(绿/蓝) + 标题(白) + 描述(白,opacity:0.85) | 2行（标题+描述） |
+| Icon Dashboard | 大图标(奇绿偶蓝) + 名称 + 短描述(≤15字) | 2行（名称+描述） |
+| Progress Track | 标签 + 百分比 + 进度条(奇绿偶蓝) + 目标线 | 3行（标签+数值+条） |
 
 **固化规则**：
 - 仅标题+1行描述的卡片不合格，必须展开描述至≥2行
@@ -458,7 +476,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 **卡片式布局（带边框/背景的卡片页）不得超过总页数的40%，无框版式必须≥60%。**
 
 卡片式版式列表：KPI Hero、Image Grid、Pipeline/Process、Comparison、Table/Data、Feature Grid、Split Layout
-无框版式列表：Hero Cover、Section Divider、Big Quote、Text-Heavy、Closing、Highlight Box、Metric Row、Chart Bar、Chart H-Bar、Chart Donut、Node Diagram、Comparison Dual
+无框版式列表：Hero Cover、Section Divider、Big Quote、Text-Heavy、Closing、Highlight Box、Metric Row、Chart Bar、Chart H-Bar、Chart Donut、Node Diagram、Comparison Dual、Timeline、Color Block、Icon Dashboard、Progress Track
 
 **强制规则**：
 1. 生成前规划表必须计算卡片页比例，超过40%时必须替换部分卡片页为无框版式
@@ -497,9 +515,9 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 
 **模块数量→版式选择决策树（NON-NEGOTIABLE）**：
 
-> 完整决策树表+模块匹配规则 → [references/layouts.md](references/layouts.md) I节
+> 完整决策树表+模块匹配规则+空间布局速查 → [references/layouts.md](references/layouts.md) I节 + [references/layout-grid.md](references/layout-grid.md)
 
-核心：5模块必须用 Split Layout（1+4/2+3/左大右4）；≥3模块排布详见核心设计原则#7。
+核心：5模块必须用 Split Layout（1+4/2+3/左大右4）；≥3模块排布详见核心设计原则#7；里程碑/历程用 Timeline 不用 Pipeline；核心结论用 Color Block。
 
 ### 页面节奏模板（速查）
 
@@ -688,7 +706,8 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 | [animation-patterns.md](animation-patterns.md) | 四风格动效参考 | Phase 3（生成） |
 | [references/layouts.md](references/layouts.md) | 18种版式骨架库（含封面变体/结尾变体/混合页/LOGO备用代码，直接粘贴） | Phase 3（版式选择） |
 | [references/typography-rules.md](references/typography-rules.md) | 完整字号体系、行距标准、比例约束、大标题分档、图文协调 | Phase 3（字号排版） |
-| [references/module-styles.md](references/module-styles.md) | 七种新模块样式CSS实现、Feature Grid布局变体、场景触发器 | Phase 3（样式选择） |
+| [references/module-styles.md](references/module-styles.md) | 十一种模块样式CSS实现、Feature Grid布局变体、场景触发器 | Phase 3（样式选择） |
+| [references/layout-grid.md](references/layout-grid.md) | 模块数量→空间布局速查表（纯几何排列，CSS Grid定义） | Phase 3（排布选择） |
 | [references/layout-rules.md](references/layout-rules.md) | 微调规则、模块行数格式、线条浅色填充、竖线对齐、多模块缩减 | Phase 3（排版） |
 | [references/page-templates.md](references/page-templates.md) | 必备页面结构、小短句禁止规则、10页/14页编排模板 | Phase 3（版式编排） |
 | [references/layout-lock.md](references/layout-lock.md) | 版式多样性硬约束 | Phase 5.5（校验） |

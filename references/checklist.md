@@ -347,6 +347,10 @@
   [ ] Table/Data整份PPT≤3页
   [ ] ≥8页PPT已使用Highlight Box/Metric Row/Feature Grid中的≥2种
   [ ] ≥12页PPT已使用全部3种新版式（Highlight Box+Metric Row+Feature Grid）
+  [ ] Timeline仅用于有日期锚点的时间标记，不用于流程步骤
+  [ ] Color Block仅用于核心结论/关键摘要，单页≤3个
+  [ ] Icon Dashboard仅用于描述≤15字的平台能力/技术栈
+  [ ] Progress Track仅用于单项进度适踪+目标线，≤5条
   [ ] ≥8页有≥6种不同版式
   [ ] 每3-4页有1个呼吸页
   [ ] 已画版式规划表对齐
@@ -366,6 +370,11 @@
   [ ] 每页末尾有版式计数注释
   [ ] 每个模块描述 ≥2行信息（≥20字），无仅标题+1行的贫乏模块
   [ ] 每页（除封面/章节/结尾）字数100-600字
+  [ ] 单页模块数≤8个，超出已拆页
+  [ ] Timeline节点≤6个，圆点绿蓝交替
+  [ ] Color Block深色块内文字行距1.5，无border
+  [ ] Icon Dashboard无框无卡片无线，图标绿蓝交替
+  [ ] Progress Track进度条绿蓝交替，目标虚线（有目标值时）
 
 技术
   [ ] .slide 有 overflow:hidden

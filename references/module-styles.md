@@ -1,12 +1,12 @@
-# 七种新模块样式与场景触发器
+# 十一种模块样式与场景触发器
 
-> 本文档为 SKILL.md Phase 3 的扩展参考。定义除原有12种版式外的7种新模块样式（Layout 13-22），以及内容类型→版式的自动触发规则。
+> 本文档为 SKILL.md Phase 3 的扩展参考。定义除原有12种版式外的11种模块样式（Layout 13-26），以及内容类型→版式的自动触发规则。
 
 ---
 
-## 七种新模块样式
+## 十一种模块样式
 
-除原有12种版式外，还有7种新模块样式（Layout 13-22），其中 Layout 13-16 已有骨架，Layout 17-22 为新增图表/关系/分割/对比样式，共计22种版式变体。
+除原有12种版式外，共11种模块样式（Layout 13-26），其中 Layout 13-16 已有骨架，Layout 17-22 为图表/关系/分割/对比样式，Layout 23-26 为新增视觉多样性样式，共计26种版式变体。
 
 ### 1. Highlight Box（高亮框）
 
@@ -153,6 +153,203 @@
 
 版式骨架变体，详见 [layouts.md](layouts.md)。Split Layout 填补了5模块排布空白，Comparison Dual 提供比 Comparison 更明确的双栏视觉区分。
 
+### 8. Timeline（时间轴/里程碑图）— Layout 23
+
+水平时间线 + 圆形日期节点 + 下方事件描述，用于项目里程碑、发展历程、路线图。**与 Pipeline 的本质区别**：Pipeline 是「流程步骤」（因果/操作顺序），Timeline 是「时间标记」（有日期锚点，节点间距可不等）。
+
+**容器结构：**
+```html
+<div style="display:flex;align-items:flex-start;gap:0;flex:1;position:relative;">
+  <!-- 水平连接线（绝对定位穿过所有节点中心） -->
+  <div style="position:absolute;top:clamp(16px,2.2cqw,28px);left:0;right:0;height:2px;background:var(--divider);z-index:0;"></div>
+  <!-- 每个时间节点 -->
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:clamp(0.4rem,0.8cqw,0.8rem);position:relative;z-index:1;">
+    <!-- 日期圆点 -->
+    <div style="width:clamp(32px,4cqw,56px);height:clamp(32px,4cqw,56px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--small-size);font-weight:700;color:#fff;"></div>
+    <!-- 事件描述 -->
+    <div style="text-align:center;padding:0 clamp(0.3rem,0.5cqw,0.5rem);">
+      <p style="font-size:var(--body-desc);font-weight:600;line-height:var(--line-height-tight);"></p>
+      <p style="font-size:var(--body-l1);color:var(--text-secondary);line-height:var(--line-height-tight);"></p>
+    </div>
+  </div>
+</div>
+```
+
+**样式规则：**
+- 日期圆点颜色绿蓝交替：奇数 `background:var(--brand-green)`，偶数 `background:var(--accent-navy)`
+- 水平连接线：`position:absolute;top:50%;transform:translateY(-50%)`（修正：`top` 按圆点尺寸的一半计算，穿过圆点中心）
+- 连接线颜色 `var(--divider)`，宽度 2px
+- 节点间距：`flex:1` 自动均分（日期间距不等时用不同 flex 值）
+- 3-5节点最佳，6节点需 `data-density="compact"`，7+节点必须拆分
+
+**节点数量与密度：**
+
+| 节点数 | 布局 | 圆点尺寸 | 描述字号 | 行距 |
+|-------|------|---------|---------|------|
+| 3-4 | 标准 | `clamp(32px,4cqw,56px)` | `var(--body-desc)` / `var(--body-l1)` | tight |
+| 5 | 标准 | `clamp(28px,3.5cqw,48px)` | `var(--body-desc)` / `var(--body-l1)` | tight |
+| 6 | compact | `clamp(24px,3cqw,40px)` | `var(--body-l1)` / `var(--body-l2)` | tight |
+
+**字号层级：**
+
+| 层级 | 变量 | 用途 |
+|------|------|------|
+| 日期 | `var(--small-size)` | 圆点内年/月数字 |
+| 事件标题 | `var(--body-desc)` | 节点下方主文字 |
+| 事件描述 | `var(--body-l1)` | 节点下方次要说明 |
+
+**纵向变体**（3节点+信息量大时）：外层 `flex-direction:column;align-items:flex-start`，连线改为竖线，节点左对齐+右侧描述。竖线 `border-left:2px solid var(--divider)` 穿过所有节点左侧。
+
+### 9. Color Block（品牌色块强调区）— Layout 24
+
+品牌绿/蓝深色全宽色块 + 白色文字，无 border 无卡片，纯色块冲击力展示——
+
+- **绿色版**：`background:var(--brand-green);color:#fff;` → 核心结论/成果摘要
+- **蓝色版**：`background:var(--accent-navy);color:#fff;` → 数据摘要/合规要点
+- 圆角：`border-radius:var(--corner-radius)`
+- 内距：`padding:clamp(1rem,2cqw,2rem) clamp(1.2rem,2.5cqw,2.5rem)`
+- **行距固定 1.5**（深色块内文字行距规则）
+
+**容器结构：**
+```html
+<!-- 单色块 -->
+<div style="background:var(--brand-green);color:#fff;border-radius:var(--corner-radius);padding:clamp(1rem,2cqw,2rem) clamp(1.2rem,2.5cqw,2.5rem);display:flex;align-items:center;gap:clamp(0.8rem,1.5cqw,1.5rem);">
+  <!-- 左侧大数字/图标（可选） -->
+  <span style="font-size:var(--stat-size);font-weight:800;opacity:0.9;"></span>
+  <!-- 右侧文字 -->
+  <div style="flex:1;">
+    <p style="font-size:var(--subtitle-size);font-weight:600;line-height:1.5;"></p>
+    <p style="font-size:var(--body-desc);opacity:0.85;line-height:1.5;"></p>
+  </div>
+</div>
+
+<!-- 绿蓝双栏 -->
+<div style="display:flex;gap:clamp(0.8rem,1.5cqw,1.8rem);">
+  <div style="flex:1;background:var(--brand-green);color:#fff;border-radius:var(--corner-radius);padding:clamp(1rem,2cqw,2rem);">...</div>
+  <div style="flex:1;background:var(--accent-navy);color:#fff;border-radius:var(--corner-radius);padding:clamp(1rem,2cqw,2rem);">...</div>
+</div>
+```
+
+**变体：**
+
+| 变体 | 布局 | 适用场景 |
+|------|------|----------|
+| 单色块全宽 | `flex` | 1条核心结论 |
+| 绿蓝双栏 | `1fr 1fr` | 2条要点（1绿1蓝） |
+| 色块+右侧数据 | `2fr 1fr` | 左结论+右指标 |
+| 色块行内嵌入 | 与其他模块混排 | 底部总结条、页内强调 |
+
+**与 Highlight Box 区别**：Highlight Box 是竖线+极浅底（`brand-green-ultra`），Color Block 是深色全宽底+白字，视觉冲击力强得多。Color Block **无 border**，色块本身就是视觉区隔。
+
+**字号层级：**
+
+| 层级 | 变量 | 用途 | 特殊说明 |
+|------|------|------|----------|
+| 色块标题 | `var(--subtitle-size)` | 核心结论文字 | `font-weight:600;color:#fff` |
+| 色块描述 | `var(--body-desc)` | 辅助说明 | `opacity:0.85;color:#fff` |
+| 大数字 | `var(--stat-size)` | 左侧数据强调 | `font-weight:800;opacity:0.9` |
+
+**规则**：
+- 单页色块数量≤3个，超出改用 Highlight Box
+- 色块内禁止嵌套色块（深底+深底不可读）
+- 色块**不是**卡片——无 border、无 `bg-secondary`、无阴影
+- 色块属于**无框版式**，不计入卡片式占比
+
+### 10. Icon Dashboard（图标仪表盘）— Layout 25
+
+大面积图标 + 名称 + 一句话描述，**无框无卡片无线**，靠图标尺寸和颜色做视觉层级——
+
+- 图标尺寸：`clamp(40px,5cqw,72px)`（标准）/ `clamp(32px,4cqw,56px)`（compact）
+- 图标颜色绿蓝交替：奇数 `color:var(--brand-green)`，偶数 `color:var(--accent-navy)`
+- 名称字号：`var(--body-desc)` `font-weight:600`
+- 描述字号：`var(--body-l1)` `color:var(--text-secondary)`
+- 间距：图标与名称 `gap:clamp(0.3rem,0.5cqw,0.5rem)`，名称与描述 `gap:clamp(0.1rem,0.2cqw,0.3rem)`
+
+**容器结构：**
+```html
+<div style="display:grid;grid-template-columns:repeat(N,1fr);gap:clamp(1rem,2cqw,2rem);flex:1;align-content:center;">
+  <!-- 每个图标项 -->
+  <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(0.3rem,0.5cqw,0.5rem);">
+    <!-- 图标（Lucide图标库） -->
+    <i data-lucide="icon-name" style="width:clamp(40px,5cqw,72px);height:clamp(40px,5cqw,72px);"></i>
+    <!-- 名称 -->
+    <span style="font-size:var(--body-desc);font-weight:600;"></span>
+    <!-- 描述 -->
+    <span style="font-size:var(--body-l1);color:var(--text-secondary);line-height:var(--line-height-tight);"></span>
+  </div>
+</div>
+```
+
+**布局变体：**
+
+| 图标数量 | grid布局 | 图标尺寸 | 描述字号 | density |
+|---------|---------|---------|---------|----------|
+| 3个 | `repeat(3,1fr)` | `clamp(40px,5cqw,72px)` | `var(--body-l1)` | 标准 |
+| 4个 | `repeat(4,1fr)` 或 `1fr 1fr`(2×2) | `clamp(40px,5cqw,72px)` | `var(--body-l1)` | 标准 |
+| 5个 | `repeat(5,1fr)` | `clamp(36px,4.5cqw,64px)` | `var(--body-l2)` | compact |
+| 6个 | `repeat(3,1fr)` 2行 | `clamp(36px,4.5cqw,64px)` | `var(--body-l2)` | compact |
+
+**与 Feature Grid 区别**：Feature Grid 是有框卡片（`border:1px solid var(--divider); background:var(--bg-secondary)`），Icon Dashboard 是纯图标无框，视觉更轻盈。Icon Dashboard 的图标比 Feature Grid 大得多（5cqw vs 3.6cqw），是视觉焦点。
+
+**规则**：
+- 图标必须使用 Lucide 图标库，禁止 emoji
+- 图标颜色绿蓝交替，禁止全绿
+- Icon Dashboard 属于**无框版式**，不计入卡片式占比
+- 描述文字≤15字（一句话），超长描述改用 Feature Grid
+
+### 11. Progress Track（进度追踪条）— Layout 26
+
+品牌色进度条 + 百分比数字 + 目标虚线 + 标签，用于 KPI 达标率、项目完成度、目标进度——
+
+- 进度条高度：`clamp(16px,2.5cqh,28px)`
+- 进度条轨道：`background:var(--bg-secondary);border-radius:99px;overflow:hidden;`
+- 进度条填充：绿蓝交替，`height:100%;border-radius:99px;`
+- 百分比数字：`font-size:var(--h3-size);font-weight:700`，颜色跟随填充色
+- 标签：`font-size:var(--body-desc);font-weight:600`
+- 目标虚线（可选）：`position:absolute;right:X%;top:0;bottom:0;width:2px;border-left:2px dashed var(--text-tertiary);`
+
+**容器结构：**
+```html
+<div style="display:flex;flex-direction:column;gap:clamp(0.8rem,1.5cqw,1.5rem);flex:1;justify-content:center;">
+  <!-- 每条进度 -->
+  <div style="display:flex;flex-direction:column;gap:clamp(0.2rem,0.4cqw,0.4rem);">
+    <!-- 标签行 -->
+    <div style="display:flex;justify-content:space-between;align-items:baseline;">
+      <span style="font-size:var(--body-desc);font-weight:600;"></span>
+      <span style="font-size:var(--h3-size);font-weight:700;"></span>
+    </div>
+    <!-- 进度条 -->
+    <div style="position:relative;height:clamp(16px,2.5cqh,28px);background:var(--bg-secondary);border-radius:99px;overflow:hidden;">
+      <div style="width:X%;height:100%;border-radius:99px;"></div>
+      <!-- 目标虚线（可选） -->
+      <div style="position:absolute;top:0;bottom:0;width:2px;border-left:2px dashed var(--text-tertiary);"></div>
+    </div>
+    <!-- 副说明 -->
+    <span style="font-size:var(--body-l2);color:var(--text-secondary);"></span>
+  </div>
+</div>
+```
+
+**进度条填充颜色：**
+- 奇数条：`background:var(--brand-green)`
+- 偶数条：`background:var(--accent-navy)`
+- 未达标项（<80%目标）：`background:var(--brand-green-soft)` + 实际值用 `var(--brand-green-dark)` 文字标注
+
+**进度数量与密度：**
+
+| 进度条数 | 布局 | 条形高度 | 标签字号 | 数值字号 |
+|---------|------|---------|---------|----------|
+| 2-3条 | 标准 | `clamp(16px,2.5cqh,28px)` | `var(--body-desc)` | `var(--h3-size)` |
+| 4-5条 | compact | `clamp(14px,2cqh,24px)` | `var(--body-l1)` | `var(--body-desc)` |
+
+**与 Chart H-Bar 区别**：Chart H-Bar 是多组数据横向对比（排名），Progress Track 是单项进度追踪（达标率），进度条有明确的起点和终点，且有目标线概念。
+
+**规则**：
+- 进度条数量≤5条，超出改用 Chart H-Bar
+- 进度百分比必须显示在右侧
+- 目标虚线可选，有目标值时必须添加
+- Progress Track 属于**无框版式**，不计入卡片式占比
+
 ---
 
 ## 新版式使用场景触发器
@@ -170,6 +367,10 @@
 | **3-6段占比/构成** | **Chart Donut** | 文字列表 | 需要展示占比、构成比例 |
 | **组织架构/系统关系** | **Node Diagram** | Feature Grid | 有层级关系或连接关系 |
 | **5个模块** | **Split Layout**(1+4/2+3) | Feature Grid 5横排 | 有主次层级差异 |
+| **项目里程碑/发展历程** | **Timeline** | Pipeline | 有日期锚点的时间标记 |
+| **核心结论/关键摘要** | **Color Block** | Highlight Box | 需要强视觉冲击的1-2条结论 |
+| **平台能力/技术栈一览** | **Icon Dashboard** | Feature Grid | 无框图标驱动，描述极短(≤15字) |
+| **KPI达标率/完成度** | **Progress Track** | Chart H-Bar | 单项进度追踪+目标线 |
 
 **规则说明**：
 - 当竖线2列模块计数已达3页上限时，**必须**使用触发器映射的替代版式
@@ -177,5 +378,7 @@
 - 当 Pipeline 计数已达2页上限时，**必须**使用 Timeline / Feature Grid 替代
 - ≥8页PPT必须使用≥3种新版式，≥12页PPT必须≥5种新版式都使用
 - **5模块页面必须使用 Split Layout（Layout 21），不得强行塞入 Feature Grid 或竖线模块**
+- **里程碑/历程类内容必须使用 Timeline，不得用 Pipeline 替代**（Pipeline 是流程步骤，Timeline 是时间标记）
+- **核心结论类内容优先使用 Color Block**（比 Highlight Box 视觉冲击力更强）
 
 > 统一规则（避免重复）：深色块内文字行距固定 1.5；brand-rule 在深色背景必须加 `.on-dark`；同行同色、行间按绿蓝交替。
