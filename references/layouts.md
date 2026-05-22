@@ -1040,17 +1040,20 @@
     <h2 class="reveal" style="font-size:var(--section-title-size);color:var(--brand-green);font-weight:700;">感谢聆听</h2>
     <div class="brand-rule reveal" aria-hidden="true" style="justify-content:center;"></div>
     <p class="reveal" style="font-size:var(--subtitle-size);color:var(--text-secondary);">副标题或项目名称</p>
-    <!-- 下半区：3条核心结论（Metric Row 样式，绿蓝交替顶线） -->
+    <!-- 下半区：3条核心结论（短装饰线，绿蓝交替） -->
     <div class="reveal" style="display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(0.8rem,1.5cqw,1.5rem);margin-top:clamp(1rem,2cqw,2rem);width:100%;">
-      <div style="padding:clamp(0.8rem,1.5cqw,1.5rem);border-top:2px solid var(--brand-green);text-align:left;">
+      <div style="padding:clamp(0.8rem,1.5cqw,1.5rem);text-align:left;">
+        <div style="width:clamp(100px,12cqw,200px);height:2px;background:var(--brand-green);margin-bottom:0.3em;"></div>
         <p style="font-size:var(--body-l1);font-weight:600;color:var(--brand-green);margin-bottom:0.3em;">结论标题一</p>
         <p style="font-size:var(--small-size);color:var(--text-secondary);line-height:1.5;">一句话结论说明</p>
       </div>
-      <div style="padding:clamp(0.8rem,1.5cqw,1.5rem);border-top:2px solid var(--accent-navy);text-align:left;">
+      <div style="padding:clamp(0.8rem,1.5cqw,1.5rem);text-align:left;">
+        <div style="width:clamp(100px,12cqw,200px);height:2px;background:var(--accent-navy);margin-bottom:0.3em;"></div>
         <p style="font-size:var(--body-l1);font-weight:600;color:var(--accent-navy);margin-bottom:0.3em;">结论标题二</p>
         <p style="font-size:var(--small-size);color:var(--text-secondary);line-height:1.5;">一句话结论说明</p>
       </div>
-      <div style="padding:clamp(0.8rem,1.5cqw,1.5rem);border-top:2px solid var(--brand-green);text-align:left;">
+      <div style="padding:clamp(0.8rem,1.5cqw,1.5rem);text-align:left;">
+        <div style="width:clamp(100px,12cqw,200px);height:2px;background:var(--brand-green);margin-bottom:0.3em;"></div>
         <p style="font-size:var(--body-l1);font-weight:600;color:var(--brand-green);margin-bottom:0.3em;">结论标题三</p>
         <p style="font-size:var(--small-size);color:var(--text-secondary);line-height:1.5;">一句话结论说明</p>
       </div>
@@ -1060,8 +1063,8 @@
 ```
 
 **规则**：
-- 结论标题顶线绿蓝交替（奇绿偶蓝）
-- 结论卡片文字左对齐，标题颜色跟随顶线颜色
+- 结论标题短装饰线绿蓝交替（奇绿偶蓝）
+- 结论卡片文字左对齐，标题颜色跟随装饰线颜色
 - 下方结论区与上方感谢语之间保持 `margin-top: clamp(1rem,2cqw,2rem)` 间距
 - 结论条数固定3条；若结论为2条，改用 `repeat(2,1fr)` 并加宽卡片
 - **左白区域文字居中**：使用 `display:grid; place-items:center; height:100%;` 确保内容水平垂直居中，内层容器加 `text-align:center;`

@@ -797,7 +797,7 @@ If user chose "No images" in Phase 1, skip entirely. If images were provided:
 - 替代方案色值：绿色系 `background: var(--brand-green-ultra)`，蓝色系 `background: var(--accent-navy-ultra)`
 
 **Bottom Plate Style Rule（底板样式规范，P0级强制）：**
-- 封面页/结尾页：左白右绿布局 `grid-template-columns:7fr 4fr;grid-row:1/-1;height:100%`，右侧品牌绿(#00A758)色块
+- 封面页/结尾页：左白右绿布局 `grid-template-columns:7fr 4fr;grid-row:1/-1;height:100%`，右侧品牌绿(#00A758)色块。**封面页与结尾页的绿色色块宽度必须一致（均使用 7fr 4fr），禁止封面用 7fr 4fr 而结尾用 6fr 5fr 或其他比例**
 - 章节分隔页：纯白底板，标题居中，品牌绿色标题 + brand-rule
 - 内容页：纯白底板，标准 slide-body 布局
 - 右侧绿色色块负边距：`margin-top:calc(-1 * var(--slide-padding));margin-right:calc(-1 * var(--slide-padding));margin-bottom:calc(-1 * var(--footer-height))`
