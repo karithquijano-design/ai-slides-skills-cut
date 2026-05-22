@@ -594,13 +594,32 @@
 
 ---
 
-## 新展示风格共性规则（Layout 27-31 专属）
+## 新版式使用强制规则（P0级，Layout 23-31 专属）
+
+### 新版式总页数硬约束
+
+| PPT页数 | 新版式总页数最低要求 | 新版式种类最低要求 | 新展示风格种类 | 违规处理 |
+|---------|-------------------|-------------------|-------------|----------|
+| 5-7页 | ≥1页 | ≥1种 | 可选 | 补充新版式页 |
+| 8-11页 | **≥3页** | **≥3种** | **≥1种** | 规划表不合格，禁止进入代码生成 |
+| 12页+ | **≥5页** | **≥5种** | **≥2种** | 规划表不合格，禁止进入代码生成 |
+
+新版式指 Timeline / Color Block / Icon Dashboard / Progress Track / Duo-Stripe / Tier Stack / Top Ribbon / Bottom Callout / Nested Frame（Layout 23-31）。
+
+### 新版式主动选择规则（防止AI默认回避新版式）
+
+1. 生成版式规划表时，**必须主动安排新版式页**，而非等触发器条件满足才使用
+2. 旧版式（KPI Hero/竖线2列/Pipeline）计数达上限时，**剩余页面必须优先使用新版式填充**，不得反复使用 Feature Grid/Metric Row
+3. **新版式总页数未达标时，禁止规划表中出现连续2页旧版式**
+4. 当内容可以匹配多种版式时，**优先选择计数器中页数最少的新版式**，强制分散使用
+
+### 新展示风格共性规则（Layout 27-31 专属）
 
 - 全部遵循绿蓝双色交替（奇数位绿色，偶数位蓝色）
 - 纯色无渐变（SVG描边除外）
 - **每种风格每deck最多2页**
 - **同一页面只能用一种展示风格**（Duo-Stripe/Tier Stack/Top Ribbon/Bottom Callout/Nested Frame 不可同页混用）
-- **每deck必须使用≥3种展示风格**（P0级强制，含 Duo-Stripe/Tier Stack/Top Ribbon/Bottom Callout/Nested Frame/Color Block/Icon Dashboard/Progress Track/Timeline 中至少3种）
+- **每deck必须使用≥3种展示风格**（P0级强制，含 Duo-Stripe/Tier Stack/Top Ribbon/Bottom Callout/Nested Frame 中至少3种）
 - 展示风格与模块样式可同页混排（如上方 Timeline + 下方 Duo-Stripe），但展示风格之间不可同页
 
 ---

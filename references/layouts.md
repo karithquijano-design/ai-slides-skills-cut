@@ -82,7 +82,9 @@
    - 任何一种结构在整个PPT中使用不得超过3页
 6. **新版式强制配额**：
    - ≥8页PPT：Highlight Box / Metric Row / Feature Grid / Chart Bar / Chart Donut / Node Diagram / Split Layout 至少使用 **3种**
+   - **新版式总页数**：≥8页PPT **≥3页**，≥12页PPT **≥5页**（新版式=Timeline/ColorBlock/IconDash/Progress/DuoStripe/TierStack/TopRibbon/BottomCallout/NestedFrame，P0级强制）
    - ≥12页PPT：新版式至少使用 **5种**，且 Highlight Box + Metric Row + Feature Grid 三种基础版式每种至少1页，Timeline/Color Block/Icon Dashboard/Progress Track 中至少使用1种
+   - **新版式总页数未达标时，禁止规划表中出现连续2页旧版式**（旧版式=KPI Hero/竖线2列/Pipeline）
 7. **版式替换策略**（竖线模块超额时）：
    - 竖线模块 → Feature Grid（同类内容用图标+文字卡片展示）
    - 竖线模块 → Highlight Box（要点强调用高亮框展示）

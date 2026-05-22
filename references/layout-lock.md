@@ -44,11 +44,13 @@
 
 **新版式强制配额**：
 
-| PPT页数 | Highlight Box | Metric Row | Feature Grid | Chart/Node/Split | Timeline/ColorBlock/IconDash/Progress | DuoStripe/TierStack/TopRibbon/BottomCallout/NestedFrame | 合计最低 |
-|--------|-------------|-----------|-------------|-----------------|--------------------------------------|----------------------------------------------------|----------|
-| 5-7页 | 可选 | 可选 | 可选 | 可选 | 可选 | 可选 | ≥1种 |
-| 8-11页 | 至少1页 | 至少1页 | 可选 | 至少1种 | 可选 | **至少1种** | ≥3种 |
-| 12页+ | 至少1页 | 至少1页 | 至少1页 | 至少2种 | 至少1种 | **至少2种** | ≥5种 |
+| PPT页数 | Highlight Box | Metric Row | Feature Grid | Chart/Node/Split | Timeline/ColorBlock/IconDash/Progress | DuoStripe/TierStack/TopRibbon/BottomCallout/NestedFrame | **新版式总页数** | 合计最低 |
+|--------|-------------|-----------|-------------|-----------------|--------------------------------------|----------------------------------------------------|------------|----------|
+| 5-7页 | 可选 | 可选 | 可选 | 可选 | 可选 | 可选 | **≥1页** | ≥1种 |
+| 8-11页 | 至少1页 | 至少1页 | 可选 | 至少1种 | 可选 | **至少1种** | **≥3页** | ≥3种 |
+| 12页+ | 至少1页 | 至少1页 | 至少1页 | 至少2种 | 至少1种 | **至少2种** | **≥5页** | ≥5种 |
+
+**新版式总页数** = Timeline + ColorBlock + IconDash + Progress + DuoStripe + TierStack + TopRibbon + BottomCallout + NestedFrame 的累计页数。此计数器为 P0 级强制，未达标=规划表不合格。
 
 ### 规则2：版式最低多样性
 

@@ -347,6 +347,7 @@
   [ ] Table/Data整份PPT≤3页
   [ ] ≥8页PPT已使用Highlight Box/Metric Row/Feature Grid中的≥2种
   [ ] ≥12页PPT已使用全部3种新版式（Highlight Box+Metric Row+Feature Grid）
+  [ ] **新版式总页数≥3页（≥8页PPT时）或≥5页（≥12页PPT时），P0级强制**
   [ ] Timeline仅用于有日期锚点的时间标记，不用于流程步骤
   [ ] Color Block仅用于核心结论/关键摘要，单页≤3个
   [ ] Icon Dashboard仅用于描述≤15字的平台能力/技术栈
@@ -379,6 +380,7 @@
   [ ] 每个模块描述 ≥2行信息（≥20字），无仅标题+1行的贫乏模块
   [ ] 每页（除封面/章节/结尾）字数100-600字
   [ ] 单页模块数≤8个，超出已拆页
+  [ ] **新版式总页数达标：≥8页PPT≥3页新版式，≥12页PPT≥5页新版式（P0强制）**
   [ ] Timeline节点≤6个，圆点绿蓝交替
   [ ] Color Block深色块内文字行距1.5，无border
   [ ] Icon Dashboard无框无卡片无线，图标绿蓝交替
