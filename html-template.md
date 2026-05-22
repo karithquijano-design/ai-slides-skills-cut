@@ -48,7 +48,7 @@
         --content-title-size: clamp(2.2rem, 2.6cqw, 4.5rem);  /* 内容页标题 冻结 */
         --subtitle-size: clamp(1.6rem, 2.0cqw, 3.2rem);
         --body-size: clamp(1.4rem, 1.75cqw, 2.8rem);
-        --small-size: clamp(0.85rem, 0.90cqw, 1.35rem);
+        --small-size: clamp(1.1rem, 1.45cqw, 2.2rem);
         --stat-size: clamp(2.5rem, 2.85cqw, 5.5rem);
 
         /* 自适应间距 */

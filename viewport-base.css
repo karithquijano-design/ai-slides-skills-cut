@@ -73,7 +73,7 @@ html {
     --body-size:  clamp(1.4rem, 1.75cqw, 2.8rem);       /* ≈48px 正文（+2.5级） */
     --body-l1:    clamp(1.1rem, 1.40cqw, 2.2rem);       /* ≈39px 一级正文（+2.5级） */
     --body-l2:    clamp(0.95rem, 1.05cqw, 1.6rem);      /* ≈29px 二级正文（+2.5级） */
-    --small-size: clamp(0.85rem, 0.90cqw, 1.35rem);     /* ≈25px 注释/标签（+2.5级） */
+    --small-size: clamp(1.1rem, 1.45cqw, 2.2rem);     /* ≈28px 注释/标签（+2.5级） */
     --stat-size:  clamp(2.5rem, 2.85cqw, 5.5rem);       /* ≈79px 大数字/KPI（+2.5级） */
 
     /* === 冻结项（页面标题，不随+2.5级调整） === */
@@ -177,7 +177,7 @@ img, .image-container {
     --content-gap: clamp(0.6rem, 1.5cqw, 1.5rem);
     --section-gap: clamp(1.5rem, 3cqw, 3rem);
     --body-size: clamp(1.1rem, 1.25cqw, 1.95rem);
-    --small-size: clamp(0.85rem, 0.85cqw, 1.25rem);
+    --small-size: clamp(1.0rem, 1.35cqw, 2.0rem);
     --line-height-body: 1.55;
 }
 
@@ -187,7 +187,7 @@ img, .image-container {
     --content-gap: clamp(1rem, 2.5cqw, 2rem);
     --section-gap: clamp(2rem, 4cqw, 4rem);
     --body-size: clamp(1.35rem, 1.65cqw, 2.6rem);
-    --small-size: clamp(1.0rem, 1.05cqw, 1.6rem);
+    --small-size: clamp(1.1rem, 1.50cqw, 2.3rem);
     --line-height-body: 1.8;
 }
 

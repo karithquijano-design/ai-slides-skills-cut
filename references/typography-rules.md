@@ -21,7 +21,7 @@
 | --body-size | clamp(1.4rem, 1.75cqw, 2.8rem) | ≈48px 正文 |
 | --body-l1 | clamp(1.1rem, 1.40cqw, 2.2rem) | ≈39px 一级正文 |
 | --body-l2 | clamp(0.95rem, 1.05cqw, 1.6rem) | ≈29px 二级正文 |
-| --small-size | clamp(0.85rem, 0.90cqw, 1.35rem) | ≈25px 注释/标签 |
+| --small-size | clamp(1.1rem, 1.45cqw, 2.2rem) | ≈28px 注释/标签 |
 
 ---
 
@@ -40,7 +40,7 @@
 
 - 相邻字号层级cqw差值不超过1.0，确保平滑过渡无断崖
 - 标题字号 / 正文字号比例必须在 **1.5~2.5倍** 之间，禁止出现3倍以上悬殊差距
-- 正文最小不得小于0.9rem（约14.4px），禁止出现难以阅读的细小文字；--small-size（注释/标签）最低允许0.85rem
+- 正文最小不得小于0.9rem（约14.4px），禁止出现难以阅读的细小文字；--small-size（注释/标签）最低允许1.0rem
 - font-weight 禁止使用200/300（极细体），正文最低400，标题最低500
 - 任何字号不得在1280px视口下渲染为小于14px的物理像素
 - 字号必须使用预定义CSS变量（--title-size/--h2-size/--h3-size/--subtitle-size/--body-size/--body-l1/--body-l2/--small-size/--stat-size），禁止直接写clamp()或固定px值

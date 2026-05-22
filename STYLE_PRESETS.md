@@ -82,7 +82,7 @@
     --body-size:           clamp(1.4rem, 1.75cqw, 2.8rem);
     --body-l1:             clamp(1.1rem, 1.40cqw, 2.2rem);
     --body-l2:             clamp(0.95rem, 1.05cqw, 1.6rem);
-    --small-size:          clamp(0.85rem, 0.90cqw, 1.35rem);
+    --small-size:          clamp(1.1rem, 1.45cqw, 2.2rem);
     --stat-size:           clamp(2.5rem, 2.85cqw, 5.5rem);
 
     /* 行距 — 中文紧凑排版（compact密度下 viewport-base.css 会进一步收紧 body 到 1.55） */
@@ -144,7 +144,7 @@
     --body-size:           clamp(1.4rem, 1.75cqw, 2.8rem);
     --body-l1:             clamp(1.1rem, 1.40cqw, 2.2rem);
     --body-l2:             clamp(0.95rem, 1.05cqw, 1.6rem);
-    --small-size:          clamp(0.85rem, 0.90cqw, 1.35rem);
+    --small-size:          clamp(1.1rem, 1.45cqw, 2.2rem);
     --stat-size:           clamp(2.5rem, 2.85cqw, 5.5rem);
 
     /* 行距 — 中文标准排版 */
@@ -227,7 +227,7 @@
     --body-size:           clamp(1.5rem, 1.85cqw, 3.0rem);
     --body-l1:             clamp(1.2rem, 1.50cqw, 2.4rem);
     --body-l2:             clamp(1.05rem, 1.25cqw, 1.9rem);
-    --small-size:          clamp(0.95rem, 1.0cqw, 1.5rem);
+    --small-size:          clamp(1.2rem, 1.60cqw, 2.4rem);
     --stat-size:           clamp(2.5rem, 2.85cqw, 5.5rem);
 
     /* 行距 — 中文宽松排版 */
@@ -289,7 +289,7 @@
     --body-size:           clamp(1.4rem, 1.75cqw, 2.8rem);
     --body-l1:             clamp(1.1rem, 1.40cqw, 2.2rem);
     --body-l2:             clamp(0.95rem, 1.05cqw, 1.6rem);
-    --small-size:          clamp(0.85rem, 0.90cqw, 1.35rem);
+    --small-size:          clamp(1.1rem, 1.45cqw, 2.2rem);
     --stat-size:           clamp(2.5rem, 2.85cqw, 5.5rem);
 
     /* 行距 — 中文标准排版 */
