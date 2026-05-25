@@ -251,7 +251,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
      - [ ] KPI Hero ≤ 3页
      - [ ] Pipeline ≤ 2页
      - [ ] Table/Data ≤ 3页
-     - [ ] 新版式使用页数：≥3页（≥8页PPT时）或 ≥5页（≥12页PPT时），P0级强制——新版式指 Timeline/Color Block/Icon Dashboard/Progress Track/Duo-Stripe/Tier Stack/Top Ribbon/Bottom Callout/Nested Frame 中任一种，任一deck中这些版式出现的总页数必须达标
+     - [ ] 新版式使用页数达标（P0级强制，硬约束→见下方「新版式总页数计数器」）
      - [ ] 新版式使用种类：≥3种（≥8页）或 ≥5种（≥12页），含 Timeline/Color Block/Icon Dashboard/Progress Track 中至少1种（≥12页时）
      - [ ] 新展示风格使用≥3种（Duo-Stripe/Tier Stack/Top Ribbon/Bottom Callout/Nested Frame，P0强制）
      - [ ] 每种新展示风格每deck≤2页
@@ -355,31 +355,11 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 
 **附加版式**：Split Layout（Layout 21，5模块分割）和 Comparison Dual（Layout 22，PART标签版双栏对比），详见 [references/layouts.md](references/layouts.md)。
 
-### 新版式使用场景触发器（速查）
+### 新版式使用场景触发器
 
-> 完整触发条件表 → [references/module-styles.md](references/module-styles.md)
+> 完整触发条件表（16+1种版式→内容类型匹配） → [references/module-styles.md](references/module-styles.md)
 
-| 内容类型 | 必须使用的版式 | 触发条件 |
-|---------|--------------|----------|
-| 4+数字指标 | Metric Row | 纯数字+标签，无图 |
-| 3-4功能特性 | Feature Grid | 有图标/编号+短描述 |
-| 2-4条要点 | Highlight Box | 客户/产品/数据/合规类 |
-| 3-6组数据对比 | Chart Bar / H-Bar | 纯数值，有量级差异 |
-| 3-6段占比 | Chart Donut | 展示构成比例 |
-| 组织架构/关系 | Node Diagram | 有层级/连接关系 |
-| **5个模块** | **Split Layout** | 有主次层级差异 |
-| **里程碑/历程** | **Timeline** | 有日期锚点的时间标记 |
-| **核心结论/摘要** | **Color Block** | 需强视觉冲击的1-2条结论 |
-| **平台能力/技术栈** | **Icon Dashboard** | 无框图标驱动，描述≤15字 |
-| **达标率/完成度** | **Progress Track** | 单项进度追踪+目标线 |
-| **分类+内容说明** | **Duo-Stripe** | 左色带分类+右内容 |
-| **战略→执行→操作** | **Tier Stack** | 3层递进，逐层偏移 |
-| **分类标识卡片** | **Top Ribbon** | 顶部色带+下方内容 |
-| **内容+底部关键数据** | **Bottom Callout** | 上说明+底色带数据 |
-| **资质/荣誉/证书** | **Nested Frame** | 框中框双层 |
-| **单指标达标率** | **Chart Donut 单指标** | SVG环形进度+中心% |
-
-**规则**：竖线2列模块达3页上限 → 必须用触发器替代版式；KPI Hero 达3页 → 必须用 Metric Row 替代；Pipeline 达2页 → 必须用 Timeline / Feature Grid 替代。≥8页用≥3种新版式，≥12页用≥5种。**新版式总页数：≥8页PPT必须≥3页，≥12页PPT必须≥5页（P0级强制，新版式总页数未达标=不合格）。** 5模块必须用 Split Layout。里程碑/历程必须用 Timeline。核心结论优先用 Color Block。**新展示风格(Duo-Stripe/Tier Stack/Top Ribbon/Bottom Callout/Nested Frame)每deck必须使用≥3种（P0级强制）。每种每deck最多2页。同一页面只能用一种展示风格。**
+**规则**：竖线2列模块达3页上限 → 必须用触发器替代版式；KPI Hero 达3页 → 必须用 Metric Row 替代；Pipeline 达2页 → 必须用 Timeline / Feature Grid 替代。≥8页用≥3种新版式，≥12页用≥5种。**新版式总页数硬约束→见上方「新版式总页数计数器」。** 5模块必须用 Split Layout。里程碑/历程必须用 Timeline。核心结论优先用 Color Block。**新展示风格(Duo-Stripe/Tier Stack/Top Ribbon/Bottom Callout/Nested Frame)每deck必须使用≥3种（P0级强制）。每种每deck最多2页。同一页面只能用一种展示风格。**
 
 **新版式主动选择规则（防止AI默认回避新版式，P0级强制）**：
 - 生成版式规划表时，**必须在≥8页PPT中主动安排≥3页新版式**，而非等触发器条件满足才使用
