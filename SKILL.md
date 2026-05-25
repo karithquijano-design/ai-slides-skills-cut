@@ -191,7 +191,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - 字体：Noto Sans SC + Manrope（Google Fonts），**严禁**系统字体
 - 所有尺寸使用cqw/cqh + clamp()，**严禁裸固定** px/rem（允许在 `clamp()`/`min()`/`max()` 中作为上下限边界值）
 - 每个section需要清晰的 `/* === 段落名称 === */` 注释
-- **LOGO 使用 base64 图片 + 中英文文字组合**（html-template.md 已内置），禁止纯文字无图版
+- **LOGO 使用 base64 图片 + 中英文文字组合**（html-template.md 已内置），禁止纯文字无图版，**必须从 `html-template.md` 的 `addSlideFooters()` 直接复制 LOGO 代码，禁止自行编写或使用项目名/产品名替代**
 - **Metric Row 数字展示**：禁止 border-top 全宽横线，使用短装饰线 + 底部2栏深色总结条填充物（详见 [references/module-styles.md](references/module-styles.md)「底部填充物标配」）
 
 ### 自适应字号策略（速查）
@@ -573,6 +573,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - 不使用通用图标/占位图（如绿叶、地球、抽象图形等）作为LOGO
 - 必须使用 `assets/logo.png` 的 base64 图片 + 中英文文字组合（详见 html-template.md 的 `addSlideFooters()`）
 - **标准组合格式**：`[LOGO图片] [中宏保险 / MANULIFE-SINOCHEM] [页码]`
+- **禁止以项目名/产品名替代"中宏保险"作为LOGO文字** — 任何时候 LOGO 文字必须是"中宏保险 / MANULIFE-SINOCHEM"，不得改为项目名、产品名、团队名
 - 禁止在LOGO区域使用任意外部图片引用
 - 此标准实现已内置在 html-template.md 模板中，无需手动编写
 
@@ -668,7 +669,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - □ 10. 有框/无框页交替排布
 
 **品牌规范**
-- □ 11. LOGO 显示正常（文字版 或 经验证的 base64 PNG）
+- □ 11. LOGO 显示正常（经验证的 base64 PNG + "中宏保险/MANULIFE-SINOCHEM" 图文组合，禁止纯文字版）
 - □ 12. 颜色奇绿偶蓝交替
 - □ 13. 左白右绿结尾页文字居中
 
@@ -694,6 +695,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 | 12 | **小短句独占页面** | 内容页仅1-2行短文字 | 合并到相邻页或扩展为完整内容页 |
 | 13 | **≥3模块单行排布** | 4-6个模块排为一行（如4指标一行、4流程卡一行） | 改为2×2/2×3网格，禁用 `repeat(4,1fr)`/单行flex |
 | 14 | **横线竖线同页混用** | 同一页面同时出现 border-top 和 border-left 模块样式 | 将其中一种改为纯背景卡片，或改为同一线方向 |
+| 15 | **LOGO文字被替换为项目名** | 生成 footer 时将"中宏保险"改为项目名/产品名 | LOGO 文字固定为"中宏保险/MANULIFE-SINOCHEM"，必须从 html-template.md 直接复制 addSlideFooters()，禁止自行编写
 
 ---
 

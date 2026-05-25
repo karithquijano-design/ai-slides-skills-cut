@@ -26,7 +26,7 @@
 
 **现象**：某页缺少LOGO水印，或LOGO位置不一致
 
-**做法**：每页底部必须通过JS自动添加LOGO（base64）+公司名+页码。LOGO位于 `.slide-footer`（`position:absolute; bottom:0; left:0; right:0; height:var(--footer-height); background:var(--bg-primary); z-index:10`），左对齐，padding 内。**即使JS自动添加了，生成后也必须逐页目视确认LOGO存在且位置一致。如果JS失效，必须在每个 `<section class="slide">` 内手动嵌入LOGO HTML代码。**
+**做法**：每页底部必须通过JS自动添加LOGO（base64图片 + "中宏保险 / MANULIFE-SINOCHEM" 文字 + 页码）。**LOGO文字固定为"中宏保险/MANULIFE-SINOCHEM"，禁止以项目名/产品名/团队名替代，禁止纯文字无图版。** 必须从 `html-template.md` 的 `addSlideFooters()` 直接复制 LOGO 代码，禁止自行编写。LOGO位于 `.slide-footer`（`position:absolute; bottom:0; left:0; right:0; height:var(--footer-height); background:var(--bg-primary); z-index:10`），左对齐，padding 内。**即使JS自动添加了，生成后也必须逐页目视确认LOGO存在且位置一致。如果JS失效，必须在每个 `<section class="slide">` 内手动嵌入LOGO HTML代码。**
 
 **自检**：逐页目视确认LOGO存在且位置一致。在浏览器中打开HTML，逐页翻看，确认每页左下角都有LOGO。缺失=整页报废。
 
@@ -247,7 +247,7 @@
 
 ```
 强制门禁（全部必须 ✓）
-  [ ] 门禁1-LOGO：每页底部左下角均有LOGO，位置统一无偏移（JS添加+目视确认）
+  [ ] 门禁1-LOGO：每页底部左下角均有LOGO（base64图片+"中宏保险/MANULIFE-SINOCHEM"图文组合，禁止纯文字版、禁止项目名替代），位置统一无偏移（JS添加+目视确认）
   [ ] 门禁2-色值：底板纯白#ffffff，主色品牌绿#00A758，无非品牌色板色值
   [ ] 门禁3-反AI：卡片式布局≤40%页数，无连续2页同结构框框，穿插无框页
   [ ] 门禁4-无重叠：1280x720下逐页无文字/图片/LOGO重叠，超限已拆分
@@ -263,7 +263,7 @@
 品牌VI
   [ ] 所有页面底色为纯白 #ffffff
   [ ] 主色调为品牌绿 #00A758（严禁 #00C853/#10B981/#22C55E/#4ADE80 等非品牌绿）
-  [ ] 每页LOGO位置一致，无偏移
+  [ ] 每页LOGO位置一致，无偏移，LOGO文字为"中宏保险/MANULIFE-SINOCHEM"（禁止项目名替代）
   [ ] 全篇使用 Noto Sans SC + Manrope 无衬线字体
   [ ] 无渐变背景（活泼风accent bar除外）
   [ ] 无深色背景
