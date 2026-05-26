@@ -359,4 +359,10 @@
   [ ] 所有内部尺寸用 cqw/cqh（同0-7）+ 图片有 max-height 限制
   [ ] prefers-reduced-motion 支持 + 键盘导航可用
   [ ] CSS 顶部有通用重置 + `.deck` 已隐藏滚动条
+
+  溢出和居中专项（P1级，layout-rules.md 0.11-0.12）
+  [ ] 单行内容页垂直居中：目录页 `align-content:center`、时间线 `align-items:center`、单行 KPI/Metric 居中
+  [ ] 内容预制高度 ≤85% 可用空间，超标已缩减或切换版式
+  [ ] flex/grid 溢出兜底：3fr:8fr 容器 + 右栏 + 右栏子项均已加 `min-height:0` + `flex-shrink:1`
+  [ ] 浏览器 F12 Console 运行 `checkOverflow()` 无 ❌ 溢出项，⚠️ 接近上限项已确认可接受
 ```

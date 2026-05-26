@@ -93,6 +93,83 @@ _例外_：Feature Grid 3横排、Chart Bar/Donut/H-Bar 可维持单行。
 - 长列表 → 均分2栏或3栏
 - 长段落描述 → 合并精简或缩短行距
 
+### 0.11 单行内容垂直居中规则（P1级强制）
+
+当 `.slide-body` 的子元素只有1个网格行（grid）或1个 flex 行时，内容必须垂直居中，禁止顶对齐留出大片底部空白。
+
+**判断标准**：
+- 目录页（3横格/2x2）：`.slide-body` 的 `display:grid` 必须加 `align-content:center`
+- 时间线页：钩子句 + 时间线容器，时间线容器需用 `<div style="flex:1;display:flex;align-items:center;">` 包裹
+- 单行 KPI / 单行 Feature Grid / 单行任何模块：必须加 `align-content:center`（grid）或 `align-items:center`（flex）
+
+**例外**：多行内容页（≥2行模块）不需要居中，正常顶部排列。
+
+**实施速查**：
+
+| 场景 | 容器 | 添加属性 |
+|------|------|---------|
+| 目录页 3横格 | `.slide-body` grid | `align-content:center` |
+| 目录页 2x2 | `.slide-body` grid | `align-content:center` |
+| 时间线（含钩子句） | timeline 外层 | `flex:1;display:flex;align-items:center` |
+| 单行 KPI Hero | `.slide-body` flex | `justify-content:center` |
+| 单行 Metric Row | `.slide-body` flex | `justify-content:center` |
+
+### 0.12 内容溢出预制测算规则（P0级强制）
+
+**生成前必须执行**内容高度估算，防止生成后内容溢出。测算方法：逐模块累加字高 + 行距 + 行数 + padding，与可用纵向空间对比。
+
+#### 可用高度估算
+
+以1280×720（16:9）画布为参考系：
+
+| 项目 | 值（cqh） | 说明 |
+|------|----------|------|
+| slide 总高 | 100cqh | 16:9 容器 |
+| 标题 header 高 | ≈12cqh | 含 tag + 标题 + 与 body 间距 |
+| footer 高 | 7cqh | `--footer-height` |
+| padding-top + padding-bottom | ≈11cqh | 当 `--slide-padding: 5cqw` 时 |
+| row-gap | ≈1.1cqh | `--header-body-gap: 2cqw` |
+| **body 可用高度** | **≈ 69cqh** | 100 − 12 − 7 − 11 − 1.1 ≈ 69 |
+
+实际可用高度约 **69cqh**（约500px 在 1280×720 下）。
+
+#### 内容高度估算
+
+对于每个模块，计算：**字高 × line-height × 行数 + padding（上下）**。
+
+估算公式：`字高(cqw) × 比例系数 × line-height × 估算行数 + padding × 2`
+
+**每行字符数速查表**（容器宽度参考，精确值需按实际容器宽度计算）：
+
+| 字号（cqw） | 像素值 @1280px | 每行字符数（中英文混排） |
+|------------|---------------|----------------------|
+| 1.65 (body-desc) | ≈21px | ≈35-40字 |
+| 1.4 (body-l1) | ≈18px | ≈42-48字 |
+| 2.15 (h3-size) | ≈28px | ≈25-30字 |
+| 2.0 (subtitle-size) | ≈26px | ≈28-33字 |
+| 1.75 (body-size) | ≈22px | ≈32-38字 |
+
+**估算行数** = ceil(总字符数 / 每行字符数)
+
+#### 对比判断
+
+| 比值 | 判断 | 操作 |
+|------|------|------|
+| 内容高 < 85% 可用高 | ✓ 正常 | 继续 |
+| 85% ≤ 内容高 < 100% | ⚠️ 接近上限 | 缩减描述或收紧行距 |
+| 内容高 ≥ 100% 可用高 | ❌ 溢出 | 必须：缩减内容/精简描述/切换版式/拆页 |
+
+#### flex/grid 溢出兜底（P0级强制）
+
+任何使用 `flex:1` 或 `grid` 且内容可能较多的容器，必须在关键节点加 `min-height:0`，否则 flex/grid 子项默认 `min-height:auto` 导致无法收缩溢出：
+
+- 3fr:8fr grid 容器：`flex:1;min-height:0;`
+- 右栏 flex 容器（内容多模块）：`display:flex;flex-direction:column;min-height:0;`
+- 右栏每个 flex 子项：`flex-shrink:1;min-height:0;`
+- `.slide-body` 本身已有 `min-height:0`（CSS 基础），不需重复
+
+**典型溢出场景**：3模块左绿侧边栏 + 右栏3个竖线模块+长描述 → 最易溢出，必须加 `min-height:0` 链。
+
 ### 0. header-body间距控制（P1级）
 
 - `.slide` 使用 `grid-template-rows: auto 1fr auto` 时，`row-gap` 必须设为 `var(--content-gap)`（约 2cqw），**禁止使用 `var(--section-gap)`（约 4cqw）**，否则标题与正文之间出现大段空白

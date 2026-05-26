@@ -377,6 +377,40 @@
           this.addSlideFooters();             // LOGO+页码
           this.updateNavDots();               // 激活状态
           this.setupPipelineNav();            // Pipeline逐步点亮
+          setTimeout(() => this.checkOverflow(), 500);  // 内容溢出自检
+        }
+
+        /* 内容溢出自检 — 生成后打开浏览器 F12 → Console 查看结果 */
+        /* 对比实际渲染高度 vs 可用高度，>85%标⚠️，>100%标❌ */
+        checkOverflow() {
+          const deck = document.querySelector('.deck');
+          const slideH = deck.getBoundingClientRect().height;
+          console.log('%c═══ 内容溢出自检 ═══', 'font-weight:bold;color:#00A758;font-size:14px');
+          this.slides.forEach((slide, i) => {
+            const style = getComputedStyle(slide);
+            const header = slide.querySelector('.slide-header');
+            const headerH = header ? header.getBoundingClientRect().height : 0;
+            const slideFooter = slide.querySelector('.slide-footer');
+            const footerH = slideFooter ? slideFooter.getBoundingClientRect().height : 0;
+            const padTop = slide.classList.contains('title-slide') ? 0 : (parseFloat(style.paddingTop) || 0);
+            const padBot = slide.classList.contains('title-slide') ? 0 : (parseFloat(style.paddingBottom) || 0);
+            const rowGap = slide.classList.contains('title-slide') ? 0 : (parseFloat(style.rowGap) || 0);
+            const availH = slideH - headerH - footerH - padTop - padBot - rowGap;
+            const body = slide.querySelector('.slide-body');
+            if (!body) { console.log('Slide ' + (i+1) + ': 无 slide-body，跳过'); return; }
+            let contentH = 0;
+            const children = [...body.children];
+            const bodyGap = parseFloat(getComputedStyle(body).gap) || parseFloat(getComputedStyle(body).rowGap) || 0;
+            children.forEach((child, j) => {
+              contentH += child.getBoundingClientRect().height;
+              if (j < children.length - 1) contentH += bodyGap;
+            });
+            const ratio = contentH / availH;
+            const flag = ratio > 0.85 ? (ratio > 1 ? '❌ 溢出' : '⚠️ 接近上限') : '✓ 正常';
+            const bar = '█'.repeat(Math.min(Math.round(ratio * 20), 20)).padEnd(20, '·');
+            console.log('Slide ' + String(i+1).padStart(2) + ' ' + flag + ' ' + Math.round(ratio*100) + '%  ' + bar + '  avail=' + Math.round(availH) + 'px  content=' + Math.round(contentH) + 'px');
+          });
+          console.log('%c══════════════════════', 'font-weight:bold;color:#00A758');
         }
 
         /* 为每张幻灯片添加LOGO水印和页码 — 每页必须有LOGO，这是品牌硬约束 */

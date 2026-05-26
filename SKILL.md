@@ -89,6 +89,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - 所有字号和间距使用 `clamp()` 函数，**严禁裸固定** px/rem（允许作为 `clamp()` 边界值）
 - **字号 clamp() 禁止使用 `min(cqw, cqh)` 模式**（16:9 容器内 `cqh` 恒小于 `cqw`，`min()` 恒取 `cqh`，cqw 项成为死代码，字号无法随宽度自适应。应直接使用 `cqw`，如 `clamp(1.2rem, 1.15cqw, 1.8rem)`）
 - `.slide-body` 必须设置 `min-height: 0`（`.slide` 使用 `grid-template-rows: auto 1fr auto` 时，`1fr` 行子元素默认 `min-height: auto` 会导致内容撑开溢出）
+- **flex/grid 溢出兜底（P0级）**：3fr:8fr 容器 + 右栏 + 右栏子项均须加 `min-height:0` + `flex-shrink:1`，否则 flex 子项默认 `min-height:auto` 无法收缩导致溢出。完整规则 → [references/layout-rules.md](references/layout-rules.md) 0.12
 - 内容容器需 `max-height` 约束
 - 图片：`max-height: min(50cqh, 400px)`
 - 必须包含 `prefers-reduced-motion` 支持
@@ -374,6 +375,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - **header-body间距**：`.slide` 的 `row-gap` 用 `var(--header-body-gap)`（= `var(--content-gap)`，约2cqw），禁止用 `var(--section-gap)`
 - **钩子句间距**：`.slide-body` 的 `gap` 用 `var(--element-gap)`（≈1cqw），钩子句加 `.hook-sentence` 类
 - **色块对侧居中**：有色块时对侧文字 `justify-content:center`
+- **单行内容垂直居中**：单行模块页（目录/KPI/Metric/时间线）必须 `align-content:center`（grid）或 `align-items:center`（flex），详见 [references/layout-rules.md](references/layout-rules.md) 0.11
 - **brand-rule水平居中**：容器必须 `align-items:center`
 - **双栏内容均衡**：两栏差异 ≤20%
 - **多排模块间距**：排间距 > 同行间距，末行贴近底部
@@ -626,6 +628,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 **门禁8 — 渲染验证**：
 - 生成完成后，**必须在1280×720浏览器中逐页目视验证（不可仅依赖代码审查）**
 - 逐页检查：无内容溢出/重叠，无滚动条，LOGO位置一致，文字无截断
+- **辅助工具**：浏览器 F12 Console 运行 `checkOverflow()` 可快速定位溢出页（>85%⚠️，>100%❌），⚠️ 接近上限项也需人工确认
 - 发现溢出/重叠 → 先应用降级参数（行距收紧→字号降级→padding收窄），仍溢出则拆分内容
 - 通过条件：全部页面无溢出、无重叠、无截断
 - 失败处理：修复后重新逐页验证
@@ -642,7 +645,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - □ 5. 竖线模块 ≤3页（超出的已替换为 Feature Grid / 纯文字 / 左绿侧边栏）
 
 **布局正确性**
-- □ 6. 1280×720 最小视口下无内容溢出
+- □ 6. 1280×720 最小视口下无内容溢出（F12 Console 运行 `checkOverflow()` 验证）
 - □ 7. 相邻页无重复版式
 - □ 8. 内容页模块数 ≥2（封面/过渡/结尾除外）
 - □ 9. 卡片式布局 ≤ 总页数 × 40%
