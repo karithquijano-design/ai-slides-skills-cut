@@ -72,7 +72,7 @@ html {
     --subtitle-size: clamp(1.6rem, 2.0cqw, 3.2rem);    /* ≈55px 副标题/强调（+2.5级） */
     --body-size:  clamp(1.4rem, 1.75cqw, 2.8rem);       /* ≈48px 正文（+2.5级） */
     --body-l1:    clamp(1.1rem, 1.40cqw, 2.2rem);       /* ≈39px 一级正文（+2.5级） */
-    --body-desc:  clamp(1.2rem, 1.65cqw, 2.4rem);       /* ≈45px 模块描述/解释专用（+2.5级） */
+    --body-desc:  clamp(1.05rem, 1.65cqw, 2.4rem);       /* ≈45px 模块描述/解释专用（+2.5级，下限1.05以防小屏不可读） */
     --body-l2:    clamp(1.1rem, 1.35cqw, 2.0rem);       /* ≈35px 二级正文（+2.5级） */
     --small-size: clamp(1.1rem, 1.45cqw, 2.2rem);     /* ≈28px 注释/标签（+2.5级） */
     --stat-size:  clamp(2.5rem, 2.85cqw, 5.5rem);       /* ≈79px 大数字/KPI（+2.5级） */
@@ -178,8 +178,15 @@ img, .image-container {
     --content-gap: clamp(0.6rem, 1.5cqw, 1.5rem);
     --section-gap: clamp(1.5rem, 3cqw, 3rem);
     --body-size: clamp(1.1rem, 1.25cqw, 1.95rem);
+    --body-desc: clamp(1.0rem, 1.3cqw, 1.9rem);     /* 原1.65cqw→1.3cqw */
+    --body-l1: clamp(1.0rem, 1.15cqw, 1.8rem);       /* 原1.40cqw→1.15cqw */
+    --body-l2: clamp(1.0rem, 1.1cqw, 1.6rem);         /* 原1.35cqw→1.1cqw */
+    --h3-size: clamp(1.35rem, 1.7cqw, 2.6rem);        /* 原2.15cqw→1.7cqw */
+    --subtitle-size: clamp(1.3rem, 1.6cqw, 2.4rem);   /* 原2.0cqw→1.6cqw */
+    --h2-size: clamp(1.6rem, 2.0cqw, 3.0rem);         /* 原2.55cqw→2.0cqw */
     --small-size: clamp(1.0rem, 1.35cqw, 2.0rem);
     --line-height-body: 1.75;
+    --line-height-tight: 1.65;
 }
 
 /* 宽松密度 — 培训/宣讲类（字号+2.5级后的宽松覆盖） */

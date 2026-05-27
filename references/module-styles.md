@@ -279,7 +279,7 @@
 
 **容器结构：**
 ```html
-<div style="display:grid;grid-template-columns:repeat(N,1fr);gap:clamp(1rem,2cqw,2rem);flex:1;align-content:center;">
+<div style="display:grid;grid-template-columns:repeat(N,1fr);gap:clamp(1rem,2cqw,2rem);flex:1;">
   <!-- 每个图标项 -->
   <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(0.3rem,0.5cqw,0.5rem);">
     <!-- 图标（Lucide图标库） -->

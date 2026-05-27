@@ -195,6 +195,63 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - **LOGO 使用 base64 图片 + 中英文文字组合**（html-template.md 已内置），禁止纯文字无图版，**必须从 `html-template.md` 的 `addSlideFooters()` 直接复制 LOGO 代码，禁止自行编写或使用项目名/产品名替代**
 - **Metric Row 数字展示**：禁止 border-top 全宽横线，使用短装饰线 + 底部2栏深色总结条填充物（详见 [references/module-styles.md](references/module-styles.md)「底部填充物标配」）
 
+### 溢出预防自检（P0级强制 — 每页生成时执行）
+
+生成每页HTML代码时，必须在脑中完成以下纵向空间预算检查。模板间距是默认值，多模块时必须缩放。
+
+**空间预算公式**：
+- slide 总高 = 100cqh
+- header 占用 ≈ 8-12cqh（含标题+标签行+header-body gap）
+- footer 占用 ≈ 7cqh（LOGO + 页码）
+- **可用纵向空间 ≈ 81-85cqh**
+
+**自检三步走**：
+
+```
+第1步：数模块行数
+  → 该页有几个独立模块？（竖线框/卡片/条/步骤各算1个）
+  → 是几行排布？（单行 / 2行 / 3+行）
+
+第2步：查缩放表
+  → 去 [references/layouts.md](references/layouts.md) N节，按模块行数查出 gap/padding/字号
+  → 不要直接用模板默认值——模板默认值仅适用于≤2行
+
+第3步：预估总高
+  → 总高 ≈ header(10) + Σ(模块) + gap×N + footer(7)
+  → 若预估 > 85cqh → 必须触发紧凑缩放（间距×0.5-0.7、字号降1档）
+  → 若预估 > 95cqh → 必须拆页
+```
+
+**高频溢出场景速查（按症状反查缩放规则）**：
+
+| 溢出症状 | 根因 | 缩放规则位置 |
+|---------|------|------------|
+| 3fr:8fr侧边块+3竖线模块溢出（**最常见遗漏，P0级**） | gap用错(应为content-gap)或模块padding过大；必须同步降级：标题 h3→subtitle、描述 body→body-l1、padding收窄至0.4-0.7cqw、侧边栏标题 h3→body、列表 body-l1→body-l2 | N.1 |
+| Pipeline 6步×2阶段溢出 | 步卡padding过大+阶段间gap过大 | N.2 |
+| Duo-Stripe 3行溢出 | 色带宽+行间gap过大+描述过长 | N.3 |
+| Feature Grid 6/8卡溢出 | 卡片padding过大+标题/描述字号未降级 | N.4 |
+| Tier Stack 3层溢出 | 层间gap+margin-left偏移叠加 | N.5 |
+| Metric Row+Bottom Callout溢出 | 指标格padding+Bottom条高度 | N.6 |
+| 任意页含≥5个文本模块 | 单模块padding叠加+gap累积 | layouts.md N节通用缩放 |
+| 任意flex列容器溢出 | 缺 `min-height:0` + `flex-shrink:1` | layout-rules.md 0.12 |
+
+**兜底规则（无论如何必须遵守）**：
+1. 所有 flex/grid 容器内子项加 `min-height:0`（防 flex 子项默认 `min-height:auto` 撑开溢出）
+2. `.slide-body` 必须 `min-height:0`
+3. **3fr:8fr 容器 + 右栏 + 右栏子项均须 `min-height:0` + `flex-shrink:1`（P0级——这是实际中最常被遗漏的溢出根因）**
+4. `data-density="compact"` 的页面必须同步收窄所有 gap/padding/字号，不能只改属性名
+5. 当模块数超过模板默认行数时，**必须先查 N 节缩放表再写代码**，禁止直接粘贴模板默认值
+
+> **⚡ 3fr:8fr 3模块快速自检（每次使用该版式时强制执行）**：
+> - [ ] grid gap 用 `var(--content-gap)` 而非 `var(--section-gap)`
+> - [ ] 右栏3模块均加了 `min-height:0` + `flex-shrink:1`
+> - [ ] 模块标题从 `--h3-size` 降为 `--subtitle-size`
+> - [ ] 模块描述从 `--body-size` 降为 `--body-l1`
+> - [ ] 模块padding收窄至 `clamp(0.3rem,0.5cqw,0.6rem) clamp(0.5rem,0.9cqw,1rem)`
+> - [ ] 标题-描述间距 ≤ `clamp(0.1rem,0.15cqw,0.2rem)`
+> - [ ] 钩子句 ≤20字，字号 `--body-l2`
+> - [ ] 侧边栏标题从 `--h3-size` 降为 `--body-size`，列表从 `--body-l1` 降为 `--body-l2`
+
 ### 自适应字号策略（速查）
 
 **字号体系**（CSS 变量速查，完整规则 → [references/typography-rules.md](references/typography-rules.md)）：
@@ -221,6 +278,22 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - `.h-hero` 仅限封面页，内容页严禁使用
 - 中文行距：标题 1.5，正文 1.8-2.0，严禁 2.5+
 - 字号比例硬约束、大标题分档、图文协调等完整规则 → [references/typography-rules.md](references/typography-rules.md)
+
+### 模块数→密度自动触发（P0级强制）
+
+单页模块数量达到阈值时，**必须**自动触发 `data-density="compact"` 并同步收紧字号/间距。不能手动保持 `normal`。
+
+| 单页模块数 | 密度等级 | 触发动作 |
+|-----------|---------|---------|
+| ≤3 | `normal` | 默认参数，无需调整 |
+| 4-5 | `compact` | 自动收窄 `--body-desc/h3-size/subtitle-size/h2-size` 及各间距（见 viewport-base.css compact 段） |
+| 6+ | `compact` + 描述缩短 | 在 compact 基础上，每模块描述 ≤20字，cards padding ≤ `clamp(0.3rem,0.6cqw,0.8rem)` |
+
+**兜底规则**：当模块标题使用 `--h2-size`、描述使用 `--body-desc` 时，compact 密度自动将其降为 `--h3-size` / `--body-size`；4+模块页必须使用 `data-density="compact"`，缺省即违规。
+
+### Metric Row 禁止叠加规则（P0级强制）
+
+**Metric Row ≥6个时，禁止同页叠加以下模块样式**：Color Block、Highlight Box、Bottom Callout、Duo-Stripe、Top Ribbon。违者必须拆分到独立页或将叠加模块移至其他页。
 
 ### 底板样式速查表（P0级强制）
 
@@ -375,7 +448,8 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - **header-body间距**：`.slide` 的 `row-gap` 用 `var(--header-body-gap)`（= `var(--content-gap)`，约2cqw），禁止用 `var(--section-gap)`
 - **钩子句间距**：`.slide-body` 的 `gap` 用 `var(--element-gap)`（≈1cqw），钩子句加 `.hook-sentence` 类
 - **色块对侧居中**：有色块时对侧文字 `justify-content:center`
-- **单行内容垂直居中**：单行模块页（目录/KPI/Metric/时间线）必须 `align-content:center`（grid）或 `align-items:center`（flex），详见 [references/layout-rules.md](references/layout-rules.md) 0.11
+- **单行模块垂直定位**：单行模块页**禁止默认居中**。优先通过增大模块字号、行距、补充底部填充物使内容自然填满 ≥55% 的 slide-body 可用高度。仅当内容填充率 < 35% 且非数据展示页时才可用 `align-content:center`（grid）或 `align-items:center`（flex）；数据页（Metric/Progress/IconDash）禁止居中，必须用底部填充物（色块+文字）代替空白。详见 [references/layout-rules.md](references/layout-rules.md) 0.11
+- **模块单排横向排布**：模块仅一排时，先用 `flex:1` 让每个模块容器垂直拉伸填满可用空间（`align-items:stretch`），再通过模块内部 `justify-content:center` 使模块内文字垂直居中。拉伸的是模块容器自身，不是整行在页面上居中悬停
 - **brand-rule水平居中**：容器必须 `align-items:center`
 - **双栏内容均衡**：两栏差异 ≤20%
 - **多排模块间距**：排间距 > 同行间距，末行贴近底部
@@ -629,6 +703,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - 生成完成后，**必须在1280×720浏览器中逐页目视验证（不可仅依赖代码审查）**
 - 逐页检查：无内容溢出/重叠，无滚动条，LOGO位置一致，文字无截断
 - **辅助工具**：浏览器 F12 Console 运行 `checkOverflow()` 可快速定位溢出页（>85%⚠️，>100%❌），⚠️ 接近上限项也需人工确认
+- **Q键自检**：在浏览器中按 **Q 键** 自动运行质量检查（emoji检测、卡片占比、相邻版式、竖线计数、呼吸间距、TOC、版式多样性），结果以浮层展示，**全部 PASS 方可交付**
 - 发现溢出/重叠 → 先应用降级参数（行距收紧→字号降级→padding收窄），仍溢出则拆分内容
 - 通过条件：全部页面无溢出、无重叠、无截断
 - 失败处理：修复后重新逐页验证
@@ -659,6 +734,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 **功能完整性**
 - □ 14. 键盘翻页（↑↓/PageUp/PageDown）、触摸翻页、导航点均可用
 - □ 15. 每页末尾有版式计数注释
+- □ 16. **打开浏览器按 Q 键运行质量自检**，全部 PASS 方可交付（若显示 FAIL 则必须修复后重新按 Q 验证）
 
 ### 常见质量缺陷与修复（Troubleshooting）
 

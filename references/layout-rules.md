@@ -93,26 +93,35 @@ _例外_：Feature Grid 3横排、Chart Bar/Donut/H-Bar 可维持单行。
 - 长列表 → 均分2栏或3栏
 - 长段落描述 → 合并精简或缩短行距
 
-### 0.11 单行内容垂直居中规则（P1级强制）
+### 0.11 单行模块垂直定位规则（P1级强制）
 
-当 `.slide-body` 的子元素只有1个网格行（grid）或1个 flex 行时，内容必须垂直居中，禁止顶对齐留出大片底部空白。
+当 `.slide-body` 的子元素只有1个网格行（grid）或1个 flex 行时，**禁止默认居中**。
 
-**判断标准**：
-- 目录页（3横格/2x2）：`.slide-body` 的 `display:grid` 必须加 `align-content:center`
-- 时间线页：钩子句 + 时间线容器，时间线容器需用 `<div style="flex:1;display:flex;align-items:center;">` 包裹
-- 单行 KPI / 单行 Feature Grid / 单行任何模块：必须加 `align-content:center`（grid）或 `align-items:center`（flex）
+**核心原则**：优先填满 > 拉伸容器 > 居中（最后手段）
 
-**例外**：多行内容页（≥2行模块）不需要居中，正常顶部排列。
+**判断流程（按序执行）**：
+
+1. **计算填充率**：内容总高度（模块高 + gap + 钩子句） / slide-body 可用高度（≈69cqh）
+2. **填充率 ≥ 55%** → 保持顶部自然排列（`align-content:start`，浏览器默认值），无需任何居中
+3. **填充率 35%-55%** → 先用 `flex:1` 拉伸模块容器（`align-items:stretch`），模块内部 `justify-content:center` 使文字居中——拉伸的是容器而非整行
+4. **填充率 < 35%** → 补充底部填充物（色块+文字）使填充率 ≥ 55%，仍不足时检查是否拆页或合并内容
+5. **仅当以上手段均不适用**（如纯封面/章节分隔/结尾页）→ 才可使用 `align-content:center`/`align-items:center`
+
+**数据展示页特别约束**：Metric Row / Progress Track / Icon Dashboard 等数据展示页**禁止使用居中**（P0级）。数据少时用底部双栏总结条 + 趋势块填充，不得以居中虚增空白。
 
 **实施速查**：
 
-| 场景 | 容器 | 添加属性 |
-|------|------|---------|
-| 目录页 3横格 | `.slide-body` grid | `align-content:center` |
-| 目录页 2x2 | `.slide-body` grid | `align-content:center` |
-| 时间线（含钩子句） | timeline 外层 | `flex:1;display:flex;align-items:center` |
-| 单行 KPI Hero | `.slide-body` flex | `justify-content:center` |
-| 单行 Metric Row | `.slide-body` flex | `justify-content:center` |
+| 场景 | 填充率判定 | 策略 |
+|------|-----------|------|
+| 目录页 2x2（6卡） | 通常 ≥ 55% | 自然顶对齐，不居中 |
+| 目录页 3横格（3卡） | 通常 35-55% | `flex:1` 拉伸容器，模块内居中 |
+| 时间线（含钩子句） | 通常 35-55% | 时间线容器 `flex:1;display:flex;align-items:center` |
+| 单行 KPI Hero（4卡） | 通常 ≥ 55% | 自然顶对齐 |
+| 单行 Metric Row（4指标） | 通常 < 35% | **禁止居中**，必须加底部填充物 |
+| Icon Dashboard（6项） | 通常 ≥ 55% | 自然顶对齐 |
+| Progress Track（5条） | 通常 ≥ 55% | 自然顶对齐 |
+
+**旧版规则（已废弃，仅供对照）**：~~单行模块必须 `align-content:center`~~→ 已改为上述按填充率分级策略。旧版强制居中规则导致内容悬浮、底部大量空白，视觉效果空洞。
 
 ### 0.12 内容溢出预制测算规则（P0级强制）
 

@@ -361,7 +361,7 @@
   [ ] CSS 顶部有通用重置 + `.deck` 已隐藏滚动条
 
   溢出和居中专项（P1级，layout-rules.md 0.11-0.12）
-  [ ] 单行内容页垂直居中：目录页 `align-content:center`、时间线 `align-items:center`、单行 KPI/Metric 居中
+  [ ] 单行模块垂直定位：按填充率分级处理（≥55%顶对齐、35-55%拉伸容器、<35%补填充物），数据展示页禁止居中
   [ ] 内容预制高度 ≤85% 可用空间，超标已缩减或切换版式
   [ ] flex/grid 溢出兜底：3fr:8fr 容器 + 右栏 + 右栏子项均已加 `min-height:0` + `flex-shrink:1`
   [ ] 浏览器 F12 Console 运行 `checkOverflow()` 无 ❌ 溢出项，⚠️ 接近上限项已确认可接受
