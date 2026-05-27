@@ -33,6 +33,63 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 
 ---
 
+## 五条红线（NON-NEGOTIABLE — 生成前强制自检）
+
+以下五条为绝对红线，任何页面违反即不合格，必须重新生成。这五条覆盖最常出错的五个维度，优先级高于其他所有规则。
+
+### 红线1：企业品牌色调
+
+全程以 `#00A758`（品牌绿）为主色调，搭配 `--accent-navy: #024097`（辅助蓝）形成绿蓝双色系统。
+
+- 禁止任何其他主色替代品牌绿
+- 禁止高饱和杂色、花哨渐变、撞色配色
+- **严禁渐变色**（`linear-gradient` / `radial-gradient`），唯一例外：Chart Donut 的 `conic-gradient` 扇区（各扇区为独立纯色块，相邻扇区颜色不同，非渐变效果）
+- 所有颜色必须使用预定义 CSS 变量，严禁自行编造色值
+- 封面/结尾页绿色块必须使用品牌绿（`#00A758`），不得使用浅绿（`var(--brand-green-soft)`）
+
+### 红线2：LOGO 正常显示
+
+每一页底部必须显示公司 LOGO，**必须使用文件路径引用**，禁止 base64 内嵌。
+
+- **文件路径方式**：`<img src="logo.png">` 引用 HTML 同目录下的 logo 文件
+- **禁止 base64**：`data:image/png;base64,...` 方式在浏览器中无法正常显示
+- 生成前将 `assets/logo.png` 复制到 HTML 输出目录
+- LOGO 图片 + 中英文文字组合：图片在左，文字在右
+- 中英文文字**上下排列**：中文在上、英文在下，文字总高度与 LOGO 图片高度一致
+- 中文 `color:var(--brand-green);font-weight:600`，英文 `color:var(--brand-green);font-weight:500`
+- LOGO 尺寸、摆放位置全程每页保持不变，禁止随意改动、偏移或省略
+
+### 红线3：内容不溢出
+
+每页生成前必须执行空间预算，确保内容不越界。
+
+- 空间预算：slide 总高 100cqh，header ≈ 8-12cqh，footer ≈ 7cqh，可用纵向空间 ≈ 81-85cqh
+- 所有 flex/grid 容器子项加 `min-height:0`（防 flex 子项默认 `min-height:auto` 撑开溢出）
+- `.slide-body` 必须 `min-height:0`
+- **3fr:8fr 容器 + 右栏 + 右栏子项均须 `min-height:0` + `flex-shrink:1`**（P0级 —— 实际最常遗漏的溢出根因）
+- 所有 `.slide` 必须有 `overflow:hidden`；`padding:0` 的 slide 额外确保 `overflow:hidden`
+- 内容超出 85cqh 时必须触发紧凑缩放（间距×0.5-0.7、字号降1档），超出 95cqh 必须拆页
+
+### 红线4：单行模块上下居中
+
+当 `.slide-body` 只有1个网格行或1个 flex 行时，**禁止默认居中**，按填充率分级处理：
+
+- **填充率 ≥ 55%**：保持顶部自然排列，不居中
+- **填充率 35%-55%**：`flex:1` 拉伸模块容器，模块内部 `justify-content:center`
+- **填充率 < 35%**：先补充底部填充物（色块 + 文字）使填充率 ≥ 55%，仍不足时才可居中
+- **数据展示页（Metric / Progress / IconDash）禁止居中（P0级）**，必须用底部填充物代替空白
+
+### 红线5：禁止 AI 风格图标
+
+- **禁止 emoji 作为图标**（如 🚀📊🔒✅❌⏱️🔗）
+- 禁止彩色渐变图标堆砌
+- 禁止 Lucide / FontAwesome 等图标库的彩色混搭
+- **图标仅可使用**：纯CSS几何图形（圆形编号、方形标记）、品牌色纯色块、文字缩写
+- Feature Grid 和 Icon Dashboard 中的图标使用**双字母文字缩写**（如"Py"、"V3"、"DB"、"WJ"）放在品牌色圆角方块内，绿蓝交替
+- Pipeline 步骤编号使用纯 CSS 圆形（`.step-circle`），绿蓝交替
+
+---
+
 ## 核心设计原则
 
 **反AI slop（必须严格遵守）**：
@@ -192,7 +249,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - 字体：Noto Sans SC + Manrope（Google Fonts），**严禁**系统字体
 - 所有尺寸使用cqw/cqh + clamp()，**严禁裸固定** px/rem（允许在 `clamp()`/`min()`/`max()` 中作为上下限边界值）
 - 每个section需要清晰的 `/* === 段落名称 === */` 注释
-- **LOGO 使用 base64 图片 + 中英文文字组合**（html-template.md 已内置），禁止纯文字无图版，**必须从 `html-template.md` 的 `addSlideFooters()` 直接复制 LOGO 代码，禁止自行编写或使用项目名/产品名替代**
+- **LOGO 使用文件路径引用 + 中英文文字组合**（`<img src="logo.png">`），禁止 base64 内嵌（base64 在浏览器中无法正常显示）。生成前将 `assets/logo.png` 复制到 HTML 输出目录。禁止纯文字无图版，**必须从 `html-template.md` 的 `addSlideFooters()` 直接复制 LOGO 代码，禁止自行编写或使用项目名/产品名替代**
 - **Metric Row 数字展示**：禁止 border-top 全宽横线，使用短装饰线 + 底部2栏深色总结条填充物（详见 [references/module-styles.md](references/module-styles.md)「底部填充物标配」）
 
 ### 溢出预防自检（P0级强制 — 每页生成时执行）
@@ -621,24 +678,23 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 
 **LOGO是品牌VI的硬性要求，缺失LOGO的页面等同于品牌违规。** 以下三种方式必须全部执行：
 
-1. **JS自动添加**：`SlidePresentation.addSlideFooters()` 方法会在每页底部自动添加LOGO（base64图片）+ 页码
+1. **JS自动添加**：`SlidePresentation.addSlideFooters()` 方法会在每页底部自动添加LOGO（`<img src="logo.png">` 文件路径引用）+ 页码
 2. **生成后强制验证**：生成完成后，必须逐页目视确认LOGO存在且位置一致；缺失则必须在交付前修复
 3. **备选手动嵌入**：如果JS方案失效，必须在每个 `<section class="slide">` 内手动嵌入完整LOGO HTML，完整代码见 [references/layouts.md](references/layouts.md) "页脚与LOGO"节。
 
 **LOGO品牌标识规则（NON-NEGOTIABLE）**：
 - 不使用通用图标/占位图（如绿叶、地球、抽象图形等）作为LOGO
-- 必须使用 `assets/logo.png` 的 base64 图片 + 中英文文字组合（详见 html-template.md 的 `addSlideFooters()`）
+- 必须使用 `<img src="logo.png">` 文件路径引用 + 中英文文字组合（详见 html-template.md 的 `addSlideFooters()`），禁止 base64 内嵌
 - **标准组合格式**：`[LOGO图片] [中宏保险 / MANULIFE-SINOCHEM] [页码]`
 - **禁止以项目名/产品名替代"中宏保险"作为LOGO文字** — 任何时候 LOGO 文字必须是"中宏保险 / MANULIFE-SINOCHEM"，不得改为项目名、产品名、团队名
 - 禁止在LOGO区域使用任意外部图片引用
 - 此标准实现已内置在 html-template.md 模板中，无需手动编写
 
-> **验证 base64 有效性（每次修改 assets/logo.png 后必须执行）**：
-> 1. 检查 base64 是否以 `iVBORw0KGgo` 开头（PNG 正确文件头）
-> 2. 检查 base64 是否以 `JRU5ErkJggg==` 或 `L5CYII=` 等 IEND 标记结尾
-> 3. 将 base64 解码后与原始 PNG 文件对比大小（`base64 -d | wc -c`）
-> 4. 嵌入后在浏览器中逐页确认图片渲染正常
-> 5. **图片显示异常时，检查 base64 数据是否损坏或截断**
+> **验证 LOGO 显示（每次生成后必须执行）**：
+> 1. 确认 `logo.png` 已复制到 HTML 文件同目录
+> 2. 在浏览器中逐页确认 LOGO 图片渲染正常、无裂图
+> 3. 确认中英文文字上下排列：中文在上（"中宏保险"，font-weight:600）、英文在下（"MANULIFE-SINOCHEM"，font-weight:500）
+> 4. 确认文字总高度与 LOGO 图片高度一致
 
 ### 页码（每页底部右侧）
 
@@ -677,7 +733,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 
 | 门禁 | 验证内容 | 失败处理 |
 |------|---------|---------|
-| **门禁1 LOGO** | 每页底部左下角均有 LOGO（base64 图片 + "中宏保险" + "MANULIFE-SINOCHEM" 图文组合），位置统一无偏移 | JS失效时手动嵌入，详见 layouts.md 页脚节 |
+| **门禁1 LOGO** | 每页底部左下角均有 LOGO（logo.png 文件引用 + "中宏保险" / "MANULIFE-SINOCHEM" 上下排列），位置统一无偏移 | JS失效时手动嵌入，详见 layouts.md 页脚节 |
 | **门禁2 色值** | 底板 `#ffffff`，主色 `#00A758`，无非品牌色板色值 | 搜索所有硬编码色值逐个替换 |
 | **门禁3 反AI** | 卡片式布局 ≤ 总页数40%，无连续3页同结构，穿插无框页 | 调整版式分配后重新生成 |
 | **门禁4 无重叠** | 1280x720视口下无文字/图片/LOGO重叠，无元素溢出边界 | 拆分内容到新页，禁止靠缩小字号硬塞 |
@@ -727,7 +783,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 - □ 10. 有框/无框页交替排布
 
 **品牌规范**
-- □ 11. LOGO 显示正常（经验证的 base64 PNG + "中宏保险/MANULIFE-SINOCHEM" 图文组合，禁止纯文字版）
+- □ 11. LOGO 显示正常（logo.png 文件引用 + "中宏保险" / "MANULIFE-SINOCHEM" 上下排列，禁止纯文字版、禁止 base64 内嵌）
 - □ 12. 颜色奇绿偶蓝交替
 - □ 13. 左白右绿结尾页文字居中
 
@@ -765,7 +821,7 @@ description: 企业级PPT生成技能——白绿品牌风格，支持严肃/商
 1. **样式去重**：合并重复内联样式，优先抽为共享 class；删除未使用CSS
 2. **脚本去重**：删除无调用函数、重复监听器、冗余状态变量
 3. **资源控制**：
-   - 优先复用单一LOGO资源（避免多处重复base64）
+   - 优先复用单一LOGO资源（`<img src="logo.png">` 文件路径引用，避免重复）
    - 图片先压缩再嵌入，避免无损大图直接内联
 4. **结构瘦身**：删除无语义空容器、重复注释、无效占位节点
 5. **交付指标**（建议）：
